@@ -29,6 +29,8 @@ canvas#c{position:fixed;inset:0;display:block}
 .eq{min-height:44px;background:rgba(0,0,0,.24);padding:5px;border-radius:4px;display:flex;align-items:center;gap:6px}
 #combat-stats{margin-top:6px;line-height:1.6;color:#eadbb5}
 #combat-style{width:100%;margin:0 0 6px;padding:5px;background:#2a2219;color:#e8dcb8;border:1px solid var(--bd);border-radius:4px}
+.setting-row{display:grid;gap:4px;margin:6px 0;color:#eadbb5}
+.setting-row select{width:100%;min-height:44px;padding:5px;background:#2a2219;color:#e8dcb8;border:1px solid var(--bd);border-radius:4px;font:inherit}
 #spell-list,#prayer-list{display:grid;gap:4px;margin-top:6px}
 .spell,.prayer-action{width:100%;padding:6px;background:rgba(0,0,0,.24);border:1px solid var(--bd);border-radius:4px;color:#e8dcb8;text-align:left;font:inherit;cursor:pointer}
 .spell.selected,.prayer-action.active{background:#655128;border-color:#ffe14a}
@@ -64,7 +66,7 @@ canvas#c{position:fixed;inset:0;display:block}
 <div id="mmw"><canvas id="mm" width="128" height="128"></canvas></div>
 <div id="chat"></div>
 <div id="side"><div id="tabs"><button id="t1" class="on" title="Kuprinė" aria-label="Kuprinė">🎒</button><button id="t2" title="Įgūdžiai" aria-label="Įgūdžiai">📊</button><button id="t3" title="Įranga ir kova" aria-label="Įranga ir kova">🛡️</button><button id="t4" title="Užduotys" aria-label="Užduotys">📜</button><button id="t5" title="Magija" aria-label="Magija">✨</button><button id="t6" title="Maldos" aria-label="Maldos">🙏</button></div>
-<div id="inv"></div><div id="sk"></div><div id="gear"><select id="combat-style" aria-label="Kovos stilius"></select><div id="gear-grid"></div><div id="combat-stats"></div></div><div id="quests"></div><div id="magic"><div id="magic-status"></div><div id="spell-list"></div></div><div id="prayer"><div id="prayer-status"></div><div id="prayer-list"></div></div>
+<div id="inv"></div><div id="sk"></div><div id="gear"><select id="combat-style" aria-label="Kovos stilius"></select><div id="gear-grid"></div><div id="combat-stats"></div><label class="setting-row" for="resolution-select">Žaidimo kokybė<select id="resolution-select" aria-label="Žaidimo kokybė"><option value="low">Maža – našesni telefonai</option><option value="auto" selected>Automatinė</option><option value="high">Aukšta – aiškesnis vaizdas</option></select></label></div><div id="quests"></div><div id="magic"><div id="magic-status"></div><div id="spell-list"></div></div><div id="prayer"><div id="prayer-status"></div><div id="prayer-list"></div></div>
 <div id="save-tools"><button id="export-save" title="Atsisiųsti išsaugojimą">Eksportuoti</button><button id="import-save" title="Įkelti išsaugojimą">Importuoti</button><input id="save-file" type="file" accept="application/json,.json" hidden></div><div id="gp"></div></div>
 <div id="cm"></div>
 <div id="ov"><div><h1>Rūnų žemė</h1>
@@ -74,7 +76,15 @@ canvas#c{position:fixed;inset:0;display:block}
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),M=$('mm').getContext('2d');
 const N=60,TS=40,TICK=450,rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),key=(x,y)=>y*N+x;
 const D=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-let W,H;function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
+let W,H,RESOLUTION_MODE='auto';
+try{const savedMode=localStorage.getItem('rz-resolution');if(['low','auto','high'].includes(savedMode))RESOLUTION_MODE=savedMode}catch(e){}
+function resolutionScale(){
+  const d=Math.min(devicePixelRatio||1,2);
+  if(RESOLUTION_MODE==='low')return .75;
+  if(RESOLUTION_MODE==='high')return Math.min(Math.max(d,1.5),2);
+  return d;
+}
+function rs(){const d=resolutionScale();W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
 
 /* ---------- duomenys ---------- */
 const XT=[0,0];{let s=0;for(let L=1;L<99;L++){s+=Math.floor(L+300*2**(L/7));XT[L+1]=Math.floor(s/4)}}
@@ -994,6 +1004,13 @@ function importSaveFile(file){
     if(index===1)rSk();if(index===2)rGear();if(index===3)rQuests();if(index===4)rMagic();if(index===5)rPrayer();
   });
   $('combat-style').onchange=()=>{COMBAT_STYLE=$('combat-style').value;save()};
+  $('resolution-select').value=RESOLUTION_MODE;
+  $('resolution-select').onchange=()=>{
+    RESOLUTION_MODE=$('resolution-select').value;
+    try{localStorage.setItem('rz-resolution',RESOLUTION_MODE)}catch(e){console.warn('Nepavyko išsaugoti ekrano kokybės nustatymo.',e)}
+    rs();
+    say('Žaidimo kokybė pakeista: '+({low:'maža',auto:'automatinė',high:'aukšta'})[RESOLUTION_MODE]+'.','g');
+  };
   $('export-save').onclick=exportSave;
   $('import-save').onclick=()=>$('save-file').click();
   $('save-file').onchange=e=>{importSaveFile(e.target.files[0]);e.target.value=''};

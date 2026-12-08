@@ -179,4 +179,11 @@ test('combat panels remain usable at a mobile viewport', async ({ page }) => {
   await expect(page.locator('#prayer-list')).toBeVisible();
   const panel = await page.locator('#side').boundingBox();
   expect(panel.x + panel.width).toBeLessThanOrEqual(375);
+  await page.locator('#t3').click();
+  await expect(page.locator('#resolution-select')).toBeVisible();
+  await page.locator('#resolution-select').selectOption('low');
+  await expect.poll(() => evaluateGame(page, '({mode:RESOLUTION_MODE,width:cv.width,height:cv.height})')).toMatchObject({
+    mode: 'low'
+  });
+  expect(await evaluateGame(page, 'cv.width')).toBeGreaterThanOrEqual(281);
 });
