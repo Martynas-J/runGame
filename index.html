@@ -17,11 +17,12 @@ canvas#c{position:fixed;inset:0;display:block}
 #hb i{position:absolute;left:0;top:0;bottom:0;background:#1f9a1f;width:100%}#hb span{position:relative}
 #mmw{position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);width:128px;height:128px;border:3px solid var(--bd);border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--hi);background:#000}
 #mm{width:100%;height:100%}
-#side{position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:204px;background:var(--st);border:3px solid var(--bd);box-shadow:inset 0 0 0 2px var(--hi);border-radius:4px}
-#tabs{display:flex}#tabs button{flex:1;background:#2a2219;border:0;border-bottom:2px solid var(--bd);color:#e8dcb8;font-size:20px;padding:5px;cursor:pointer}
+#side{position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:204px;background:var(--st);border:3px solid var(--bd);box-shadow:inset 0 0 0 2px var(--hi);border-radius:4px;box-sizing:border-box}
+#tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;box-sizing:border-box}#tabs button{min-width:0;background:#2a2219;border:0;border-bottom:2px solid var(--bd);color:#e8dcb8;font-size:20px;padding:5px 2px;cursor:pointer;box-sizing:border-box}
 #tabs button.on{background:var(--st);border-bottom-color:var(--st)}
-#inv,#sk,#gear,#quests,#magic,#prayer,#options{max-height:min(48vh,410px);overflow-y:auto}
-#inv{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px}
+#inv,#sk,#gear,#quests,#magic,#prayer,#options{height:min(48vh,410px);min-width:0;max-width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+#inv::-webkit-scrollbar,#sk::-webkit-scrollbar,#gear::-webkit-scrollbar,#quests::-webkit-scrollbar,#magic::-webkit-scrollbar,#prayer::-webkit-scrollbar,#options::-webkit-scrollbar,#side::-webkit-scrollbar{display:none;width:0;height:0}
+#inv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px}
 .sl{height:42px;display:grid;place-items:center;font-size:26px;background:rgba(0,0,0,.22);border-radius:3px;cursor:pointer}
 #sk{display:none;grid-template-columns:1fr 1fr;gap:3px;padding:6px;font-size:12px}
 .skc{background:rgba(0,0,0,.28);padding:6px 4px;border-radius:3px;display:flex;justify-content:space-between;align-items:center;cursor:default}
@@ -35,8 +36,12 @@ canvas#c{position:fixed;inset:0;display:block}
 #options-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13px;font-weight:bold}
 #options-close{width:44px;height:44px;background:#2a2219;color:#e8dcb8;border:1px solid var(--bd);border-radius:4px;font-size:18px;cursor:pointer}
 #settings-button{position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:10;min-height:44px;padding:8px 12px;background:#2a2219;color:#ffe14a;border:2px solid var(--bd);border-radius:5px;font:inherit;font-weight:bold;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.45)}
-#spell-list,#prayer-list{display:grid;gap:4px;margin-top:6px}
-.spell,.prayer-action{width:100%;padding:6px;background:rgba(0,0,0,.24);border:1px solid var(--bd);border-radius:4px;color:#e8dcb8;text-align:left;font:inherit;cursor:pointer}
+#spell-list,#prayer-list{display:grid;gap:4px;margin-top:6px;min-width:0}
+.spell,.prayer-action{width:100%;max-width:100%;box-sizing:border-box;padding:6px;background:rgba(0,0,0,.24);border:1px solid var(--bd);border-radius:4px;color:#e8dcb8;text-align:left;font:inherit;cursor:pointer;line-height:1.3;overflow-wrap:anywhere}
+.prayer-action{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;column-gap:4px;white-space:normal}
+.prayer-icon,.prayer-label{display:block;min-width:0}
+.prayer-icon{text-align:center;font-size:16px;line-height:1.3}
+.prayer-label{overflow-wrap:anywhere}
 .spell.selected,.prayer-action.active{background:#655128;border-color:#ffe14a}
 #magic-status,#prayer-status{line-height:1.6;color:#eadbb5}
 .quest{background:rgba(0,0,0,.22);padding:7px;margin-bottom:5px;border-radius:4px;line-height:1.5}
@@ -52,11 +57,19 @@ canvas#c{position:fixed;inset:0;display:block}
 #ov p{line-height:1.6;font-size:16px;margin:0 0 22px}
 #go{font:inherit;font-size:18px;padding:12px 32px;background:#8a6a24;color:#fff;border:3px solid #1c150e;border-radius:4px;cursor:pointer;font-weight:700}
 #go:focus-visible{outline:2px solid #ffe14a;outline-offset:2px}
+@media(min-width:601px){
+  #side{transform:scale(var(--ui-desktop-scale));transform-origin:bottom right}
+  #chat{transform:scale(var(--ui-desktop-scale));transform-origin:bottom left}
+  #settings-button,#hv,#hb{transform:scale(var(--ui-desktop-scale));transform-origin:top left}
+  #mmw{transform:scale(var(--ui-desktop-scale));transform-origin:top right}
+}
 @media(max-width:600px){
-  #side{right:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:var(--ui-side-width);max-height:calc(52vh*var(--ui-scale));overflow-y:auto}
-  #tabs{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));width:100%}
-  #tabs button{min-width:44px;min-height:44px;font-size:calc(18px*var(--ui-scale));padding:calc(4px*var(--ui-scale))}
-  #inv,#sk,#gear,#quests,#magic,#prayer,#options{max-height:calc(36vh*var(--ui-scale))}
+  #side{right:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:var(--ui-side-width);max-height:calc(52vh*var(--ui-scale));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+  #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+  #tabs button{min-width:0;min-height:44px;font-size:calc(18px*var(--ui-scale));padding:calc(4px*var(--ui-scale))}
+  #inv,#sk,#gear,#quests,#magic,#prayer,#options{height:calc(36vh*var(--ui-scale));box-sizing:border-box;overflow-x:hidden}
+  #spell-list,#prayer-list{gap:3px}
+  .spell,.prayer-action{min-height:44px;padding:5px 4px;font-size:11px}
   #chat{left:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:calc(100vw - var(--ui-side-width) - 10px);height:calc(96px*var(--ui-scale));font-size:calc(11px*var(--ui-scale))}
   #mmw{width:calc(96px*var(--ui-scale));height:calc(96px*var(--ui-scale));right:5px;top:calc(env(safe-area-inset-top,0px) + 5px)}
   #hv{left:5px;top:calc(env(safe-area-inset-top,0px) + 5px);font-size:calc(12px*var(--ui-scale))}
@@ -94,6 +107,7 @@ function applyUiScale(){
   const sideWidth=innerWidth<=600?190:204;
   document.documentElement.style.setProperty('--ui-scale',String(scale));
   document.documentElement.style.setProperty('--ui-side-width',sideWidth+'px');
+  document.documentElement.style.setProperty('--ui-desktop-scale',String(scale/scales.compact));
 }
 function resolutionScale(){
   const d=Math.min(devicePixelRatio||1,2);
@@ -338,7 +352,7 @@ function rPrayer(){
   $('prayer-status').textContent=`Maldos energija ${PRAYER.points}/${L('pr')} · Altorius atkuriamas miestelio aikštėje.`;
   $('prayer-list').innerHTML=PRAYERS.map(p=>{
     const locked=L('pr')<p.lv,active=PRAYER.active.includes(p.id);
-    return`<button class="prayer-action${active?' active':''}" data-prayer="${p.id}" title="Išeikvojimas: ${p.drain}">${p.icon} ${p.n} · ${p.lv} lyg.${locked?' · Užrakinta':active?' · Įjungta':''}</button>`;
+    return`<button class="prayer-action${active?' active':''}" data-prayer="${p.id}" title="Išeikvojimas: ${p.drain}"><span class="prayer-icon" aria-hidden="true">${p.icon}</span><span class="prayer-label">${p.n} · ${p.lv} lyg.${locked?' · Užrakinta':active?' · Įjungta':''}</span></button>`;
   }).join('');
   $('prayer-list').querySelectorAll('[data-prayer]').forEach(button=>button.onclick=()=>{
     const prayer=PRAYERS.find(p=>p.id===button.dataset.prayer);
@@ -724,13 +738,20 @@ function draw(now){
 /* ===== animacijos ===== */
 (()=>{
 const st=document.createElement('style');st.textContent=`@keyframes fi{from{opacity:0;transform:translateX(-8px)}}@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.25)}}@keyframes fl{50%{transform:translateY(-8px)}}@keyframes rise{to{transform:translateY(-80px);opacity:0}}@keyframes flash{from{opacity:.6}to{opacity:0}}@keyframes pu{50%{box-shadow:0 0 0 2px var(--hi),0 0 18px #ffe14a}}
-#chat p{animation:fi .35s}.sl{transition:transform .12s,background .12s}.sl:hover{transform:scale(1.14);background:rgba(255,225,120,.25)}.sl.pop{animation:pop .35s}#hb i{transition:width .3s}#cm{animation:pop .14s;transform-origin:top left}#ov h1{animation:fl 3.2s ease-in-out infinite}#go{animation:pu 1.6s infinite}#go:hover{filter:brightness(1.2)}#mmw{animation:pu 3s infinite}#tabs button{transition:background .15s,transform .15s}#tabs button:hover{transform:scale(1.08)}
+#chat p{animation:fi .35s}.sl{transition:transform .12s,background .12s}.sl:hover{transform:scale(1.14);background:rgba(255,225,120,.25)}.sl.pop{animation:pop .35s}#hb i{transition:width .3s}#cm{animation:pop .14s;transform-origin:top left}#ov h1{animation:fl 3.2s ease-in-out infinite}#go{animation:pu 1.6s infinite}#go:hover{filter:brightness(1.2)}#mmw{animation:pu 3s infinite}#tabs button{transition:background .15s}#tabs button:hover{background:#51432f}
 .xd{position:fixed;left:50%;top:40%;font-weight:700;font-size:15px;color:#ffe14a;text-shadow:1px 1px 0 #000;pointer-events:none;animation:rise 1.4s ease-out forwards;z-index:5}#fl{position:fixed;inset:0;pointer-events:none;background:radial-gradient(#fff6b0,#ffd04a);animation:flash .9s forwards;z-index:4}`;document.head.appendChild(st);
-const T0=()=>performance.now();let pl=0,du=[],gh=[],fw=[];
+const T0=()=>performance.now();let pl=0,du=[],gh=[],fw=[],ae=[];
 const _tree=tree,_rock=rock,_person=person,_chicken=chicken,_splat=splat,_addXp=addXp,_give=give,_kill=kill,_draw=draw;
 tree=(cx,by,oak,dep)=>{if(dep)return _tree(cx,by,oak,dep);const t=T0()/1000;g.save();g.translate(cx,by);g.transform(1,0,Math.sin(t*1.3+cx*.05)*.025+Math.sin(t*3.1+cx)*.008,1,0,0);g.translate(-cx,-by);_tree(cx,by,oak,dep);g.restore()};
 rock=(cx,by,k,dep)=>{_rock(cx,by,k,dep);if(dep)return;const q=(T0()/1000*.8+hs(cx|0,by|0)*5)%3;if(q<.5){const a=Math.sin(q/.5*3.14),x=cx-6+hs(by|0,cx|0)*14,y=by-34+hs(cx|0,1)*14;g.fillStyle=`rgba(255,255,255,${a})`;g.fillRect(x-4*a,y-.5,8*a,1);g.fillRect(x-.5,y-4*a,1,8*a)}};
-person=(cx,by,c,w,f)=>{const t=T0()/1000,br=w?0:Math.sin(t*2.2+cx*.1)*.018;g.save();g.translate(cx,by);g.scale(1,1+br);g.translate(-cx,-by);_person(cx,by,c,w,f);g.restore()};
+person=(cx,by,c,w,f)=>{const t=T0()/1000,br=w?0:Math.sin(t*2.2+cx*.1)*.018;g.save();g.translate(cx,by);g.scale(1,1+br);g.translate(-cx,-by);_person(cx,by,c,w,f);
+  const combat=P.attack&&tk-P.attack.tick<=2&&Math.abs(cx-(P.x+.5)*TS)<2&&Math.abs(by-(P.y+1)*TS-4)<2;
+  if(combat){const age=tk-P.attack.tick,arc=-1.2+age*.9;g.save();g.translate(cx+(P.f||1)*7,by-18);g.rotate((P.f||1)*arc);g.lineWidth=3;
+    if(P.attack.style==='r'){g.strokeStyle='#d9bb78';g.beginPath();g.moveTo(-7,8);g.lineTo(5,-18);g.stroke()}
+    else if(P.attack.style==='m'){g.strokeStyle='#79dbff';g.beginPath();g.arc(8,-9,7,0,7);g.stroke()}
+    else{g.strokeStyle='#ffe14a';g.beginPath();g.moveTo(-8,8);g.lineTo(9,-16);g.stroke()}
+    g.restore()}
+  g.restore()};
 chicken=(cx,by,w,f)=>{const t=T0()/1000,u=(t+cx)%2.5,pk=!w&&u<.3?Math.sin(u/.3*3.14)*.5:0;g.save();g.translate(cx,by);g.rotate(pk*f);g.translate(-cx,-by+(w?-Math.abs(w)*3:0));_chicken(cx,by,w,f);g.restore()};
 splat=(cx,cy,h,age)=>{const q=(T0()-lastT)/TICK,s=age==0?Math.min(1,.3+q*3):1;g.save();g.translate(cx,cy-34);g.scale(s,s);g.translate(-cx,-(cy-34));_splat(cx,cy,h,age);g.restore()};
 addXp=(s,x)=>{const a=L(s);_addXp(s,x);
@@ -738,11 +759,54 @@ addXp=(s,x)=>{const a=L(s);_addXp(s,x);
   if(s!='hp'){const k=document.createElement('div');k.className='xd';k.textContent=SK.find(q=>q[0]==s)[2]+' +'+Math.round(x*10)/10;k.style.marginLeft=ri(-40,40)+'px';document.body.appendChild(k);setTimeout(()=>k.remove(),1400)}
   const o=P.act?.o;if(o&&s!='hp'&&s!='att'){const c=s=='mn'?'#ffd070':s=='wc'?'#7ac040':s=='fs'?'#bfe8ff':'#ff9a40';for(let i=0;i<12;i++)fw.push({x:(o.x+.5)*TS,y:(o.y+.4)*TS-20,vx:rnd(-90,90),vy:rnd(-260,-80),t:0,c,s:1})}};
 give=(it,count=1)=>{const i=STACKABLE.has(it)&&INV.includes(it)?INV.indexOf(it):INV.indexOf(null),r=_give(it,count);if(r&&i>=0){const e=$('inv').children[i];e&&e.classList.add('pop')}return r};
+const _useObj=useObj,_castSpell=castSpell,_invUse=invUse,_equipItem=equipItem;
+useObj=o=>{P.actionFlash={type:'interact',tick:tk};_useObj(o)};
+castSpell=(spell,m=null)=>{P.actionFlash={type:spell.teleport?'teleport':'magic',tick:tk};_castSpell(spell,m)};
+invUse=i=>{const id=INV[i];P.actionFlash={type:IT[id]?.h?'eat':IT[id]?.potion?'potion':IT[id]?.prayerXp?'prayer':'item',tick:tk};_invUse(i)};
+equipItem=i=>{P.actionFlash={type:'equip',tick:tk};_equipItem(i)};
 kill=(m,style='f')=>{gh.push({t:m.t,x:m.x,y:m.y,f:m.f,a:0});_kill(m,style)};
 draw=now=>{const dt=Math.min(.05,(now-pl)/1000||0);pl=now;_draw(now);const t=now/1000,fr=Math.min(1,(now-lastT)/TICK),ix=P.px+(P.x-P.px)*fr,iy=P.py+(P.y-P.py)*fr;
   g.save();g.translate(Math.round(cam.x),Math.round(cam.y));
   if(P.px!=P.x||P.py!=P.y)if(Math.random()<.35)du.push({x:(ix+.5)*TS+rnd(-5,5),y:(iy+1)*TS-6,a:0});
   for(const d of du){d.a+=dt;g.fillStyle=`rgba(210,190,150,${.4*(1-d.a/.6)})`;g.beginPath();g.arc(d.x,d.y-d.a*14,2+d.a*9,0,7);g.fill()}du=du.filter(d=>d.a<.6);
+  if(P.act?.o&&P.cd>0){
+    const o=P.act.o,tx=(o.x+.5)*TS,ty=(o.y+1)*TS-14;
+    const kind=o.t=='cu'||o.t=='tin'||o.t=='fe'||o.t=='ag'||o.t=='coal'?'mine':
+      o.t=='tree'||o.t=='oak'||o.t=='willow'?'wood':
+      o.t=='f1'||o.t=='f2'||o.t=='f3'?'fish':
+      o.t=='range'?'cook':o.t=='furnace'?'smelt':'interact';
+    if(Math.random()<dt*18){
+      const mine=kind=='mine',wood=kind=='wood',fish=kind=='fish',hot=kind=='cook'||kind=='smelt';
+      ae.push({type:kind,x:tx+rnd(-10,10),y:ty+rnd(-8,8),vx:rnd(-35,35),vy:rnd(hot?-150:-110,hot?-70:-20),life:0,color:mine?'#ffd070':wood?'#86c84a':fish?'#9bdcff':hot?'#ff9a35':'#ffe14a',size:hot?rnd(2,4):rnd(1.5,3)});
+    }
+  }
+  for(const p of ae){
+    p.life+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.type=='fish'?0:260*dt;
+    g.globalAlpha=Math.max(0,1-p.life/.75);g.fillStyle=p.color;g.beginPath();g.arc(p.x,p.y,p.size*(1-p.life/1.5),0,7);g.fill();
+  }g.globalAlpha=1;ae=ae.filter(p=>p.life<.75);
+  if(P.act?.o&&P.cd>0){
+    const o=P.act.o,px=(ix+.5)*TS,py=(iy+.5)*TS-28;
+    const hot=o.t=='range'||o.t=='furnace',fish=o.t=='f1'||o.t=='f2'||o.t=='f3';
+    g.save();g.translate(px,py);g.globalAlpha=.75+.25*Math.sin(t*12);
+    g.strokeStyle=hot?'#ff9a35':fish?'#9bdcff':'#ffe14a';g.lineWidth=2;
+    g.beginPath();g.arc(0,0,hot?14:18,-1.2+Math.sin(t*8)*.35,.8+Math.sin(t*8)*.35);g.stroke();
+    if(fish){g.beginPath();g.ellipse((o.x-P.x)*TS,(o.y-P.y)*TS,12,5,0,0,7);g.stroke()}
+    g.restore();
+  }
+  if(P.actionFlash){
+    const age=tk-P.actionFlash.tick;
+    if(age<=3){
+      const px=(ix+.5)*TS,py=(iy+.5)*TS-28,r=12+age*7;
+      g.save();g.translate(px,py);g.globalAlpha=Math.max(0,1-age/4);
+      if(P.actionFlash.type=='teleport'||P.actionFlash.type=='magic'||P.actionFlash.type=='prayer'){
+        g.strokeStyle=P.actionFlash.type=='teleport'?'#9ef0ff':'#ffe14a';g.lineWidth=3;
+        for(let i=0;i<8;i++){const a=i/8*7+age*.5;g.beginPath();g.moveTo(Math.cos(a)*r*.45,Math.sin(a)*r*.45);g.lineTo(Math.cos(a)*r,Math.sin(a)*r);g.stroke()}
+      }else{
+        g.fillStyle=P.actionFlash.type=='eat'?'#9de46d':P.actionFlash.type=='potion'?'#ad82ff':'#fff';g.beginPath();g.arc(0,0,4+age*2,0,7);g.fill();
+      }
+      g.restore();
+    }else P.actionFlash=null;
+  }
   for(let i=0;i<6;i++){const p=(t/1.6+i/6)%1;g.fillStyle=`rgba(120,120,125,${.32*(1-p)})`;g.beginPath();g.arc(31.5*TS+Math.sin(p*6+i)*5,29*TS-18-p*60,4+p*10,0,7);g.fill()}
   for(const o of gh){o.a+=dt;const k=o.a/.7,cx=(o.x+.5)*TS,by=(o.y+1)*TS-4;g.save();g.globalAlpha=Math.max(0,1-k);g.translate(cx,by);g.rotate(k*1.3*o.f);g.translate(-cx,-by);o.t=='c'?_chicken(cx,by,0,o.f):_person(cx,by,GOB,0,o.f);g.restore()}gh=gh.filter(o=>o.a<.7);
   for(const p of fw){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;g.globalAlpha=Math.max(0,1-p.t/1.1);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.s?2.5:3.2,0,7);g.fill()}g.globalAlpha=1;fw=fw.filter(p=>p.t<1.1);
