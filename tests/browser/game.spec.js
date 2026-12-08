@@ -1,0 +1,175 @@
+import { expect, test } from '@playwright/test';
+
+const errorsByPage = new WeakMap();
+const evaluateGame = (page, source) => page.evaluate(code => eval(code), source);
+
+test.beforeEach(async ({ page }) => {
+  const errors = [];
+  errorsByPage.set(page, errors);
+  page.on('pageerror', error => errors.push(error.stack || error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Žaisti' }).click();
+});
+
+test.afterEach(async ({ page }) => {
+  expect(errorsByPage.get(page)).toEqual([]);
+});
+
+test('all combat panels render and preserve the inventory grid', async ({ page }) => {
+  await page.locator('#t5').click();
+  await expect(page.locator('#spell-list [data-spell]')).toHaveCount(13);
+  await page.locator('[data-spell="wind_strike"]').click();
+  await expect(page.locator('[data-spell="wind_strike"]')).toHaveClass(/selected/);
+  await page.locator('#t6').click();
+  await expect(page.locator('#prayer-list [data-prayer]')).toHaveCount(10);
+  await page.locator('[data-prayer="thick_skin"]').click();
+  await expect(page.locator('[data-prayer="thick_skin"]')).toHaveClass(/active/);
+  await page.locator('#t3').click();
+  await expect(page.locator('#combat-style option')).toHaveCount(4);
+  await page.locator('#t1').click();
+  await expect(page.locator('#inv')).toHaveCSS('display', 'grid');
+  await expect(page.locator('#inv .sl')).toHaveCount(28);
+});
+
+test('a legacy save loads and upgrades without losing inventory or gold', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rz1', JSON.stringify({
+    xp: { att: 12, str: 0, def: 0, hp: 1154, wc: 0, mn: 0, fs: 0, ck: 0, sm: 0 },
+    inv: ['log'],
+    gp: 23
+  })));
+  await page.reload();
+  await page.getByRole('button', { name: 'Žaisti' }).click();
+  const migrated = await evaluateGame(page, 'save(); JSON.parse(localStorage.getItem("rz1"))');
+  expect(migrated.version).toBe(3);
+  expect(migrated.inv[0]).toBe('log');
+  expect(migrated.gp).toBe(23);
+  expect(migrated.xp.att).toBe(12);
+});
+
+test('a version 2 world migrates and gains bosses and an altar', async ({ page }) => {
+  const legacy = await evaluateGame(page, `(()=>{
+    const s=currentSave();s.version=2;
+    delete s.stacks;delete s.prayer;delete s.combatStyle;delete s.ammo;
+    delete s.equip.ammo;delete s.player.boosts;delete s.player.burn;delete s.player.rooted;
+    s.world.mobs=s.world.mobs.filter(m=>!MB[m.t].boss);
+    s.world.objects=s.world.objects.filter(o=>o.t!=='altar');
+    s.world.mobs.forEach(m=>delete m.specialCd);
+    localStorage.setItem('rz1',JSON.stringify(s));return true;
+  })()`);
+  expect(legacy).toBe(true);
+  await page.reload();
+  const upgraded = await evaluateGame(page, `({
+    locked:saveLocked,version:JSON.parse(localStorage.getItem('rz1')).version,
+    bosses:mobs.filter(m=>MB[m.t].boss).length,altar:[...OBJ.values()].some(o=>o.t==='altar')
+  })`);
+  expect(upgraded).toEqual({ locked: false, version: 2, bosses: 2, altar: true });
+});
+
+test('ranged combat consumes one equipped arrow and grants ranged XP', async ({ page }) => {
+  const result = await evaluateGame(page, `(()=>{
+    give('shortbow'); equipItem(INV.indexOf('shortbow'));
+    give('bronze_arrow',5); equipItem(INV.indexOf('bronze_arrow'));
+    const m=mobs.find(m=>m.t==='c');m.x=P.x+1;m.y=P.y;m.hx=m.x;m.hy=m.y;m.hp=m.max=MB.c.hp;
+    COMBAT_STYLE='ranged_accurate';
+    const original=Math.random,rolls=[.1,.5];Math.random=()=>rolls.shift()??.5;
+    shoot(m);P.cd=0;doAct();Math.random=original;
+    return{ammo:AMMO,xp:XP.rng,hp:m.hp};
+  })()`);
+  expect(result.ammo).toBe(4);
+  expect(result.xp).toBeGreaterThan(0);
+  expect(result.hp).toBeLessThan(3);
+});
+
+test('magic spells spend runes, grant XP, and teleport', async ({ page }) => {
+  const result = await evaluateGame(page, `(()=>{
+    XP.mg=50000;give('air_rune',5);give('mind_rune',2);
+    const m=mobs.find(m=>m.t==='c');m.x=P.x+1;m.y=P.y;m.hx=m.x;m.hy=m.y;m.hp=m.max=MB.c.hp;
+    const original=Math.random,rolls=[.1,.5];Math.random=()=>rolls.shift()??.5;
+    castSpell(SPELLS[0],m);P.cd=0;doAct();Math.random=original;
+    const hp=m.hp,air=stackCount('air_rune'),xp=XP.mg;
+    give('law_rune',1);castSpell(SPELLS.find(s=>s.id==='home_teleport'));
+    return{hp,air,airAfter:stackCount('air_rune'),law:stackCount('law_rune'),xp,x:P.x,y:P.y,spells:SPELLS.length};
+  })()`);
+  expect(result.spells).toBeGreaterThanOrEqual(12);
+  expect(result.hp).toBeLessThan(3);
+  expect(result.air).toBe(4);
+  expect(result.airAfter).toBe(1);
+  expect(result.law).toBe(1);
+  expect(result.xp).toBeGreaterThan(50000);
+  expect([result.x, result.y]).toEqual([29, 33]);
+});
+
+test('food heals during combat and potions boost combat levels', async ({ page }) => {
+  const result = await evaluateGame(page, `(()=>{
+    give('cs');P.hp=1;P.cd=0;const m=mobs.find(m=>m.t==='c');P.act={t:'f',m};
+    invUse(INV.indexOf('cs'));const hp=P.hp,continues=P.act.t==='f';
+    give('strength_potion');invUse(INV.indexOf('strength_potion'));
+    return{hp,continues,boost:P.boosts.str,effective:effectiveLevel('str'),remaining:INV.includes('strength_potion')};
+  })()`);
+  expect(result.hp).toBe(4);
+  expect(result.continues).toBe(true);
+  expect(result.boost).toBe(30);
+  expect(result.effective).toBeGreaterThan(1);
+  expect(result.remaining).toBe(false);
+});
+
+test('prayers drain energy, altars restore it, and bosses use unique abilities', async ({ page }) => {
+  const result = await evaluateGame(page, `(()=>{
+    XP.pr=5000;PRAYER.points=L('pr');rPrayer();
+    PRAYER.active=['thick_skin'];PRAYER.drain=0;
+    for(let i=0;i<10;i++)tick();
+    const drained=PRAYER.points;
+    PRAYER.points=0;P.x=27;P.y=29;P.cd=0;P.act={t:'o',o:OBJ.get(key(28,29))};doAct();
+    const restored=PRAYER.points;
+    P.hp=100;P.act=null;P.path=[];
+    const forest=mobs.find(m=>m.t==='fg');forest.x=P.x+1;forest.y=P.y;forest.specialCd=1;
+    tick();const rooted=P.rooted;
+    const wyrm=mobs.find(m=>m.t==='cw');wyrm.x=P.x+2;wyrm.y=P.y;wyrm.specialCd=1;
+    tick();const burned=P.burn;
+    P.act=null;P.path=[];P.hp=1;P.burn=1;P.rooted=2;P.boosts.str=10;PRAYER.active=['thick_skin'];tk=2;tick();
+    return{drained,restored,max:L('pr'),rooted,burn:burned,deathBurn:P.burn,deathRoot:P.rooted,boost:P.boosts.str,active:PRAYER.active.length,bosses:mobs.filter(m=>MB[m.t].boss).length};
+  })()`);
+  expect(result.drained).toBeLessThan(result.restored);
+  expect(result.restored).toBe(result.max);
+  expect(result.rooted).toBeGreaterThan(0);
+  expect(result.burn).toBeGreaterThan(0);
+  expect(result.bosses).toBe(2);
+  expect(result.deathBurn).toBe(0);
+  expect(result.deathRoot).toBe(0);
+  expect(result.boost).toBe(0);
+  expect(result.active).toBe(0);
+});
+
+test('new equipment, ammunition, prayer, and skill data survive reload', async ({ page }) => {
+  await evaluateGame(page, `(()=>{
+    give('shortbow');equipItem(INV.indexOf('shortbow'));
+    give('iron_arrow',12);equipItem(INV.indexOf('iron_arrow'));
+    give('air_rune',15);XP.mg=1200;XP.pr=1200;
+    PRAYER.points=2;PRAYER.active=['thick_skin'];
+    COMBAT_STYLE='ranged_rapid';save();
+  })()`);
+  await page.reload();
+  const state = await evaluateGame(page, `({
+    version:JSON.parse(localStorage.getItem('rz1')).version,
+    weapon:EQUIP.weapon,ammo:EQUIP.ammo,ammoCount:AMMO,
+    runes:stackCount('air_rune'),prayer:PRAYER.points,
+    active:PRAYER.active,style:COMBAT_STYLE,mg:XP.mg
+  })`);
+  expect(state).toMatchObject({
+    version: 3, weapon: 'shortbow', ammo: 'iron_arrow', ammoCount: 12,
+    runes: 15, prayer: 2, active: ['thick_skin'], style: 'ranged_rapid', mg: 1200
+  });
+});
+
+test('combat panels remain usable at a mobile viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.locator('#t5').click();
+  await expect(page.locator('#spell-list')).toBeVisible();
+  await page.locator('#t6').click();
+  await expect(page.locator('#prayer-list')).toBeVisible();
+  const panel = await page.locator('#side').boundingBox();
+  expect(panel.x + panel.width).toBeLessThanOrEqual(375);
+});
