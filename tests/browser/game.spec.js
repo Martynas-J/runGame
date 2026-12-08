@@ -126,7 +126,7 @@ test('mobile tap coordinates match the visible tile and center the player in the
     click(event,false);
     return{
       target,mapped,pathEnd:P.path.at(-1),
-      playerX:cam.x+(P.x+.5)*TS,availableMapCenter:$('side').getBoundingClientRect().left/2
+      playerX:cam.x+(P.x+.5)*TS,availableMapCenter:W/2
     };
   })()`);
   expect(result.mapped).toEqual(result.target);

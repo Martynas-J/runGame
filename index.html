@@ -737,7 +737,7 @@ function drawCombatEffect(){
 function draw(now){
   const f=Math.min(1,(now-lastT)/TICK),ix=P.px+(P.x-P.px)*f,iy=P.py+(P.y-P.py)*f;
   const mobile=W<=600;
-  const viewX=mobile?$('side').getBoundingClientRect().left/2:W/2,viewY=mobile?H*.38:H/2;
+  const viewX=W/2,viewY=mobile?H*.38:H/2;
   cam.x=viewX-(ix*TS+TS/2);cam.y=viewY-(iy*TS+TS/2);
   const x0=Math.max(0,Math.floor(-cam.x/TS)),y0=Math.max(0,Math.floor(-cam.y/TS)),x1=Math.min(N-1,Math.ceil((W-cam.x)/TS)),y1=Math.min(N-1,Math.ceil((H-cam.y)/TS));
   g.fillStyle='#10230a';g.fillRect(0,0,W,H);g.save();g.translate(Math.round(cam.x),Math.round(cam.y));
@@ -885,7 +885,7 @@ const nb=(x,y)=>TG[y]?.[x];
 function draw(now){
   const f=Math.min(1,(now-lastT)/TICK),ix=P.px+(P.x-P.px)*f,iy=P.py+(P.y-P.py)*f;
   const mobile=W<=600;
-  const viewX=mobile?$('side').getBoundingClientRect().left/2:W/2,viewY=mobile?H*.38:H/2;
+  const viewX=W/2,viewY=mobile?H*.38:H/2;
   cam.x=viewX-(ix*TS+TS/2);cam.y=viewY-(iy*TS+TS/2);
   const x0=Math.max(0,Math.floor(-cam.x/TS)),y0=Math.max(0,Math.floor(-cam.y/TS)),x1=Math.min(N-1,Math.ceil((W-cam.x)/TS)),y1=Math.min(N-1,Math.ceil((H-cam.y)/TS)),dir=[[0,-1],[1,0],[0,1],[-1,0]];
   g.fillStyle='#0b1a08';g.fillRect(0,0,W,H);g.save();g.translate(Math.round(cam.x),Math.round(cam.y));
