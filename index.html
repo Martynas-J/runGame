@@ -7,7 +7,6 @@
 <meta name="claude:search" content="Senos mokyklos MMO tipo žaidimas naršyklėje, panašus į RuneScape. Spaudi, kad eitum, kirsti medžius, kasi rūdą, žvejoji, kepi, kovoji su goblinais ir kelia įgūdžių lygius. Progresas išsaugomas naršyklėje.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--st:#3b3227;--bd:#1c150e;--hi:#6a5a40;--tan:#cfc39c}
-:root{--ui-scale:.85;--ui-side-width:190px}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%;margin:0;background:#1d3a14;font-family:Verdana,Tahoma,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;color:#fff}
 canvas#c{position:fixed;inset:0;display:block}
@@ -20,32 +19,22 @@ canvas#c{position:fixed;inset:0;display:block}
 #side{position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:204px;background:var(--st);border:3px solid var(--bd);box-shadow:inset 0 0 0 2px var(--hi);border-radius:4px}
 #tabs{display:flex}#tabs button{flex:1;background:#2a2219;border:0;border-bottom:2px solid var(--bd);color:#e8dcb8;font-size:20px;padding:5px;cursor:pointer}
 #tabs button.on{background:var(--st);border-bottom-color:var(--st)}
-#inv,#sk,#gear,#quests,#magic,#prayer,#options{max-height:min(48vh,410px);overflow-y:auto}
+#inv,#sk,#gear,#quests{max-height:min(48vh,410px);overflow-y:auto}
 #inv{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px}
 .sl{height:42px;display:grid;place-items:center;font-size:26px;background:rgba(0,0,0,.22);border-radius:3px;cursor:pointer}
 #sk{display:none;grid-template-columns:1fr 1fr;gap:3px;padding:6px;font-size:12px}
 .skc{background:rgba(0,0,0,.28);padding:6px 4px;border-radius:3px;display:flex;justify-content:space-between;align-items:center;cursor:default}
-#gear,#quests,#magic,#prayer,#options{display:none;padding:6px;font-size:12px}
+#gear,#quests{display:none;padding:6px;font-size:12px}
 #gear-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .eq{min-height:44px;background:rgba(0,0,0,.24);padding:5px;border-radius:4px;display:flex;align-items:center;gap:6px}
 #combat-stats{margin-top:6px;line-height:1.6;color:#eadbb5}
-#combat-style{width:100%;margin:0 0 6px;padding:5px;background:#2a2219;color:#e8dcb8;border:1px solid var(--bd);border-radius:4px}
-.setting-row{display:grid;gap:4px;margin:6px 0;color:#eadbb5}
-.setting-row select{width:100%;min-height:44px;padding:5px;background:#2a2219;color:#e8dcb8;border:1px solid var(--bd);border-radius:4px;font:inherit}
-#options-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13px;font-weight:bold}
-#options-close{width:44px;height:44px;background:#2a2219;color:#e8dcb8;border:1px solid var(--bd);border-radius:4px;font-size:18px;cursor:pointer}
-#settings-button{position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:10;min-height:44px;padding:8px 12px;background:#2a2219;color:#ffe14a;border:2px solid var(--bd);border-radius:5px;font:inherit;font-weight:bold;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.45)}
-#spell-list,#prayer-list{display:grid;gap:4px;margin-top:6px}
-.spell,.prayer-action{width:100%;padding:6px;background:rgba(0,0,0,.24);border:1px solid var(--bd);border-radius:4px;color:#e8dcb8;text-align:left;font:inherit;cursor:pointer}
-.spell.selected,.prayer-action.active{background:#655128;border-color:#ffe14a}
-#magic-status,#prayer-status{line-height:1.6;color:#eadbb5}
 .quest{background:rgba(0,0,0,.22);padding:7px;margin-bottom:5px;border-radius:4px;line-height:1.5}
 #save-tools{display:flex;gap:4px;padding:0 6px 6px}
 #save-tools button{flex:1;background:#2a2219;color:#e8dcb8;border:1px solid var(--bd);border-radius:3px;padding:5px 2px;font:inherit;cursor:pointer}
 #gp{padding:2px 8px 6px;font-size:12px;color:#ffe14a}
 #chat{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:min(430px,calc(100vw - 232px));height:118px;background:var(--tan);color:#111;border:3px solid var(--bd);box-shadow:inset 0 0 0 2px #8e8157;border-radius:4px;font-size:13px;overflow-y:auto;padding:5px 8px;box-sizing:border-box;line-height:1.35}
 #chat p{margin:0}#chat .b{color:#0a1ec8}#chat .r{color:#b00000}#chat .g{color:#0a6a0a}
-#cm{position:fixed;display:none;background:#5d5448;border:2px solid #000;font-size:13px;width:min(190px,calc(100vw - 16px));max-height:min(65vh,420px);overflow-y:auto;z-index:9}
+#cm{position:fixed;display:none;background:#5d5448;border:2px solid #000;font-size:13px;min-width:150px;z-index:9}
 #cm div{padding:4px 8px;cursor:pointer;color:#fff}#cm div:hover{background:#7a6c5a}#cm div:first-child{background:#000;color:#fff;cursor:default}
 #ov{position:fixed;inset:0;display:grid;place-items:center;background:rgba(12,22,8,.9);text-align:center;padding:24px}
 #ov div{max-width:470px}#ov h1{font-size:clamp(34px,8vw,56px);margin:0 0 12px;color:#ffe14a;text-shadow:3px 3px 0 #000}
@@ -53,15 +42,13 @@ canvas#c{position:fixed;inset:0;display:block}
 #go{font:inherit;font-size:18px;padding:12px 32px;background:#8a6a24;color:#fff;border:3px solid #1c150e;border-radius:4px;cursor:pointer;font-weight:700}
 #go:focus-visible{outline:2px solid #ffe14a;outline-offset:2px}
 @media(max-width:600px){
-  #side{right:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:var(--ui-side-width);max-height:calc(52vh*var(--ui-scale));overflow-y:auto}
-  #tabs button{font-size:calc(20px*var(--ui-scale));padding:calc(5px*var(--ui-scale))}
-  #inv,#sk,#gear,#quests,#magic,#prayer,#options{max-height:calc(36vh*var(--ui-scale))}
-  #chat{left:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:calc(100vw - var(--ui-side-width) - 10px);height:calc(96px*var(--ui-scale));font-size:calc(11px*var(--ui-scale))}
-  #mmw{width:calc(96px*var(--ui-scale));height:calc(96px*var(--ui-scale));right:5px;top:calc(env(safe-area-inset-top,0px) + 5px)}
-  #hv{left:5px;top:calc(env(safe-area-inset-top,0px) + 5px);font-size:calc(12px*var(--ui-scale))}
+  #side{right:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:min(190px,48vw);max-height:52vh;overflow-y:auto}
+  #inv,#sk,#gear,#quests{max-height:36vh}
+  #chat{left:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:calc(100vw - min(210px,52vw));height:96px;font-size:11px}
+  #mmw{width:96px;height:96px;right:5px;top:calc(env(safe-area-inset-top,0px) + 5px)}
+  #hv{left:5px;top:calc(env(safe-area-inset-top,0px) + 5px);font-size:12px}
   #hb{left:5px;top:calc(env(safe-area-inset-top,0px) + 32px);width:110px}
-  #settings-button{left:5px;top:calc(env(safe-area-inset-top,0px) + 66px);min-height:44px;padding:8px 10px;font-size:12px}
-  .sl{height:calc(36px*var(--ui-scale));font-size:calc(22px*var(--ui-scale))}
+  .sl{height:36px;font-size:22px}
 }
 </style>
 </head>
@@ -69,12 +56,10 @@ canvas#c{position:fixed;inset:0;display:block}
 <canvas id="c"></canvas>
 <div id="hv">Eiti čia</div>
 <div id="hb"><i></i><span></span></div>
-<button id="settings-button" type="button" aria-label="Atidaryti nustatymus">⚙ Nustatymai</button>
 <div id="mmw"><canvas id="mm" width="128" height="128"></canvas></div>
 <div id="chat"></div>
-<div id="side"><div id="tabs"><button id="t1" class="on" title="Kuprinė" aria-label="Kuprinė">🎒</button><button id="t2" title="Įgūdžiai" aria-label="Įgūdžiai">📊</button><button id="t3" title="Įranga ir kova" aria-label="Įranga ir kova">🛡️</button><button id="t4" title="Užduotys" aria-label="Užduotys">📜</button><button id="t5" title="Magija" aria-label="Magija">✨</button><button id="t6" title="Maldos" aria-label="Maldos">🙏</button><button id="t7" title="Nustatymai" aria-label="Nustatymai">⚙️</button></div>
-<div id="inv"></div><div id="sk"></div><div id="gear"><select id="combat-style" aria-label="Kovos stilius"></select><div id="gear-grid"></div><div id="combat-stats"></div></div><div id="quests"></div><div id="magic"><div id="magic-status"></div><div id="spell-list"></div></div><div id="prayer"><div id="prayer-status"></div><div id="prayer-list"></div></div>
-<div id="options"><div id="options-header"><span>Nustatymai</span><button id="options-close" type="button" aria-label="Uždaryti nustatymus">×</button></div><label class="setting-row" for="resolution-select">Žaidimo kokybė<select id="resolution-select" aria-label="Žaidimo kokybė"><option value="low">Maža – našesni telefonai</option><option value="auto" selected>Automatinė</option><option value="high">Aukšta – aiškesnis vaizdas</option></select></label><label class="setting-row" for="ui-scale-select">Sąsajos dydis<select id="ui-scale-select" aria-label="Sąsajos dydis"><option value="small">Mažas – viskas tilps</option><option value="compact" selected>Kompaktiškas</option><option value="normal">Įprastas</option><option value="large">Didelis</option></select></label></div>
+<div id="side"><div id="tabs"><button id="t1" class="on" title="Kuprinė" aria-label="Kuprinė">🎒</button><button id="t2" title="Įgūdžiai" aria-label="Įgūdžiai">📊</button><button id="t3" title="Įranga ir kova" aria-label="Įranga ir kova">🛡️</button><button id="t4" title="Užduotys" aria-label="Užduotys">📜</button></div>
+<div id="inv"></div><div id="sk"></div><div id="gear"><div id="gear-grid"></div><div id="combat-stats"></div></div><div id="quests"></div>
 <div id="save-tools"><button id="export-save" title="Atsisiųsti išsaugojimą">Eksportuoti</button><button id="import-save" title="Įkelti išsaugojimą">Importuoti</button><input id="save-file" type="file" accept="application/json,.json" hidden></div><div id="gp"></div></div>
 <div id="cm"></div>
 <div id="ov"><div><h1>Rūnų žemė</h1>
@@ -84,74 +69,24 @@ canvas#c{position:fixed;inset:0;display:block}
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),M=$('mm').getContext('2d');
 const N=60,TS=40,TICK=450,rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),key=(x,y)=>y*N+x;
 const D=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-let W,H,RESOLUTION_MODE='auto',UI_SCALE_MODE='compact';
-try{const savedMode=localStorage.getItem('rz-resolution');if(['low','auto','high'].includes(savedMode))RESOLUTION_MODE=savedMode}catch(e){}
-try{const savedUiScale=localStorage.getItem('rz-ui-scale');if(['small','compact','normal','large'].includes(savedUiScale))UI_SCALE_MODE=savedUiScale}catch(e){}
-function applyUiScale(){
-  const scales={small:.72,compact:.85,normal:1,large:1.12};
-  const scale=scales[UI_SCALE_MODE]||.85;
-  const sideWidth=Math.round(Math.min(190,innerWidth*.48)*scale);
-  document.documentElement.style.setProperty('--ui-scale',String(scale));
-  document.documentElement.style.setProperty('--ui-side-width',sideWidth+'px');
-}
-function resolutionScale(){
-  const d=Math.min(devicePixelRatio||1,2);
-  if(RESOLUTION_MODE==='low')return .75;
-  if(RESOLUTION_MODE==='high')return Math.min(Math.max(d,1.5),2);
-  return d;
-}
-function rs(){applyUiScale();const d=resolutionScale();W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
+let W,H;function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
 
 /* ---------- duomenys ---------- */
 const XT=[0,0];{let s=0;for(let L=1;L<99;L++){s+=Math.floor(L+300*2**(L/7));XT[L+1]=Math.floor(s/4)}}
 const lv=x=>{let L=1;while(L<99&&x>=XT[L+1])L++;return L};
-const SK=[['att','Ataka','⚔️'],['str','Jėga','💪'],['def','Gynyba','🛡️'],['hp','Gyvybės','❤️'],['rng','Nuotolinė kova','🏹'],['mg','Magija','✨'],['pr','Maldos','🙏'],['wc','Medkirtystė','🪓'],['mn','Kasyba','⛏️'],['fs','Žvejyba','🎣'],['ck','Virimas','🍳'],['sm','Kalvystė','⚒️']];
+const SK=[['att','Ataka','⚔️'],['str','Jėga','💪'],['def','Gynyba','🛡️'],['hp','Gyvybės','❤️'],['wc','Medkirtystė','🪓'],['mn','Kasyba','⛏️'],['fs','Žvejyba','🎣'],['ck','Virimas','🍳'],['sm','Kalvystė','⚒️']];
 const L=s=>lv(XP[s]);
 const IT={
   log:{n:'Rąstai',i:'🪵',v:2},oak:{n:'Ąžuolo rąstai',i:'🟫',v:5},willow:{n:'Gluosnio rąstai',i:'🌿',v:12},
   cu:{n:'Vario rūda',i:'🟠',v:4},tin:{n:'Alavo rūda',i:'⚪',v:4},fe:{n:'Geležies rūda',i:'⚫',v:10},ag:{n:'Sidabro rūda',i:'⚪',v:18},coal:{n:'Anglis',i:'⬛',v:14},
   rs:{n:'Žalia krevetė',i:'🦐',v:2},rt:{n:'Žalias upėtakis',i:'🐟',v:6},salmon:{n:'Žalia lašiša',i:'🐠',v:12},feather:{n:'Plunksna',i:'🪶',v:1},
-  cs:{n:'Kepta krevetė',i:'🍤',v:4,h:3},ct:{n:'Keptas upėtakis',i:'🍲',v:10,h:7},salmonc:{n:'Kepta lašiša',i:'🍣',v:18,h:12},bn:{n:'Perkepta žuvis',i:'⬛',v:0},bo:{n:'Kaulai',i:'🦴',v:1,prayerXp:15},
+  cs:{n:'Kepta krevetė',i:'🍤',v:4,h:3},ct:{n:'Keptas upėtakis',i:'🍲',v:10,h:7},salmonc:{n:'Kepta lašiša',i:'🍣',v:18,h:12},bn:{n:'Perkepta žuvis',i:'⬛',v:0},bo:{n:'Kaulai',i:'🦴',v:1},
   bronze_bar:{n:'Bronzos luitas',i:'🟤',v:12},iron_bar:{n:'Geležies luitas',i:'🔩',v:24},steel_bar:{n:'Plieno luitas',i:'⚙️',v:55},
   bronze_sword:{n:'Bronzinis kardas',i:'🗡️',v:25,slot:'weapon',req:1,att:3,str:3},iron_sword:{n:'Geležinis kardas',i:'⚔️',v:90,slot:'weapon',req:5,att:7,str:8},
   bronze_shield:{n:'Bronzinis skydas',i:'🛡️',v:30,slot:'shield',req:1,def:5},iron_helm:{n:'Geležinis šalmas',i:'⛑️',v:85,slot:'head',req:5,def:7},
   iron_body:{n:'Geležiniai šarvai',i:'🥋',v:180,slot:'body',req:10,def:12},rune_sword:{n:'Runų kardas',i:'✨',v:1200,slot:'weapon',req:40,att:18,str:20,rare:1},
-  rune_shield:{n:'Runų skydas',i:'🔮',v:950,slot:'shield',req:35,def:22,rare:1},
-  air_rune:{n:'Oro runa',i:'🌪️',v:2},water_rune:{n:'Vandens runa',i:'💧',v:3},earth_rune:{n:'Žemės runa',i:'🪨',v:4},fire_rune:{n:'Ugnies runa',i:'🔥',v:5},
-  mind_rune:{n:'Proto runa',i:'🧠',v:4},chaos_rune:{n:'Chaoso runa',i:'🌀',v:12},death_rune:{n:'Mirties runa',i:'💀',v:35},law_rune:{n:'Įstatymo runa',i:'📜',v:20},
-  shortbow:{n:'Trumpasis lankas',i:'🏹',v:45,slot:'weapon',style:'ranged',req:1,rng:6},longbow:{n:'Ilgasis lankas',i:'🏹',v:180,slot:'weapon',style:'ranged',req:20,rng:12},
-  bronze_arrow:{n:'Bronzinė strėlė',i:'➶',v:2,slot:'ammo'},iron_arrow:{n:'Geležinė strėlė',i:'➶',v:6,slot:'ammo'},steel_arrow:{n:'Plieninė strėlė',i:'➶',v:14,slot:'ammo'},rune_arrow:{n:'Runų strėlė',i:'➶',v:65,slot:'ammo',rare:1},
-  attack_potion:{n:'Atakos mikstūra',i:'🧪',v:35,potion:'att'},strength_potion:{n:'Jėgos mikstūra',i:'🧪',v:35,potion:'str'},
-  defence_potion:{n:'Gynybos mikstūra',i:'🧪',v:35,potion:'def'},prayer_potion:{n:'Maldos mikstūra',i:'🧪',v:50,potion:'prayer'}
+  rune_shield:{n:'Runų skydas',i:'🔮',v:950,slot:'shield',req:35,def:22,rare:1}
 };
-const STACKABLE=new Set(['air_rune','water_rune','earth_rune','fire_rune','mind_rune','chaos_rune','death_rune','law_rune','bronze_arrow','iron_arrow','steel_arrow','rune_arrow']);
-const SPELLS=[
-  {id:'wind_strike',n:'Vėjo smūgis',lv:1,dmg:2,runes:{air_rune:1,mind_rune:1},xp:5.5,elem:'air'},
-  {id:'water_strike',n:'Vandens smūgis',lv:5,dmg:4,runes:{water_rune:1,air_rune:1,mind_rune:1},xp:7,elem:'water'},
-  {id:'earth_strike',n:'Žemės smūgis',lv:9,dmg:6,runes:{earth_rune:1,air_rune:1,mind_rune:1},xp:9,elem:'earth'},
-  {id:'fire_strike',n:'Ugnies smūgis',lv:13,dmg:8,runes:{fire_rune:1,air_rune:2,mind_rune:1},xp:11,elem:'fire'},
-  {id:'wind_bolt',n:'Vėjo strėlė',lv:17,dmg:9,runes:{air_rune:2,chaos_rune:1},xp:13,elem:'air'},
-  {id:'water_bolt',n:'Vandens strėlė',lv:23,dmg:11,runes:{water_rune:2,air_rune:2,chaos_rune:1},xp:16,elem:'water'},
-  {id:'earth_bolt',n:'Žemės strėlė',lv:29,dmg:13,runes:{earth_rune:2,air_rune:2,chaos_rune:1},xp:19,elem:'earth'},
-  {id:'fire_bolt',n:'Ugnies strėlė',lv:35,dmg:15,runes:{fire_rune:2,air_rune:3,chaos_rune:1},xp:22,elem:'fire'},
-  {id:'wind_blast',n:'Vėjo sprogimas',lv:41,dmg:17,runes:{air_rune:3,death_rune:1},xp:25,elem:'air'},
-  {id:'earth_blast',n:'Žemės sprogimas',lv:47,dmg:19,runes:{earth_rune:3,air_rune:3,death_rune:1},xp:28,elem:'earth'},
-  {id:'home_teleport',n:'Grįžimo teleportas',lv:1,teleport:[29,33],runes:{law_rune:1,air_rune:3},xp:30},
-  {id:'mine_teleport',n:'Kasyklos teleportas',lv:20,teleport:[17,45],runes:{law_rune:1,earth_rune:2},xp:42},
-  {id:'lake_teleport',n:'Ežero teleportas',lv:35,teleport:[31,29],runes:{law_rune:2,water_rune:3},xp:60}
-];
-const PRAYERS=[
-  {id:'thick_skin',n:'Tvirta oda',lv:1,drain:1,def:.12,icon:'🛡️'},
-  {id:'burst_strength',n:'Jėgos antplūdis',lv:4,drain:1,str:.12,icon:'💪'},
-  {id:'clarity_thought',n:'Minčių aiškumas',lv:7,drain:1,att:.12,icon:'⚔️'},
-  {id:'sharp_eye',n:'Aštri akis',lv:10,drain:1,rng:.12,icon:'🏹'},
-  {id:'mystic_will',n:'Magiška valia',lv:13,drain:1,mg:.12,icon:'✨'},
-  {id:'steel_skin',n:'Plieninė oda',lv:20,drain:2,def:.25,icon:'🛡️'},
-  {id:'superhuman_strength',n:'Antžmogiška jėga',lv:25,drain:2,str:.20,icon:'💪'},
-  {id:'improved_reflexes',n:'Pagerinti refleksai',lv:30,drain:2,att:.20,icon:'⚔️'},
-  {id:'eagle_eye',n:'Erelio akis',lv:40,drain:3,rng:.20,icon:'🏹'},
-  {id:'mystic_lore',n:'Magiška išmintis',lv:45,drain:3,mg:.20,icon:'✨'}
-];
 const OT={tree:{n:'Medis',a:'Kirsti',sk:'wc',req:1,xp:25,it:'log',p:.45,dp:.5,rt:[10,18],ex:'Paprastas medis.'},
 oak:{n:'Ąžuolas',a:'Kirsti',sk:'wc',req:15,xp:38,it:'oak',p:.3,dp:.6,rt:[16,26],ex:'Tvirtas ąžuolas.'},
 cu:{n:'Vario gysla',a:'Kasti',sk:'mn',req:1,xp:18,it:'cu',p:.5,dp:1,rt:[8,14],ex:'Joje matyti vario rūda.'},
@@ -164,35 +99,30 @@ willow:{n:'Gluosnis',a:'Kirsti',sk:'wc',req:30,xp:68,it:'willow',p:.24,dp:.55,rt
 ag:{n:'Sidabro gysla',a:'Kasti',sk:'mn',req:20,xp:42,it:'ag',p:.3,dp:1,rt:[14,24],ex:'Sidabro rūdai reikia 20 kasybos lygio.'},
 coal:{n:'Anglies gysla',a:'Kasti',sk:'mn',req:30,xp:55,it:'coal',p:.28,dp:1,rt:[16,26],ex:'Angliai reikia 30 kasybos lygio.'},
 range:{n:'Viryklė',a:'Kepti žuvį',ex:'Karšta viryklė.'},furnace:{n:'Lydymo krosnis',a:'Lydyti rūdą',ex:'Čia galima lydyti rūdą į luitus.'},
-shop:{n:'Pardavėjas',a:'Prekiauti su',ex:'Superka visus išteklius.'},npc:{n:'Miesto gyventojas',a:'Kalbėtis su',ex:'Vietinis gyventojas.'},hut:{n:'Kalnakasių namelis',a:'Apžiūrėti',ex:'Nedidelis namelis, kuriame ilsisi kalnakasiai.'},cave:{n:'Seni kalnakasių urvai',a:'Tyrinėti',ex:'Iš urvo sklinda šaltas oras. Aplink girdėti skeletų žingsniai.'},
-altar:{n:'Senovinis altorius',a:'Atkurti maldos energiją',ex:'Altorius atkuria visą maldos energiją.'}};
+shop:{n:'Pardavėjas',a:'Prekiauti su',ex:'Superka visus išteklius.'},npc:{n:'Miesto gyventojas',a:'Kalbėtis su',ex:'Vietinis gyventojas.'},hut:{n:'Kalnakasių namelis',a:'Apžiūrėti',ex:'Nedidelis namelis, kuriame ilsisi kalnakasiai.'},cave:{n:'Seni kalnakasių urvai',a:'Tyrinėti',ex:'Iš urvo sklinda šaltas oras. Aplink girdėti skeletų žingsniai.'}};
 const MB={
   c:{n:'Višta',lv:1,hp:3,mx:1,ag:0,def:0,gp:[1,3],bn:.4,xp:8,loot:[['feather',1]],ex:'Daug plunksnų, mažai proto.'},
   g:{n:'Goblinas',lv:2,hp:9,mx:3,ag:3,def:2,gp:[3,10],bn:.6,xp:22,loot:[['cu',.16],['bronze_sword',.025]],ex:'Piktas žalias padaras.'},
   r:{n:'Urvų žiurkė',lv:3,hp:7,mx:2,ag:2,def:1,gp:[2,6],bn:.2,xp:18,loot:[['bo',.12],['bronze_shield',.015]],ex:'Greita, bet silpna žiurkė.'},
   w:{n:'Pilkoji vilkė',lv:8,hp:22,mx:5,ag:4,def:5,gp:[8,20],bn:.3,xp:55,loot:[['iron_sword',.012],['iron_helm',.018]],ex:'Teritorinė plėšrūnė, vejasi arti esančius keliautojus.'},
   s:{n:'Sargybos skeletas',lv:18,hp:42,mx:8,ag:3,def:12,gp:[18,42],bn:.45,xp:115,loot:[['iron_body',.025],['rune_sword',.002],['rune_shield',.004]],ex:'Tvirtas senųjų griuvėsių sargas.'}
-  ,fg:{n:'Miško globėjas',lv:38,hp:220,mx:13,ag:7,def:24,gp:[120,240],bn:.8,xp:360,boss:true,special:'roots',loot:[['rune_arrow',.2],['longbow',.08],['earth_rune',.9]],ex:'Senovinis bosas: šaknų gniaužtais sustabdo ir smogia keliautojams.'}
-  ,cw:{n:'Urvo wyrmas',lv:62,hp:420,mx:20,ag:8,def:38,gp:[260,520],bn:.9,xp:760,boss:true,special:'breath',loot:[['rune_sword',.08],['rune_shield',.08],['fire_rune',1]],ex:'Senas požemių bosas, alsuojantis deginančia ugnimi.'}
 };
 const MLOOK={
   g:{shirt:'#6a4a22',pants:'#4a3a1a',skin:'#5faa3a',hair:'#3a6a1a',ears:1,club:1},
   r:{shirt:'#66534a',pants:'#49352d',skin:'#9a7661',hair:'#483128'},
   w:{shirt:'#8d8a80',pants:'#5b5954',skin:'#b8b2a2',hair:'#625e56',ears:1},
   s:{shirt:'#b9b8a8',pants:'#6c6b64',skin:'#d0cfc3',hair:'#77766d',club:1}
-  ,fg:{shirt:'#335b24',pants:'#302b22',skin:'#5b7042',hair:'#4b2d1a',ears:1,club:1}
-  ,cw:{shirt:'#7b2c20',pants:'#403028',skin:'#8e4938',hair:'#301b18',ears:1,club:1}
 };
 
 /* ---------- pasaulis ---------- */
-let TG,OBJ,mobs,P,XP={att:0,str:0,def:0,hp:1154,rng:0,mg:0,pr:0,wc:0,mn:0,fs:0,ck:0,sm:0},INV=Array(28).fill(null),STACKS={},BANK=[],GP=0,AMMO=0,tk=0,lastT=0,started=false,mmT,saveLocked=false,saveErrorShown=false,savedGame=null,saveBackupText=null,EQUIP={weapon:null,shield:null,head:null,body:null,ammo:null},PRAYER={points:1,active:[],drain:0},COMBAT_STYLE='accurate',SELECTED_SPELL=null,QUESTS={rats:{status:'available',kills:0},lumber:{status:'available',logs:0}};
+let TG,OBJ,mobs,P,XP={att:0,str:0,def:0,hp:1154,wc:0,mn:0,fs:0,ck:0,sm:0},INV=Array(28).fill(null),BANK=[],GP=0,tk=0,lastT=0,started=false,mmT,saveLocked=false,saveErrorShown=false,savedGame=null,saveBackupText=null,EQUIP={weapon:null,shield:null,head:null,body:null},QUESTS={rats:{status:'available',kills:0},lumber:{status:'available',logs:0}};
 let rawSaveText=null;
 try{
   rawSaveText=localStorage.getItem('rz1');
   if(rawSaveText){
     const s=JSON.parse(rawSaveText),savedXp=s?.xp;
     if(!s||typeof s!=='object'||!savedXp||typeof savedXp!=='object'||!Array.isArray(s.inv)||!Number.isSafeInteger(s.gp)||s.gp<0)throw new Error('Netinkama išsaugojimo struktūra.');
-    const cleanXp={att:0,str:0,def:0,hp:1154,rng:0,mg:0,pr:0,wc:0,mn:0,fs:0,ck:0,sm:0};
+    const cleanXp={att:0,str:0,def:0,hp:1154,wc:0,mn:0,fs:0,ck:0,sm:0};
     for(const k of Object.keys(cleanXp)){const v=savedXp[k];if(v!==undefined&&(!Number.isFinite(v)||v<0))throw new Error('Netinkama patirties reikšmė.');if(v!==undefined)cleanXp[k]=v}
     if(s.inv.length>28||s.inv.some(id=>id!==null&&!Object.hasOwn(IT,id)))throw new Error('Netinkamas inventoriaus turinys.');
     XP=cleanXp;INV=Array.from({length:28},(_,i)=>s.inv[i]??null);GP=s.gp;savedGame=s;
@@ -223,20 +153,17 @@ function gen(){
   OBJ.set(key(26,32),{x:26,y:32,t:'npc',npc:'elder',dep:0});
   OBJ.set(key(32,32),{x:32,y:32,t:'npc',npc:'smith',dep:0});
   OBJ.set(key(26,29),{x:26,y:29,t:'npc',npc:'bank',dep:0});
-  OBJ.set(key(28,29),{x:28,y:29,t:'altar',dep:0});
   OBJ.delete(key(47,29));OBJ.delete(key(51,47));
   OBJ.set(key(48,29),{x:48,y:29,t:'cave',dep:0});OBJ.set(key(51,46),{x:51,y:46,t:'cave',dep:0});
   const spawn=(t,n,x0,y0,x1,y1)=>{for(let i=0,k=0;i<n&&k<500;k++){const x=ri(x0,x1),y=ri(y0,y1);
     if(TG[y][x]==0&&!OBJ.has(key(x,y))){mobs.push({t,x,y,px:x,py:y,hx:x,hy:y,hp:MB[t].hp,max:MB[t].hp,cd:0,dead:0,f:1});i++}}};
   spawn('c',9,16,34,26,42);spawn('g',12,38,38,56,56);
   spawn('r',7,8,43,20,54);spawn('w',5,31,40,42,52);spawn('s',5,45,38,56,54);
-  spawn('fg',1,20,12,26,22);
   for(const[x,y]of[[49,48],[53,48],[52,52]])mobs.push({t:'s',x,y,px:x,py:y,hx:x,hy:y,hp:MB.s.hp,max:MB.s.hp,cd:0,dead:0,f:1});
-  mobs.push({t:'cw',x:51,y:50,px:51,py:50,hx:51,hy:50,hp:MB.cw.hp,max:MB.cw.hp,cd:0,dead:0,specialCd:6,f:1});
-  P={x:29,y:33,px:29,py:33,path:[],act:null,cd:0,hp:lv(XP.hp),f:1,boosts:{att:0,str:0,def:0},burn:0,rooted:0};
+  P={x:29,y:33,px:29,py:33,path:[],act:null,cd:0,hp:lv(XP.hp),f:1};
   const c=document.createElement('canvas');c.width=c.height=N;const q=c.getContext('2d');
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){q.fillStyle=['#4d8a34','#2a62b0','#d6c07e','#8d7b5f','#3b342e','#66594a'][TG[y][x]];q.fillRect(x,y,1,1)}
-  for(const o of OBJ.values()){  q.fillStyle={tree:'#1f4d1a',oak:'#2c5a14',willow:'#3c8a58',cu:'#c8641c',tin:'#ccc',fe:'#6a4a3a',ag:'#ddd',coal:'#333',f1:'#9fe0ff',f2:'#9fe0ff',f3:'#36cfff',range:'#f33',furnace:'#f90',shop:'#3cf',npc:'#ff0',hut:'#805a36',cave:'#201a18',altar:'#fff'}[o.t]||'#fff';q.fillRect(o.x,o.y,1,1)}
+  for(const o of OBJ.values()){q.fillStyle={tree:'#1f4d1a',oak:'#2c5a14',willow:'#3c8a58',cu:'#c8641c',tin:'#ccc',fe:'#6a4a3a',ag:'#ddd',coal:'#333',f1:'#9fe0ff',f2:'#9fe0ff',f3:'#36cfff',range:'#f33',furnace:'#f90',shop:'#3cf',npc:'#ff0',hut:'#805a36',cave:'#201a18'}[o.t]||'#fff';q.fillRect(o.x,o.y,1,1)}
   mmT=c;
 }
 const walk=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&TG[y][x]!=1&&TG[y][x]!=5&&!OBJ.has(key(x,y));
@@ -251,11 +178,11 @@ function bfs(goal){
 function say(t,c=''){const e=$('chat'),p=document.createElement('p');p.className=c;p.textContent=t;e.appendChild(p);while(e.children.length>40)e.firstChild.remove();e.scrollTop=1e9}
 function save(){
   if(saveLocked||!P)return false;
-  try{localStorage.setItem('rz1',JSON.stringify(currentSave()));saveErrorShown=false;return true}
+  try{localStorage.setItem('rz1',JSON.stringify({version:2,xp:XP,inv:INV,bank:BANK,gp:GP,equip:EQUIP,player:{x:P.x,y:P.y,hp:P.hp},quests:QUESTS,world:{tiles:TG,objects:Array.from(OBJ.values()),mobs}}));saveErrorShown=false;return true}
   catch(e){console.error('Nepavyko išsaugoti žaidimo.',e);if(!saveErrorShown){say('Nepavyko išsaugoti žaidimo. Patikrink naršyklės saugyklos vietą.','r');saveErrorShown=true}return false}
 }
 function rInv(){
-  $('inv').innerHTML='';INV.forEach((id,i)=>{const d=document.createElement('div');d.className='sl';if(id){d.textContent=IT[id].i+(STACKABLE.has(id)&&stackCount(id)>1?' '+stackCount(id):'');d.title=IT[id].n+(STACKABLE.has(id)?` (${stackCount(id)})`:'');
+  $('inv').innerHTML='';INV.forEach((id,i)=>{const d=document.createElement('div');d.className='sl';if(id){d.textContent=IT[id].i;d.title=IT[id].n;
     d.onclick=()=>invUse(i);d.oncontextmenu=e=>{e.preventDefault();menu(e.clientX,e.clientY,invOpts(i),IT[id].n)};lp(d,(x,y)=>menu(x,y,invOpts(i),IT[id].n))}$('inv').appendChild(d)});
   $('gp').textContent='🪙 '+GP+' gp';
 }
@@ -265,148 +192,33 @@ $('t2').onclick=()=>{$('inv').style.display='none';$('sk').style.display='grid';
 function lp(el,f){let t;el.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')return;t=setTimeout(()=>f(e.clientX,e.clientY),450)});['pointerup','pointermove','pointercancel'].forEach(k=>el.addEventListener(k,()=>clearTimeout(t)))}
 function menu(x,y,o,title){const m=$('cm');m.innerHTML='<div>'+(title||'Pasirink')+'</div>';
   for(const it of[...o,{t:'Atšaukti',f(){}}]){const d=document.createElement('div');d.textContent=it.t;d.onclick=()=>{m.style.display='none';it.f()};m.appendChild(d)}
-  m.style.display='block';m.style.left=Math.max(8,Math.min(x,innerWidth-198))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-Math.min(innerHeight-16,30*(o.length+2))-8))+'px'}
+  m.style.display='block';m.style.left=Math.min(x,innerWidth-160)+'px';m.style.top=Math.min(y,innerHeight-30*(o.length+2))+'px'}
 addEventListener('pointerdown',e=>{if(!$('cm').contains(e.target))$('cm').style.display='none'},true);
 
-function stackCount(id){return STACKABLE.has(id)?(STACKS[id]||1):1}
-function give(it,count=1){
-  if(!Object.hasOwn(IT,it)||!Number.isInteger(count)||count<1)return false;
-  const recordGather=()=>{if(['log','oak','willow'].includes(it)&&QUESTS.lumber.status==='active'){QUESTS.lumber.logs+=count;rQuests()}};
-  if(STACKABLE.has(it)){
-    const existing=INV.indexOf(it);
-    if(existing>=0){STACKS[it]=stackCount(it)+count;rInv();recordGather();return true}
-  }
-  const i=INV.indexOf(null);if(i<0)return false;INV[i]=it;if(STACKABLE.has(it))STACKS[it]=count;rInv();recordGather();return true;
-}
-function takeItem(it,count=1){
-  const i=INV.indexOf(it);if(i<0||!Number.isInteger(count)||count<1||stackCount(it)<count)return false;
-  if(STACKABLE.has(it)&&stackCount(it)>count)STACKS[it]-=count;
-  else{INV[i]=null;delete STACKS[it]}
-  return true;
-}
+function give(it){const i=INV.indexOf(null);if(i<0)return false;INV[i]=it;rInv();return true}
 function addXp(s,x){const a=L(s);XP[s]+=x;const b=L(s);if(b>a){say(`Sveikinimai! Tavo ${SK.find(k=>k[0]==s)[1]} lygis dabar ${b}.`,'b');if(s=='hp')P.hp++;rSk()}else if($('sk').style.display=='grid')rSk()}
-function invUse(i){
-  const id=INV[i],d=IT[id];if(!d)return;
-  if(d.slot){equipItem(i);return}
-  if(d.prayerXp){if(!takeItem(id)){return}addXp('pr',d.prayerXp);say('Palaidojai kaulus ir gavai maldos patirties.','b');rInv();save();return}
-  if(d.h){if(P.hp>=lv(XP.hp)){say('Gyvybės jau pilnos.');return}P.hp=Math.min(lv(XP.hp),P.hp+d.h);takeItem(id);P.cd=Math.max(P.cd,2);rInv();say('Suvalgei: '+d.n.toLowerCase()+'.');save();return}
-  if(d.potion){
-    if(d.potion==='prayer'){const amount=Math.max(1,Math.floor(L('pr')/4)+7),before=PRAYER.points;PRAYER.points=Math.min(L('pr'),PRAYER.points+amount);if(before===PRAYER.points){say('Maldos energija jau pilna.');return}}
-    else P.boosts[d.potion]=30;
-    takeItem(id);rInv();rPrayer();rGear();say(d.potion==='prayer'?'Maldos mikstūra atkūrė energiją.':`Mikstūra laikinai sustiprino įgūdį „${SK.find(s=>s[0]===d.potion)[1]}“.`,'g');save();return
-  }
-  say(d.n+' ('+d.v+' gp).');
-}
-const invOpts=i=>{const id=INV[i],d=IT[id],o=[{t:'Mesti',f(){if(INV[i]!==id)return;if(STACKABLE.has(id))takeItem(id,stackCount(id));else INV[i]=null;rInv();save()}},{t:'Apžiūrėti',f(){say(d.n+' – vertė '+d.v+' gp.'+(d.slot?` Bonusai: Ataka +${d.att||0}, Jėga +${d.str||0}, Gynyba +${d.def||0}, Nuotolinė kova +${d.rng||0}.`:'') )}}];if(d.h)o.unshift({t:'Valgyti',f(){invUse(i)}});if(d.prayerXp)o.unshift({t:'Palaidoti',f(){invUse(i)}});if(d.slot)o.unshift({t:'Dėvėti',f(){equipItem(i)}});return o};
+function invUse(i){const id=INV[i],d=IT[id];if(!d)return;if(d.slot){equipItem(i);return}if(d.h){if(P.hp>=lv(XP.hp)){say('Gyvybės jau pilnos.');return}P.hp=Math.min(lv(XP.hp),P.hp+d.h);INV[i]=null;P.cd=Math.max(P.cd,2);rInv();say('Suvalgei: '+d.n.toLowerCase()+'.');save()}else say(d.n+' ('+d.v+' gp).')}
+const invOpts=i=>{const id=INV[i],d=IT[id],o=[{t:'Mesti',f(){if(INV[i]!==id)return;INV[i]=null;rInv();save()}},{t:'Apžiūrėti',f(){say(d.n+' – vertė '+d.v+' gp.'+(d.slot?` Bonusai: Ataka +${d.att||0}, Jėga +${d.str||0}, Gynyba +${d.def||0}.`:'') )}}];if(d.h)o.unshift({t:'Valgyti',f(){invUse(i)}});if(d.slot)o.unshift({t:'Dėvėti',f(){equipItem(i)}});return o};
 function equipItem(i){
   const id=INV[i],item=IT[id];if(!item?.slot)return;
-  const skill=item.style==='ranged'?'rng':item.style==='magic'?'mg':'att';
-  if(L(skill)<(item.req||1)){say(`Reikia ${item.req||1} ${SK.find(s=>s[0]===skill)[1].toLowerCase()} lygio, kad galėtum dėvėti ${item.n.toLowerCase()}.`,'r');return}
-  if(item.slot==='ammo'){
-    if(EQUIP.ammo===id){AMMO+=stackCount(id);INV[i]=null;delete STACKS[id];rInv();rGear();save();return}
-    const old=EQUIP.ammo,oldCount=AMMO;EQUIP.ammo=id;AMMO=stackCount(id);INV[i]=null;delete STACKS[id];
-    if(old){INV[i]=old;STACKS[old]=oldCount}
-  }else{const old=EQUIP[item.slot];EQUIP[item.slot]=id;INV[i]=old||null}
-  updatePlayerAppearance();rInv();rGear();save();say('Užsidėjai: '+item.n.toLowerCase()+'.','g');
+  if(L('att')<(item.req||1)){say(`Reikia ${item.req||1} atakos lygio, kad galėtum dėvėti ${item.n.toLowerCase()}.`,'r');return}
+  const old=EQUIP[item.slot];EQUIP[item.slot]=id;INV[i]=old||null;rInv();rGear();save();say('Užsidėjai: '+item.n.toLowerCase()+'.','g');
 }
 function gearBonus(stat){return Object.values(EQUIP).reduce((sum,id)=>sum+(id?(IT[id]?.[stat]||0):0),0)}
-function activePrayerBonus(stat){
-  return PRAYERS.filter(p=>PRAYER.active.includes(p.id)).reduce((n,p)=>n+(p[stat]||0),0);
-}
-function effectiveLevel(stat){
-  const boost=P?.boosts?.[stat]>0?3:0;
-  return Math.min(99,Math.floor((L(stat)+boost)*(1+activePrayerBonus(stat))));
-}
-function hasRunes(cost){return Object.entries(cost).every(([id,n])=>INV.includes(id)&&stackCount(id)>=n)}
-function spendRunes(cost){if(!hasRunes(cost))return false;for(const[id,n]of Object.entries(cost))takeItem(id,n);rInv();return true}
-function rMagic(){
-  $('magic-status').textContent=`Magija ${L('mg')} lyg. · Pasirink burtą, tada spustelėk taikinį.`;
-  $('spell-list').innerHTML=SPELLS.map(s=>{
-    const locked=L('mg')<s.lv,selected=SELECTED_SPELL===s.id,needs=Object.entries(s.runes).map(([id,n])=>`${n} ${IT[id].i}`).join(' ');
-    return`<button class="spell${selected?' selected':''}" data-spell="${s.id}" title="${needs}">${s.teleport?'↗ ':'✦ '}${s.n} · ${s.lv} lyg. · ${needs}${locked?' · Užrakinta':''}</button>`;
-  }).join('');
-  $('spell-list').querySelectorAll('[data-spell]').forEach(button=>button.onclick=()=>{
-    const spell=SPELLS.find(s=>s.id===button.dataset.spell);
-    if(L('mg')<spell.lv){say(`Reikia ${spell.lv} magijos lygio.`,'r');return}
-    if(spell.teleport){castSpell(spell);return}
-    SELECTED_SPELL=SELECTED_SPELL===spell.id?null:spell.id;rMagic();say(SELECTED_SPELL?`Pasirinktas burtas: ${spell.n}. Spustelėk monstrą.`:'Burtas atšauktas.','b');
-  });
-}
-function rPrayer(){
-  PRAYER.points=Math.max(0,Math.min(L('pr'),PRAYER.points));
-  $('prayer-status').textContent=`Maldos energija ${PRAYER.points}/${L('pr')} · Altorius atkuriamas miestelio aikštėje.`;
-  $('prayer-list').innerHTML=PRAYERS.map(p=>{
-    const locked=L('pr')<p.lv,active=PRAYER.active.includes(p.id);
-    return`<button class="prayer-action${active?' active':''}" data-prayer="${p.id}" title="Išeikvojimas: ${p.drain}">${p.icon} ${p.n} · ${p.lv} lyg.${locked?' · Užrakinta':active?' · Įjungta':''}</button>`;
-  }).join('');
-  $('prayer-list').querySelectorAll('[data-prayer]').forEach(button=>button.onclick=()=>{
-    const prayer=PRAYERS.find(p=>p.id===button.dataset.prayer);
-    if(L('pr')<prayer.lv){say(`Reikia ${prayer.lv} maldos lygio.`,'r');return}
-    if(PRAYER.active.includes(prayer.id))PRAYER.active=PRAYER.active.filter(id=>id!==prayer.id);
-    else if(PRAYER.points>0)PRAYER.active.push(prayer.id);
-    else{say('Maldos energija išsekusi.','r');return}
-    rPrayer();rGear();save();
-  });
-}
-function rCombatStyle(){
-  const ranged=IT[EQUIP.weapon]?.style==='ranged';
-  const styles=ranged?[['ranged_accurate','Taiklus šūvis'],['ranged_rapid','Greitas šūvis'],['ranged_defensive','Gynybinis šūvis']]:
-    [['accurate','Taikli ataka'],['aggressive','Agresyvi ataka'],['defensive','Gynybinė ataka'],['controlled','Kontroliuojama ataka']];
-  if(!styles.some(([id])=>id===COMBAT_STYLE))COMBAT_STYLE=styles[0][0];
-  $('combat-style').innerHTML=styles.map(([id,n])=>`<option value="${id}">${n}</option>`).join('');
-  $('combat-style').value=COMBAT_STYLE;
-}
 
 /* ---------- veiksmai ---------- */
 const adj=o=>Math.abs(P.x-o.x)+Math.abs(P.y-o.y)==1;
 function useObj(o){P.act={t:'o',o};P.path=bfs((x,y)=>Math.abs(x-o.x)+Math.abs(y-o.y)==1)}
 function fight(m){P.act={t:'f',m};P.path=[]}
-function shoot(m){if(IT[EQUIP.weapon]?.style!=='ranged'){say('Reikia užsidėti lanką.','r');return}if(!EQUIP.ammo||AMMO<1){say('Reikia užsidėti strėlių.','r');return}P.act={t:'r',m};P.path=[]}
-function castSpell(spell,m=null){
-  if(L('mg')<spell.lv){say(`Reikia ${spell.lv} magijos lygio.`,'r');return}
-  if(spell.teleport){
-    if(!hasRunes(spell.runes)){say('Trūksta runų šiam teleportui.','r');return}
-    let destination=null;
-    for(let radius=0;radius<6&&!destination;radius++)for(let dy=-radius;dy<=radius&&!destination;dy++)for(let dx=-radius;dx<=radius;dx++){
-      if(Math.abs(dx)+Math.abs(dy)!==radius)continue;
-      const x=spell.teleport[0]+dx,y=spell.teleport[1]+dy;
-      if(walk(x,y)&&!mobs.some(m=>m.hp>0&&m.x===x&&m.y===y)){destination=[x,y];break}
-    }
-    if(!destination){say('Teleportavimo vieta užblokuota.','r');return}
-    if(!spendRunes(spell.runes))return;
-    P.x=P.px=destination[0];P.y=P.py=destination[1];P.path=[];P.act=null;P.rooted=0;P.burn=0;SELECTED_SPELL=null;addXp('mg',spell.xp);rMagic();say(`Teleportavaisi: ${spell.n.toLowerCase()}.`,'g');save();return
-  }
-  if(!m){SELECTED_SPELL=spell.id;rMagic();return}
-  if(!hasRunes(spell.runes)){say('Trūksta runų šiam burtui.','r');return}
-  P.act={t:'m',m,spell};P.path=[];
-}
 function ents(tx,ty){const r=[];for(const m of mobs)if(m.hp>0&&m.x==tx&&m.y==ty)r.push({m});
   for(const dy of[0,1]){const o=OBJ.get(key(tx,ty+dy));if(o&&(dy==0||o.t=='tree'||o.t=='oak'))r.push({o})}return r}
 function eOpts(e){
-  if(e.m){const d=MB[e.m.t],options=[{t:`Pulti ${d.n} (lygis ${d.lv})`,f:()=>fight(e.m)}];
-    if(IT[EQUIP.weapon]?.style==='ranged')options.push({t:`Šauti ${d.n}`,f:()=>shoot(e.m)});
-    if(SELECTED_SPELL){const spell=SPELLS.find(s=>s.id===SELECTED_SPELL);if(spell)options.push({t:`Burtas: ${spell.n}`,f:()=>castSpell(spell,e.m)})}
-    options.push({t:'Apžiūrėti',f:()=>say(d.ex)});return options}
+  if(e.m){const d=MB[e.m.t];return[{t:`Pulti ${d.n} (lygis ${d.lv})`,f:()=>fight(e.m)},{t:'Apžiūrėti',f:()=>say(d.ex)}]}
   if(e.o.t=='npc')return[{t:'Kalbėtis su '+(e.o.npc=='elder'?'kaimo seniūnu':e.o.npc=='smith'?'kalviu':e.o.npc=='miner'?'stovyklos meistru':'bankininku'),f:()=>useObj(e.o)},{t:'Apžiūrėti',f:()=>say(e.o.npc=='elder'?'Seniūnas ieško pagalbos miestelio apylinkėse.':e.o.npc=='smith'?'Kalvis gali pagaminti įrangą iš metalinių luitų.':e.o.npc=='miner'?'Meistras prižiūri pietvakarių kalnakasių stovyklą.':'Bankininkas saugo daiktus iki 200 vietų saugykloje.')}];
   if(e.o.t=='hut')return[{t:'Apžiūrėti '+OT.hut.n,f:()=>say(OT.hut.ex)}];
   const d=OT[e.o.t],r=[{t:d.a+' '+d.n,f:()=>useObj(e.o)},{t:'Apžiūrėti',f:()=>say(d.ex)}];
   if(e.o.t=='shop')r.splice(1,0,{t:'Pirkti keptą krevetę (6 gp)',f(){buyItem('cs',6)}},
-    ...['bronze_sword','bronze_shield'].map(id=>({t:`Pirkti ${IT[id].n.toLowerCase()} (${IT[id].v+10} gp)`,f(){buyItem(id,IT[id].v+10)}})),
-    {t:'Pirkti trumpąjį lanką (55 gp)',f(){buyItem('shortbow',55)}},
-    {t:'Pirkti ilgąjį lanką (190 gp)',f(){buyItem('longbow',190)}},
-    {t:'Pirkti 10 bronzinių strėlių (20 gp)',f(){buyItem('bronze_arrow',20,10)}},
-    {t:'Pirkti 10 geležinių strėlių (60 gp)',f(){buyItem('iron_arrow',60,10)}},
-    {t:'Pirkti 10 plieninių strėlių (140 gp)',f(){buyItem('steel_arrow',140,10)}},
-    {t:'Pirkti 10 oro ir 10 proto runų (60 gp)',f(){buyBundle({air_rune:10,mind_rune:10})}},
-    {t:'Pirkti 10 kiekvienos stichijos runų (140 gp)',f(){buyBundle({air_rune:10,water_rune:10,earth_rune:10,fire_rune:10})}},
-    {t:'Pirkti 10 chaoso runų (120 gp)',f(){buyItem('chaos_rune',120,10)}},
-    {t:'Pirkti 5 mirties runas (175 gp)',f(){buyItem('death_rune',175,5)}},
-    {t:'Pirkti 5 įstatymo runas (100 gp)',f(){buyItem('law_rune',100,5)}},
-    {t:'Pirkti atakos mikstūrą (35 gp)',f(){buyItem('attack_potion',35)}},
-    {t:'Pirkti jėgos mikstūrą (35 gp)',f(){buyItem('strength_potion',35)}},
-    {t:'Pirkti gynybos mikstūrą (35 gp)',f(){buyItem('defence_potion',35)}},
-    {t:'Pirkti maldos mikstūrą (50 gp)',f(){buyItem('prayer_potion',50)}});
-  return r}
+    ...['bronze_sword','bronze_shield'].map(id=>({t:`Pirkti ${IT[id].n.toLowerCase()} (${IT[id].v+10} gp)`,f(){buyItem(id,IT[id].v+10)}})));return r}
 const lab=e=>e.m?[`Pulti`,MB[e.m.t].n+` (lygis ${MB[e.m.t].lv})`]:[OT[e.o.t].a,OT[e.o.t].n];
 function tileAt(e){return[Math.floor((e.clientX-W/2)/TS+P.ix+.5-.5+0),0]}
 let cam={x:0,y:0};
@@ -415,8 +227,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 function click(e,right){
   if(!started)return;const[tx,ty]=tpos(e),es=ents(tx,ty);
   if(right){const o=es.flatMap(eOpts);o.push({t:'Eiti čia',f:()=>go(tx,ty)});menu(e.clientX,e.clientY,o);return}
-  if(es.length){const target=es[0];if(target.m&&SELECTED_SPELL){const spell=SPELLS.find(s=>s.id===SELECTED_SPELL);if(spell){castSpell(spell,target.m);return}}
-    if(target.m&&COMBAT_STYLE.startsWith('ranged_')){shoot(target.m);return}eOpts(target)[0].f()}else go(tx,ty);
+  if(es.length)eOpts(es[0])[0].f();else go(tx,ty);
 }
 function go(x,y){P.act=null;P.path=bfs((a,b)=>a==x&&b==y)}
 let lpt;cv.addEventListener('pointerdown',e=>{if(e.button==2)return click(e,true);if(e.pointerType!='mouse'){const ev={clientX:e.clientX,clientY:e.clientY};lpt=setTimeout(()=>{lpt=0;click(ev,true)},450)}else click(e)});
@@ -425,66 +236,28 @@ cv.addEventListener('pointermove',e=>{if(lpt&&e.pointerType!='mouse'){}clearTime
 function clearTimeoutIf(e){}
 
 function dmg(m,d){m.hit=[d,tk];}
-function kill(m,style='f'){
+function kill(m){
   const b=MB[m.t];m.hp=0;m.dead=22;GP+=ri(...b.gp);
   if(Math.random()<b.bn&&!give('bo'))say('Kuprinė pilna: kaulų nepavyko paimti.','r');
-  for(const[id,chance]of b.loot||[])if(Math.random()<chance){if(give(id,STACKABLE.has(id)?(id==='fire_rune'||id==='earth_rune'?ri(4,12):ri(1,4)):1))say('Grobis: '+IT[id].n.toLowerCase()+'.',IT[id].rare?'b':'g');else say('Kuprinė pilna: grobio nepavyko paimti.','r')}
-  if(style==='m'){addXp('mg',b.xp||0)}
-  else if(style==='r'){addXp('rng',b.xp||0);if(COMBAT_STYLE==='ranged_defensive')addXp('def',Math.floor((b.xp||0)*.35))}
-  else if(COMBAT_STYLE==='controlled'){addXp('att',Math.ceil((b.xp||0)/3));addXp('str',Math.ceil((b.xp||0)/3));addXp('def',Math.ceil((b.xp||0)/3))}
-  else{addXp('att',b.xp||0);if(COMBAT_STYLE==='defensive')addXp('def',b.xp||0);else addXp('str',b.xp||0)}
-  if(QUESTS.rats.status==='active'&&m.t==='r')QUESTS.rats.kills++;
+  for(const[id,chance]of b.loot||[])if(Math.random()<chance){if(give(id))say('Grobis: '+IT[id].n.toLowerCase()+'.',IT[id].rare?'b':'g');else say('Kuprinė pilna: grobio nepavyko paimti.','r')}
+  addXp('att',b.xp||0);addXp('str',b.xp||0);if(QUESTS.rats.status==='active'&&m.t==='r')QUESTS.rats.kills++;
   rInv();rQuests();say(`Nugalėjai: ${b.n}.`,'g');P.act=null;save();
 }
-function die(){say('Žuvai! Atsibudai miesto aikštėje.','r');P.hp=lv(XP.hp);P.x=P.px=29;P.y=P.py=33;P.path=[];P.act=null;P.burn=0;P.rooted=0;P.boosts={att:0,str:0,def:0};PRAYER.active=[];PRAYER.drain=0;rPrayer();for(const m of mobs)m.cd=8;save()}
+function die(){say('Žuvai! Atsibudai miesto aikštėje.','r');P.hp=lv(XP.hp);P.x=P.px=29;P.y=P.py=33;P.path=[];P.act=null;for(const m of mobs)m.cd=8;save()}
 function doAct(){
   const a=P.act;
-  if(['f','r','m'].includes(a.t)){
-    const m=a.m,b=MB[m.t];if(m.hp<=0){P.act=null;return}
-    const distance=Math.abs(P.x-m.x)+Math.abs(P.y-m.y),reach=a.t==='f'?1:a.t==='r'?7:6;
-    if(distance>reach){P.path=bfs((x,y)=>Math.abs(x-m.x)+Math.abs(y-m.y)<=reach);if(!P.path.length){P.act=null;say('Taikinio pasiekti nepavyko.','r')}return}
-    if(P.cd>0)return;
-    let accuracy,maxHit,cooldown=a.t==='m'?5:a.t==='r'&&COMBAT_STYLE==='ranged_rapid'?3:4;
-    if(a.t==='f'){
-      const level=effectiveLevel('att');
-      accuracy=.48+(level-1)*.006+gearBonus('att')*.008-(b.def||0)*.003+(COMBAT_STYLE==='accurate'?.06:0);
-      maxHit=2+Math.floor(effectiveLevel('str')/3)+Math.floor(gearBonus('str')/3)+(COMBAT_STYLE==='aggressive'?1:0);
-    }else if(a.t==='r'){
-      if(IT[EQUIP.weapon]?.style!=='ranged'||!EQUIP.ammo||AMMO<1){P.act=null;say('Lankas arba strėlės baigėsi.','r');return}
-      const arrowBonus={bronze_arrow:0,iron_arrow:2,steel_arrow:4,rune_arrow:7}[EQUIP.ammo]||0;
-      accuracy=.42+(effectiveLevel('rng')-1)*.006+gearBonus('rng')*.009-(b.def||0)*.003+(COMBAT_STYLE==='ranged_accurate'?.08:0);
-      maxHit=1+Math.floor(effectiveLevel('rng')/4)+Math.floor(gearBonus('rng')/3)+arrowBonus;
-      AMMO--;if(AMMO<=0){EQUIP.ammo=null;AMMO=0;rGear()}
-    }else{
-      if(L('mg')<a.spell.lv){P.act=null;say(`Reikia ${a.spell.lv} magijos lygio.`,'r');return}
-      if(!spendRunes(a.spell.runes)){P.act=null;say('Trūksta runų. Burtas nutrauktas.','r');return}
-      accuracy=.52+(effectiveLevel('mg')-1)*.005-(b.def||0)*.002;
-      maxHit=a.spell.dmg+Math.floor(gearBonus('mg')/4);
-    }
-    P.cd=cooldown;const damage=Math.random()<Math.max(.15,Math.min(.95,accuracy))?ri(0,maxHit):0;
-    m.hp-=damage;m.hit=[damage,tk];P.attack={x:m.x,y:m.y,style:a.t,tick:tk};
-    if(damage){
-      if(a.t==='f'){
-        const xp=damage*2;
-        if(COMBAT_STYLE==='controlled'){addXp('att',Math.ceil(xp/3));addXp('str',Math.ceil(xp/3));addXp('def',Math.ceil(xp/3))}
-        else if(COMBAT_STYLE==='aggressive')addXp('str',xp);
-        else if(COMBAT_STYLE==='defensive')addXp('def',xp);
-        else addXp('att',xp);
-      }else if(a.t==='r'){
-        addXp('rng',damage*4);if(COMBAT_STYLE==='ranged_defensive')addXp('def',damage*2);
-      }else addXp('mg',a.spell.xp+damage*2);
-      addXp('hp',damage*1.33);
-    }else if(a.t==='m')addXp('mg',a.spell.xp/2);
-    if(m.hp<=0)kill(m,a.t);return
-  }
+  if(a.t=='f'){const m=a.m;if(m.hp<=0){P.act=null;return}
+    if(Math.abs(P.x-m.x)+Math.abs(P.y-m.y)!=1){P.path=bfs((x,y)=>Math.abs(x-m.x)+Math.abs(y-m.y)==1);return}
+    if(P.cd>0)return;P.cd=4;const accuracy=Math.max(.15,Math.min(.95,.48+(L('att')-1)*.006+gearBonus('att')*.008-(MB[m.t].def||0)*.003));
+    const mx=2+Math.floor(L('str')/3)+Math.floor(gearBonus('str')/3),d=Math.random()<accuracy?ri(0,mx):0;
+    m.hp-=d;m.hit=[d,tk];if(d){addXp('att',d*2);addXp('str',d*2);addXp('hp',d*1.33)}if(m.hp<=0)kill(m);return}
   const o=a.o,d=OT[o.t];
   if(!adj(o)){P.act=null;say('Negaliu ten patekti.');return}
   if(o.t=='npc'){if(o.npc==='elder')talkElder();else if(o.npc==='smith')talkSmith();else if(o.npc==='miner')talkMiner();else talkBank();P.act=null;return}
   if(o.t=='cave'){const inside=P.y>40;P.x=P.px=inside?47:51;P.y=P.py=inside?29:47;P.path=[];P.act=null;say(inside?'Išėjai iš senųjų kalnakasių urvų.':'Įžengei į senųjų kalnakasių urvus. Čia pavojinga!',inside?'b':'r');save();return}
-  if(o.t=='altar'){PRAYER.points=L('pr');PRAYER.active=[];PRAYER.drain=0;rPrayer();say('Altorius atkūrė maldos energiją.','g');P.act=null;save();return}
   P.f=(o.x-P.x)-(o.y-P.y)>=0?1:-1;
   if(P.cd>0)return;
-  if(o.t=='shop'){let s=0;INV.forEach((id,i)=>{if(id&&!IT[id].h&&!IT[id].slot){s+=IT[id].v*stackCount(id);delete STACKS[id];INV[i]=null}});GP+=s;rInv();say(s?`Pardavėjas sumokėjo ${s} gp.`:'Neturi parduodamų išteklių.');P.act=null;save();return}
+  if(o.t=='shop'){let s=0;INV.forEach((id,i)=>{if(id&&!IT[id].h&&!IT[id].slot){s+=IT[id].v;INV[i]=null}});GP+=s;rInv();say(s?`Pardavėjas sumokėjo ${s} gp.`:'Neturi parduodamų išteklių.');P.act=null;save();return}
   if(o.t=='range'){const i=INV.findIndex(x=>x=='rs'||x=='rt'||x=='salmon');if(i<0){say('Neturi žalios žuvies.');P.act=null;return}
     const it=INV[i],req=it=='salmon'?35:it=='rt'?15:1;if(L('ck')<req){say(`Reikia ${req} virimo lygio.`);P.act=null;return}
     P.cd=3;if(Math.random()<Math.min(.95,.4+L('ck')*.02)){INV[i]=it=='rs'?'cs':it=='rt'?'ct':'salmonc';addXp('ck',it=='rs'?30:it=='rt'?70:110);say('Sėkmingai iškepei žuvį.')}else{INV[i]='bn';say('Žuvį perkepei.')}rInv();save();return}
@@ -505,35 +278,15 @@ function doAct(){
 }
 function tick(){
   tk++;P.px=P.x;P.py=P.y;for(const m of mobs){m.px=m.x;m.py=m.y}
-  if(P.act&&['f','r','m'].includes(P.act.t)){
-    const reach=P.act.t==='f'?1:P.act.t==='r'?7:6;
-    if(Math.abs(P.x-P.act.m.x)+Math.abs(P.y-P.act.m.y)>reach)P.path=bfs((x,y)=>Math.abs(x-P.act.m.x)+Math.abs(y-P.act.m.y)<=reach);
-  }
-  if(P.rooted>0)P.rooted--;
-  else if(P.path.length){const[x,y]=P.path.shift();if(x!=P.x||y!=P.y)P.f=x-P.x-(y-P.y)>=0?1:-1;P.x=x;P.y=y}else if(P.act)doAct();
+  if(P.act?.t=='f'&&Math.abs(P.x-P.act.m.x)+Math.abs(P.y-P.act.m.y)!=1)P.path=bfs((x,y)=>Math.abs(x-P.act.m.x)+Math.abs(y-P.act.m.y)==1);
+  if(P.path.length){const[x,y]=P.path.shift();if(x!=P.x||y!=P.y)P.f=x-P.x-(y-P.y)>=0?1:-1;P.x=x;P.y=y}else if(P.act)doAct();
   P.cd=Math.max(0,P.cd-1);if(tk%14==0&&P.hp<lv(XP.hp))P.hp++;
-  for(const stat of Object.keys(P.boosts))if(P.boosts[stat]>0)P.boosts[stat]--;
-  if(P.burn>0&&tk%3===0){P.burn--;P.hp-=2;P.hit=[2,tk];if(P.hp<=0)die()}
-  const drain=PRAYERS.filter(p=>PRAYER.active.includes(p.id)).reduce((sum,p)=>sum+p.drain,0);
-  if(drain){PRAYER.drain+=drain;if(PRAYER.drain>=10){const spent=Math.floor(PRAYER.drain/10);PRAYER.points=Math.max(0,PRAYER.points-spent);PRAYER.drain%=10;
-      if(!PRAYER.points){PRAYER.active=[];PRAYER.drain=0;say('Maldos energija išseko.','r')}rPrayer()}}
   for(const o of OBJ.values())if(o.dep>0)o.dep--;
   for(const m of mobs){
     const b=MB[m.t];
     if(m.hp<=0){if(--m.dead<=0){m.hp=m.max;m.x=m.hx;m.y=m.hy;m.px=m.x;m.py=m.y}continue}
     m.cd--;const d=Math.abs(m.x-P.x)+Math.abs(m.y-P.y),eng=P.act?.m===m;
-    if(b.boss){
-      m.specialCd=Math.max(0,(m.specialCd||0)-1);
-      if(m.specialCd===0&&d<=(b.special==='breath'?8:2)){
-        m.specialCd=b.special==='breath'?12:10;
-        const damage=Math.max(1,ri(b.special==='breath'?8:4,b.special==='breath'?15:9)*(1-Math.min(.35,activePrayerBonus('def')))|0);
-        P.hp-=damage;P.hit=[damage,tk];P.attack={x:m.x,y:m.y,style:'boss',tick:tk};
-        if(b.special==='roots'){P.rooted=2;say('Miško globėjas apraizgė tave šaknimis!','r')}
-        else{P.burn=6;say('Urvo wyrmo ugninis alsavimas tave degina!','r')}
-        if(P.hp<=0)die();
-      }
-    }
-    if(d==1){if(m.cd<=0&&(b.ag||eng||m.prov)){m.cd=b.boss?3:4;const defence=gearBonus('def')+effectiveLevel('def'),mx=Math.max(0,b.mx-Math.floor(defence/8)),h=Math.random()<Math.max(.15,.55-defence*.004)?ri(0,mx):0;P.hp-=h;P.hit=[h,tk];if(h)addXp('def',h*2);if(!P.act)P.act={t:'f',m};if(P.hp<=0)die()}}
+    if(d==1){if(m.cd<=0&&(b.ag||eng||m.prov)){m.cd=4;const defence=gearBonus('def')+L('def'),mx=Math.max(0,b.mx-Math.floor(defence/8)),h=Math.random()<Math.max(.15,.55-defence*.004)?ri(0,mx):0;P.hp-=h;P.hit=[h,tk];if(h)addXp('def',h*2);if(!P.act)P.act={t:'f',m};if(P.hp<=0)die()}}
     else if((b.ag&&d<=b.ag+1&&Math.abs(m.x-m.hx)<10)||(eng&&d<9)){let best=null,bd=d;for(const[dx,dy]of D.slice(0,4)){const nx=m.x+dx,ny=m.y+dy,nd=Math.abs(nx-P.x)+Math.abs(ny-P.y);
       if(nd<bd&&walk(nx,ny)&&!(nx==P.x&&ny==P.y)&&!mobs.some(o=>o!==m&&o.hp>0&&o.x==nx&&o.y==ny)){bd=nd;best=[nx,ny]}}if(best){m.x=best[0];m.y=best[1];m.f=best[0]-m.px-(best[1]-m.py)>=0?1:-1}}
     else if(Math.random()<.15){const[dx,dy]=D[ri(0,3)],nx=m.x+dx,ny=m.y+dy;if(walk(nx,ny)&&Math.abs(nx-m.hx)<5&&Math.abs(ny-m.hy)<5&&!(nx==P.x&&ny==P.y)){m.x=nx;m.y=ny}}
@@ -570,21 +323,10 @@ function chicken(cx,by,w,f){sh(cx,by-1,8);g.save();g.translate(cx,by);g.scale(f,
 const PL={shirt:'#2a52b8',pants:'#6a4a2a',skin:'#e8c09a',hair:'#3a2410'},SHOP={shirt:'#7a2ab8',pants:'#3a2a4a',skin:'#e8c09a',hair:'#ddd'},GOB={shirt:'#6a4a22',pants:'#4a3a1a',skin:'#5faa3a',hair:'#3a6a1a',ears:1,club:1},NPC_LOOK={elder:{shirt:'#6c4024',pants:'#57472f',skin:'#dbb692',hair:'#c9c4a4'},smith:{shirt:'#9c3e28',pants:'#443c34',skin:'#c99670',hair:'#473626'},bank:{shirt:'#354f88',pants:'#3b3b48',skin:'#e2ba92',hair:'#53402e'},miner:{shirt:'#7c5527',pants:'#4a4031',skin:'#d3a579',hair:'#443122'}};
 function splat(cx,cy,h,age){if(age>2)return;const y=cy-34-age*6;g.fillStyle=h?'#c01818':'#2a6ad0';g.beginPath();g.arc(cx,y,9,0,7);g.fill();g.strokeStyle='#000';g.lineWidth=1;g.stroke();
   g.fillStyle='#fff';g.font='bold 12px Verdana';g.textAlign='center';g.fillText(h,cx,y+4)}
-function drawCombatEffect(){
-  if(!P.attack)return;const age=tk-P.attack.tick;if(age>3)return;
-  const sx=(P.x+.5)*TS,sy=(P.y+.5)*TS-22,ex=(P.attack.x+.5)*TS,ey=(P.attack.y+.5)*TS-24,t=(age+1)/4;
-  g.save();g.lineWidth=3;g.globalAlpha=1-age*.22;
-  if(P.attack.style==='r'){g.strokeStyle='#d9bb78';g.beginPath();g.moveTo(sx,sy);g.lineTo(sx+(ex-sx)*t,sy+(ey-sy)*t);g.stroke()}
-  else if(P.attack.style==='m'){g.fillStyle='#8de8ff';g.beginPath();g.arc(sx+(ex-sx)*t,sy+(ey-sy)*t,5+Math.sin(age)*2,0,7);g.fill()}
-  else{g.strokeStyle=P.attack.style==='boss'?'#ff6a24':'#ffe14a';g.beginPath();g.arc(ex,ey,10+age*5,0,7);g.stroke()}
-  g.restore();
-}
 
 function draw(now){
   const f=Math.min(1,(now-lastT)/TICK),ix=P.px+(P.x-P.px)*f,iy=P.py+(P.y-P.py)*f;
-  const mobile=W<=600,sideWidth=mobile?$('side').getBoundingClientRect().width:0;
-  const viewX=mobile?Math.max(90,(W-sideWidth)/2):W/2,viewY=mobile?H*.38:H/2;
-  cam.x=viewX-(ix*TS+TS/2);cam.y=viewY-(iy*TS+TS/2);
+  cam.x=W/2-(ix*TS+TS/2);cam.y=H/2-(iy*TS+TS/2);
   const x0=Math.max(0,Math.floor(-cam.x/TS)),y0=Math.max(0,Math.floor(-cam.y/TS)),x1=Math.min(N-1,Math.ceil((W-cam.x)/TS)),y1=Math.min(N-1,Math.ceil((H-cam.y)/TS));
   g.fillStyle='#10230a';g.fillRect(0,0,W,H);g.save();g.translate(Math.round(cam.x),Math.round(cam.y));
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const t=TG[y][x],px=x*TS,py=y*TS;
@@ -596,13 +338,12 @@ function draw(now){
     else if(o.t[0]=='f')spot(cx,o.y*TS+TS/2,o.t,now);
     else if(o.t=='range'){g.fillStyle='#555';g.fillRect(cx-15,by-20,30,20);g.fillStyle='#333';g.fillRect(cx-12,by-17,24,12);const fl=6+Math.sin(now/90)*2;g.fillStyle='#ff8a22';g.beginPath();g.ellipse(cx,by-10,8,fl,0,0,7);g.fill();g.fillStyle='#ffe590';g.beginPath();g.ellipse(cx,by-9,4,fl*.6,0,0,7);g.fill()}
     else if(o.t=='hut'){sh2(cx,by,19);g.fillStyle='#704a2a';g.beginPath();g.moveTo(cx-19,by-8);g.lineTo(cx,by-29);g.lineTo(cx+19,by-8);g.closePath();g.fill();g.fillStyle='#9a7144';g.fillRect(cx-15,by-8,30,10);g.fillStyle='#33271e';g.fillRect(cx-4,by-8,8,10)}
-    else if(o.t=='altar'){sh2(cx,by,16);g.fillStyle='#b9b1a0';g.fillRect(cx-12,by-10,24,10);g.fillStyle='#716c62';g.fillRect(cx-9,by-15,18,5);g.fillStyle='#81d8ff';g.beginPath();g.arc(cx,by-19,4+Math.sin(now/180),0,7);g.fill()}
     else person(cx,by,o.npc?NPC_LOOK[o.npc]:SHOP,0,1)}});
   const hp=(m,cx,by)=>{if(m.hp<m.max){g.fillStyle='#a01010';g.fillRect(cx-14,by-46,28,5);g.fillStyle='#20b020';g.fillRect(cx-14,by-46,28*m.hp/m.max,5)}};
   for(const m of mobs)if(m.hp>0){const mx=m.px+(m.x-m.px)*f,my=m.py+(m.y-m.py)*f;L2.push({y:my,f:()=>{const cx=mx*TS+TS/2,by=my*TS+TS-4,w=m.x!=m.px&&f<1?Math.sin(now/70):0;
     if(m.t=='c')chicken(cx,by,w,m.f);else person(cx,by,MLOOK[m.t]||GOB,w,m.f);hp(m,cx,by);if(m.hit)splat(cx,by,m.hit[0],tk-m.hit[1])}})}
   L2.push({y:iy,f:()=>{const cx=ix*TS+TS/2,by=iy*TS+TS-4;person(cx,by,PL,P.px!=P.x||P.py!=P.y?Math.sin(now/70):0,P.f);if(P.hit)splat(cx,by,P.hit[0],tk-P.hit[1])}});
-  L2.sort((a,b)=>a.y-b.y);for(const e of L2)e.f();drawCombatEffect();g.restore();
+  L2.sort((a,b)=>a.y-b.y);for(const e of L2)e.f();g.restore();
   const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.4)');g.fillStyle=v;g.fillRect(0,0,W,H);
   M.imageSmoothingEnabled=false;M.fillStyle='#000';M.fillRect(0,0,128,128);const s=3.2,vx=ix-20,vy=iy-20;M.drawImage(mmT,vx,vy,40,40,0,0,128,128);
   for(const m of mobs)if(m.hp>0&&Math.abs(m.x-ix)<20&&Math.abs(m.y-iy)<20){M.fillStyle='#ff0';M.fillRect((m.x-vx)*s,(m.y-vy)*s,3,3)}
@@ -652,7 +393,7 @@ function bRock(k,seed){return bake(80,70,x=>{const r=rng(seed),pts=[];for(let i=
 const TC=[0,1,2,3].map(i=>bTree(0,11+i*7)),OC=[0,1,2].map(i=>bTree(1,5+i*9)),STP=bStump(),RC={cu:[bRock('cu',3),bRock('cu',9)],fe:[bRock('fe',5),bRock('fe',12)],d:[bRock('d',4),bRock('d',8)]};
 const vi=(cx,by,n)=>Math.abs(Math.floor(cx/TS)*7+Math.floor(by/TS)*13)%n;
 function tree(cx,by,oak,dep){sh2(cx,by-2,dep?10:20);g.drawImage(dep?STP:(oak?OC[vi(cx,by,3)]:TC[vi(cx,by,4)]),cx-60,by-121)}
-function rock(cx,by,t,dep){const type=t==='cu'?'cu':t==='fe'||t==='tin'||t==='ag'?'fe':'d';sh2(cx,by-2,17);g.drawImage((dep?RC.d:RC[type])[vi(cx,by,2)],cx-40,by-60)}
+function rock(cx,by,t,dep){sh2(cx,by-2,17);g.drawImage((dep?RC.d:RC[t])[vi(cx,by,2)],cx-40,by-60)}
 function spot(cx,cy,t,now){g.fillStyle='rgba(0,40,90,.3)';g.beginPath();g.ellipse(cx,cy,15,8,0,0,7);g.fill();
   for(let i=0;i<3;i++){const r=((now/1000+i/3)%1);g.strokeStyle=`rgba(255,255,255,${.75*(1-r)})`;g.lineWidth=2;g.beginPath();g.ellipse(cx,cy,3+r*14,1.5+r*7,0,0,7);g.stroke()}
   const j=(now/1400)%1;if(j<.35){const h=Math.sin(j/.35*3.14)*12;g.fillStyle=t=='f2'?'#9ae8ee':'#ffc9a8';g.beginPath();g.ellipse(cx+j*20-4,cy-h,4,1.8,-.6,0,7);g.fill()}
@@ -682,12 +423,10 @@ function chicken(cx,by,w,f){sh2(cx,by-1,9);g.save();g.translate(cx,by);g.scale(f
 const nb=(x,y)=>TG[y]?.[x];
 function draw(now){
   const f=Math.min(1,(now-lastT)/TICK),ix=P.px+(P.x-P.px)*f,iy=P.py+(P.y-P.py)*f;
-  const mobile=W<=600,sideWidth=mobile?$('side').getBoundingClientRect().width:0;
-  const viewX=mobile?Math.max(90,(W-sideWidth)/2):W/2,viewY=mobile?H*.38:H/2;
-  cam.x=viewX-(ix*TS+TS/2);cam.y=viewY-(iy*TS+TS/2);
+  cam.x=W/2-(ix*TS+TS/2);cam.y=H/2-(iy*TS+TS/2);
   const x0=Math.max(0,Math.floor(-cam.x/TS)),y0=Math.max(0,Math.floor(-cam.y/TS)),x1=Math.min(N-1,Math.ceil((W-cam.x)/TS)),y1=Math.min(N-1,Math.ceil((H-cam.y)/TS)),dir=[[0,-1],[1,0],[0,1],[-1,0]];
   g.fillStyle='#0b1a08';g.fillRect(0,0,W,H);g.save();g.translate(Math.round(cam.x),Math.round(cam.y));
-  if(window.drawGround)window.drawGround(now);for(let y=y0;y<=y1&&0;y++)for(let x=x0;x<=x1;x++){const t=TG[y][x],px=x*TS,py=y*TS;
+  drawGround(now);for(let y=y0;y<=y1&&0;y++)for(let x=x0;x<=x1;x++){const t=TG[y][x],px=x*TS,py=y*TS;
     if(t==1){const sl=dir.filter(([a,b])=>{const v=nb(x+a,y+b);return v!==1&&v!==undefined}),shallow=sl.length||[[1,1],[1,-1],[-1,1],[-1,-1]].some(([a,b])=>nb(x+a,y+b)>1),n=vn(x*.6+now/5000,y*.6-now/7000);
       g.fillStyle=shallow?`rgb(${50+n*30|0},${122+n*35|0},${186+n*20|0})`:`rgb(${20+n*20|0},${70+n*30|0},${144+n*22|0})`;g.fillRect(px,py,TS,TS);
       g.strokeStyle='rgba(255,255,255,.17)';g.lineWidth=1.5;const o=Math.sin(now/700+x*1.7+y)*5;g.beginPath();g.moveTo(px+4+o,py+11);g.quadraticCurveTo(px+14+o,py+7,px+24+o,py+11);g.moveTo(px+12-o,py+29);g.quadraticCurveTo(px+22-o,py+25,px+34-o,py+29);g.stroke();
@@ -704,13 +443,12 @@ function draw(now){
     else if(o.t=='furnace'){sh2(cx,by,17);g.fillStyle='#77736b';g.fillRect(cx-14,by-23,28,23);g.fillStyle='#261d19';g.beginPath();g.arc(cx,by-7,8,Math.PI,0);g.fill();g.fillStyle='#ff8a22';g.beginPath();g.ellipse(cx,by-7,5,7+Math.sin(now/90)*2,0,0,7);g.fill()}
     else if(o.t=='cave'){sh2(cx,by,19);g.fillStyle='#665746';g.beginPath();g.moveTo(cx-19,by);g.lineTo(cx-17,by-19);g.lineTo(cx-8,by-29);g.lineTo(cx+9,by-27);g.lineTo(cx+18,by-17);g.lineTo(cx+20,by);g.fill();g.fillStyle='#171613';g.beginPath();g.ellipse(cx,by-4,10,15,0,Math.PI,0);g.fill()}
     else if(o.t=='hut'){sh2(cx,by,19);g.fillStyle='#704a2a';g.beginPath();g.moveTo(cx-19,by-8);g.lineTo(cx,by-29);g.lineTo(cx+19,by-8);g.closePath();g.fill();g.fillStyle='#9a7144';g.fillRect(cx-15,by-8,30,10);g.fillStyle='#33271e';g.fillRect(cx-4,by-8,8,10)}
-    else if(o.t=='altar'){sh2(cx,by,16);g.fillStyle='#b9b1a0';g.fillRect(cx-12,by-10,24,10);g.fillStyle='#716c62';g.fillRect(cx-9,by-15,18,5);g.fillStyle='#81d8ff';g.beginPath();g.arc(cx,by-19,4+Math.sin(now/180),0,7);g.fill()}
     else person(cx,by,o.npc?NPC_LOOK[o.npc]:SHOP,0,1)}});
   const hp=(m,cx,by)=>{if(m.hp<m.max){g.fillStyle='#000';g.fillRect(cx-15,by-47,30,7);g.fillStyle='#a01010';g.fillRect(cx-14,by-46,28,5);g.fillStyle='#20b020';g.fillRect(cx-14,by-46,28*m.hp/m.max,5)}};
   for(const m of mobs)if(m.hp>0){const mx=m.px+(m.x-m.px)*f,my=m.py+(m.y-m.py)*f;L2.push({y:my,f:()=>{const cx=mx*TS+TS/2,by=my*TS+TS-4,w=m.x!=m.px&&f<1?Math.sin(now/70):0;
     if(m.t=='c')chicken(cx,by,w,m.f);else person(cx,by,MLOOK[m.t]||GOB,w,m.f);hp(m,cx,by);if(m.hit)splat(cx,by,m.hit[0],tk-m.hit[1])}})}
   L2.push({y:iy,f:()=>{const cx=ix*TS+TS/2,by=iy*TS+TS-4;person(cx,by,PL,P.px!=P.x||P.py!=P.y?Math.sin(now/70):0,P.f);if(P.hit)splat(cx,by,P.hit[0],tk-P.hit[1])}});
-  L2.sort((a,b)=>a.y-b.y);for(const e of L2)e.f();drawCombatEffect();g.restore();
+  L2.sort((a,b)=>a.y-b.y);for(const e of L2)e.f();g.restore();
   const sun=g.createLinearGradient(0,0,W,H);sun.addColorStop(0,'rgba(255,226,150,.12)');sun.addColorStop(1,'rgba(10,30,70,.2)');g.fillStyle=sun;g.fillRect(0,0,W,H);
   const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=v;g.fillRect(0,0,W,H);
   M.imageSmoothingEnabled=false;M.fillStyle='#000';M.fillRect(0,0,128,128);const s=3.2,vx=ix-20,vy=iy-20;M.drawImage(mmT,vx,vy,40,40,0,0,128,128);
@@ -736,8 +474,8 @@ addXp=(s,x)=>{const a=L(s);_addXp(s,x);
   if(L(s)>a){const d=document.createElement('div');d.id='fl';document.body.appendChild(d);setTimeout(()=>d.remove(),1000);for(let i=0;i<50;i++)fw.push({x:(P.x+.5)*TS,y:(P.y+.5)*TS-20,vx:rnd(-160,160),vy:rnd(-320,-60),t:0,c:`hsl(${ri(30,60)},100%,${ri(55,80)}%)`})}
   if(s!='hp'){const k=document.createElement('div');k.className='xd';k.textContent=SK.find(q=>q[0]==s)[2]+' +'+Math.round(x*10)/10;k.style.marginLeft=ri(-40,40)+'px';document.body.appendChild(k);setTimeout(()=>k.remove(),1400)}
   const o=P.act?.o;if(o&&s!='hp'&&s!='att'){const c=s=='mn'?'#ffd070':s=='wc'?'#7ac040':s=='fs'?'#bfe8ff':'#ff9a40';for(let i=0;i<12;i++)fw.push({x:(o.x+.5)*TS,y:(o.y+.4)*TS-20,vx:rnd(-90,90),vy:rnd(-260,-80),t:0,c,s:1})}};
-give=(it,count=1)=>{const i=STACKABLE.has(it)&&INV.includes(it)?INV.indexOf(it):INV.indexOf(null),r=_give(it,count);if(r&&i>=0){const e=$('inv').children[i];e&&e.classList.add('pop')}return r};
-kill=(m,style='f')=>{gh.push({t:m.t,x:m.x,y:m.y,f:m.f,a:0});_kill(m,style)};
+give=it=>{const i=INV.indexOf(null),r=_give(it);if(r&&i>=0){const e=$('inv').children[i];e&&e.classList.add('pop')}return r};
+kill=m=>{gh.push({t:m.t,x:m.x,y:m.y,f:m.f,a:0});_kill(m)};
 draw=now=>{const dt=Math.min(.05,(now-pl)/1000||0);pl=now;_draw(now);const t=now/1000,fr=Math.min(1,(now-lastT)/TICK),ix=P.px+(P.x-P.px)*fr,iy=P.py+(P.y-P.py)*fr;
   g.save();g.translate(Math.round(cam.x),Math.round(cam.y));
   if(P.px!=P.x||P.py!=P.y)if(Math.random()<.35)du.push({x:(ix+.5)*TS+rnd(-5,5),y:(iy+1)*TS-6,a:0});
@@ -821,45 +559,31 @@ person=(cx,by,c,w,f)=>{const t=tn(),br=w?0:Math.sin(t*2.2+cx*.1)*.018;ss(cx,by-1
   if(c.hat){g.fillStyle=c.hat;g.beginPath();g.moveTo(-9,-33);g.quadraticCurveTo(-3,-40,6,-52);g.quadraticCurveTo(8,-42,9,-33);g.fill();g.beginPath();g.ellipse(0,-33,10.5,3.2,0,0,7);g.fill()}
   if(c.shield){g.fillStyle='#9a8b70';g.beginPath();g.moveTo(-9,-21);g.lineTo(-15,-19);g.lineTo(-14,-10);g.lineTo(-9,-7);g.lineTo(-5,-11);g.lineTo(-5,-19);g.closePath();g.fill();g.strokeStyle='#382d20';g.lineWidth=1;g.stroke();g.fillStyle='#d2b563';g.fillRect(-10,-18,2,7)}
   if(c.club){g.save();g.translate(9.5,-14);g.rotate(.3-w*.4);ln(0,0,0,-15,'#5a3a1c',3.6);g.fillStyle=rg(g,-2,-20,0,-18,7,['#9a7248','#5a3a1c']);g.beginPath();g.ellipse(0,-18,4.6,6.2,0,0,7);g.fill();g.restore()}
-  else if(c.bow){g.save();g.translate(9.5,-16);g.strokeStyle='#8b5a2b';g.lineWidth=2.5;g.beginPath();g.moveTo(-2,12);g.quadraticCurveTo(11,0,-2,-12);g.stroke();g.strokeStyle='#e2d6bc';g.lineWidth=1;g.beginPath();g.moveTo(-2,12);g.lineTo(-2,-12);g.stroke();g.restore()}
   else if(c.weapon){g.save();g.translate(9.5,-14);g.rotate(.3-w*.4);ln(0,0,0,-16,'#6a4528',3);ln(0,-16,0,-27,'#c7d2df',4);ln(0,-16,0,-27,'#f1f4f8',1);ln(-4,-15,4,-15,'#b58a45',2.4);g.restore()}
   g.restore()};
 })();
 </script>
 <script>
-function buyItem(id,cost,count=1){
+function buyItem(id,cost){
   if(GP<cost){say('Neturi pakankamai monetų.');return}
-  if(!give(id,count)){say('Kuprinė pilna.');return}
+  if(!give(id)){say('Kuprinė pilna.');return}
   GP-=cost;rInv();save();say('Nusipirkai: '+IT[id].n.toLowerCase()+'.','g');
 }
-function buyBundle(items){
-  const cost=Object.entries(items).reduce((sum,[id,count])=>sum+IT[id].v*count,0);
-  const slots=Object.keys(items).filter(id=>!INV.includes(id)).length;
-  if(GP<cost){say('Neturi pakankamai monetų.');return}
-  if(INV.filter(id=>id===null).length<slots){say('Kuprinė pilna.');return}
-  for(const[id,count]of Object.entries(items))give(id,count);
-  GP-=cost;rInv();save();say('Nusipirkai runų rinkinį.','g');
-}
 function rGear(){
-  const slots=[['weapon','Ginklas'],['ammo','Strėlės'],['shield','Skydas'],['head','Galva'],['body','Šarvai']];
+  const slots=[['weapon','Ginklas'],['shield','Skydas'],['head','Galva'],['body','Šarvai']];
   $('gear-grid').innerHTML=slots.map(([slot,label])=>{
     const id=EQUIP[slot],item=id&&IT[id];
-    return`<div class="eq" data-slot="${slot}" title="${item?item.n+' (spustelėk, kad nusiimtum)':'Tuščia vieta'}">${item?item.i+' '+item.n+(slot==='ammo'?` ×${AMMO}`:''):label+': tuščia'}</div>`;
+    return`<div class="eq" data-slot="${slot}" title="${item?item.n+' (spustelėk, kad nusiimtum)':'Tuščia vieta'}">${item?item.i+' '+item.n:label+': tuščia'}</div>`;
   }).join('');
   $('gear-grid').querySelectorAll('.eq').forEach(el=>{
     const slot=el.dataset.slot;
     el.onclick=()=>unEquip(slot);
     el.oncontextmenu=e=>{e.preventDefault();unEquip(slot)};
   });
-  rCombatStyle();
-  $('combat-stats').innerHTML=`Ataka: ${L('att')} (+${gearBonus('att')}) · Nuotolinė kova: ${L('rng')} (+${gearBonus('rng')})<br>Jėga: ${L('str')} (+${gearBonus('str')}) · Gynyba: ${L('def')} (+${gearBonus('def')})<br>Magija: ${L('mg')} · Maldos: ${L('pr')}<br>Maks. smūgis: ${2+Math.floor(effectiveLevel('str')/3)+Math.floor(gearBonus('str')/3)}`;
+  $('combat-stats').innerHTML=`Ataka: ${L('att')} (+${gearBonus('att')})<br>Jėga: ${L('str')} (+${gearBonus('str')})<br>Gynyba: ${L('def')} (+${gearBonus('def')})<br>Maks. smūgis: ${2+Math.floor(L('str')/3)+Math.floor(gearBonus('str')/3)}`;
 }
 function unEquip(slot){
   const id=EQUIP[slot];if(!id)return;
-  if(slot==='ammo'){
-    if(!give(id,AMMO)){say('Kuprinė pilna.');return}
-    EQUIP.ammo=null;AMMO=0;rInv();rGear();save();say('Nusiėmei strėles.');return
-  }
   const i=INV.indexOf(null);if(i<0){say('Kuprinė pilna.');return}
   INV[i]=id;EQUIP[slot]=null;updatePlayerAppearance();rInv();rGear();save();say('Nusiėmei: '+IT[id].n.toLowerCase()+'.');
 }
@@ -867,7 +591,6 @@ function updatePlayerAppearance(){
   PL.helm=EQUIP.head?'#aab0ba':null;PL.shield=EQUIP.shield;
   PL.shirt=EQUIP.body?'#777d84':'#2a52b8';
   PL.weapon=EQUIP.weapon?IT[EQUIP.weapon].i:null;
-  PL.bow=IT[EQUIP.weapon]?.style==='ranged';
 }
 function rQuests(){
   const status=q=>q.status==='complete'?'Atlikta':q.status==='active'?'Vykdoma':'Nepriimta';
@@ -907,10 +630,7 @@ function talkSmith(){
 function talkMiner(){say('Kalnakasių stovykla tiekia rūdą miestelio kalviui. Išbandyk alavo ir vario gyslas, o aukštesniu lygiu ieškok sidabro bei anglies.','b')}
 function talkBank(){
   const options=[{t:'Įnešti visus nenaudojamus daiktus',f(){
-    let count=0;for(let i=0;i<INV.length&&BANK.length<200;i++)if(INV[i]&&!IT[INV[i]].slot){
-      const id=INV[i],amount=Math.min(stackCount(id),200-BANK.length);for(let n=0;n<amount;n++)BANK.push(id);
-      if(amount===stackCount(id)){INV[i]=null;delete STACKS[id]}else STACKS[id]-=amount;count+=amount;
-    }
+    let count=0;for(let i=0;i<INV.length&&BANK.length<200;i++)if(INV[i]&&!IT[INV[i]].slot){BANK.push(INV[i]);INV[i]=null;count++}
     rInv();save();say(count?`Į banką padėjai ${count} daiktų.`:BANK.length>=200?'Bankas pilnas.':'Nėra daiktų įnešti.','b');
   }}];
   BANK.slice(0,10).forEach((id,index)=>options.push({t:`Pasiimti ${IT[id].n.toLowerCase()}`,f(){
@@ -921,29 +641,16 @@ function talkBank(){
 }
 function validateSave(s){
   if(!s||typeof s!=='object'||!s.xp||typeof s.xp!=='object'||!Array.isArray(s.inv)||s.inv.length>28||!Number.isSafeInteger(s.gp)||s.gp<0)throw new Error('Netinkama išsaugojimo struktūra.');
-  if(s.version!==undefined&&![1,2,3].includes(s.version))throw new Error('Nepalaikoma išsaugojimo versija.');
-  const xp={att:0,str:0,def:0,hp:1154,rng:0,mg:0,pr:0,wc:0,mn:0,fs:0,ck:0,sm:0};
+  if(s.version!==undefined&&s.version!==1&&s.version!==2)throw new Error('Nepalaikoma išsaugojimo versija.');
+  const xp={att:0,str:0,def:0,hp:1154,wc:0,mn:0,fs:0,ck:0,sm:0};
   for(const k of Object.keys(xp)){const n=s.xp[k];if(n!==undefined&&(!Number.isFinite(n)||n<0))throw new Error('Netinkama patirties reikšmė.');if(n!==undefined)xp[k]=n}
   if(s.inv.some(id=>id!==null&&!(typeof id==='string'&&Object.hasOwn(IT,id))))throw new Error('Išsaugojime yra nežinomas daiktas.');
-  const inv=Array.from({length:28},(_,i)=>s.inv[i]??null),bank=s.bank===undefined?[]:s.bank,equip={weapon:null,shield:null,head:null,body:null,ammo:null},stacks={};
+  const inv=Array.from({length:28},(_,i)=>s.inv[i]??null),bank=s.bank===undefined?[]:s.bank,equip={weapon:null,shield:null,head:null,body:null};
   if(!Array.isArray(bank)||bank.length>200||bank.some(id=>typeof id!=='string'||!Object.hasOwn(IT,id)))throw new Error('Netinkamas banko turinys.');
-  if(s.version>=2){
+  if(s.version===2){
     if(!s.equip||typeof s.equip!=='object'||!s.player||!s.world||!s.quests)throw new Error('Trūksta išsaugojimo duomenų.');
-    for(const slot of Object.keys(equip)){const id=s.equip[slot]??null;if(id!==null&&(!Object.hasOwn(IT,id)||IT[id].slot!==slot))throw new Error('Netinkama įranga.');equip[slot]=id}
+    for(const slot of Object.keys(equip)){const id=s.equip[slot];if(id!==null&&(!Object.hasOwn(IT,id)||IT[id].slot!==slot))throw new Error('Netinkama įranga.');equip[slot]=id}
     if(!Number.isInteger(s.player.x)||!Number.isInteger(s.player.y)||s.player.x<0||s.player.y<0||s.player.x>=N||s.player.y>=N||!Number.isFinite(s.player.hp)||s.player.hp<0)throw new Error('Netinkama veikėjo būsena.');
-    if(s.version===3){
-      if(!s.stacks||typeof s.stacks!=='object'||Array.isArray(s.stacks)||!s.prayer||!Array.isArray(s.prayer.active)||!Number.isInteger(s.prayer.points)||!Number.isFinite(s.prayer.drain)||!Number.isInteger(s.ammo))throw new Error('Trūksta magijos, maldų arba šaudmenų išsaugojimo duomenų.');
-      for(const[id,count]of Object.entries(s.stacks)){
-        if(!STACKABLE.has(id)||!inv.includes(id)||!Number.isSafeInteger(count)||count<1||count>1000000)throw new Error('Netinkamas daiktų kiekis.');
-        stacks[id]=count;
-      }
-      for(const id of STACKABLE)if(inv.includes(id)&&stacks[id]===undefined)stacks[id]=1;
-      if(s.ammo<0||s.ammo>1000000||Boolean(equip.ammo)!==(s.ammo>0))throw new Error('Netinkamas strėlių kiekis.');
-      if(s.prayer.points<0||s.prayer.points>lv(xp.pr)||s.prayer.drain<0||s.prayer.drain>=10||s.prayer.active.some(id=>!PRAYERS.some(p=>p.id===id&&p.lv<=lv(xp.pr))))throw new Error('Netinkama maldų būsena.');
-      if(!['accurate','aggressive','defensive','controlled','ranged_accurate','ranged_rapid','ranged_defensive'].includes(s.combatStyle))throw new Error('Netinkamas kovos stilius.');
-    }else{
-      for(const id of STACKABLE){const count=inv.filter(item=>item===id).length;if(count)stacks[id]=count}
-    }
     const world=s.world;
     if(!Array.isArray(world.tiles)||world.tiles.length!==N||world.tiles.some(row=>!Array.isArray(row)||row.length!==N||row.some(t=>!Number.isInteger(t)||t<0||t>5)))throw new Error('Netinkamas pasaulio žemėlapis.');
     if(!Array.isArray(world.objects)||world.objects.length>N*N)throw new Error('Netinkami pasaulio objektai.');
@@ -958,47 +665,29 @@ function validateSave(s){
       if(!m||!Object.hasOwn(MB,m.t))throw new Error('Nežinomas monstras.');
       for(const field of['x','y','hx','hy','hp','max','cd','dead'])if(!Number.isFinite(m[field]))throw new Error('Netinkama monstro būsena.');
       if([m.x,m.y,m.hx,m.hy].some(n=>!Number.isInteger(n)||n<0||n>=N)||m.hp<0||m.hp>MB[m.t].hp||m.max!==MB[m.t].hp||m.dead<0)throw new Error('Netinkama monstro būsena.');
-      if(m.specialCd!==undefined&&(!Number.isFinite(m.specialCd)||m.specialCd<0))throw new Error('Netinkama boso gebėjimo būsena.');
-      return{t:m.t,x:m.x,y:m.y,px:m.x,py:m.y,hx:m.hx,hy:m.hy,hp:m.hp,max:m.max,cd:m.cd,dead:m.dead,specialCd:m.specialCd||0,f:m.f===-1?-1:1};
+      return{t:m.t,x:m.x,y:m.y,px:m.x,py:m.y,hx:m.hx,hy:m.hy,hp:m.hp,max:m.max,cd:m.cd,dead:m.dead,f:m.f===-1?-1:1};
     });
     for(const id of['rats','lumber']){const q=s.quests[id];if(!q||!['available','active','complete'].includes(q.status)||!Number.isInteger(q[id==='rats'?'kills':'logs'])||q[id==='rats'?'kills':'logs']<0)throw new Error('Netinkama užduoties būsena.')}
-    const boosts={att:0,str:0,def:0};
-    if(s.version===3){
-      if(!s.player.boosts||Object.keys(boosts).some(id=>!Number.isInteger(s.player.boosts[id])||s.player.boosts[id]<0||s.player.boosts[id]>30))throw new Error('Netinkami mikstūrų poveikiai.');
-      Object.assign(boosts,s.player.boosts);
-      if(!Number.isInteger(s.player.burn)||s.player.burn<0||s.player.burn>6||!Number.isInteger(s.player.rooted)||s.player.rooted<0||s.player.rooted>2)throw new Error('Netinkama veikėjo būsenos trukmė.');
-    }
-    return{version:s.version===3?3:2,xp,inv,stacks,bank,gp:s.gp,equip,ammo:s.version===3?s.ammo:0,prayer:s.version===3?{points:s.prayer.points,active:s.prayer.active.slice(),drain:s.prayer.drain}:{points:lv(xp.pr),active:[],drain:0},combatStyle:s.version===3?s.combatStyle:'accurate',player:{x:s.player.x,y:s.player.y,hp:Math.min(s.player.hp,lv(xp.hp)),boosts,burn:s.version===3?s.player.burn:0,rooted:s.version===3?s.player.rooted:0},quests:{rats:{status:s.quests.rats.status,kills:s.quests.rats.kills},lumber:{status:s.quests.lumber.status,logs:s.quests.lumber.logs}},world:{tiles:world.tiles.map(row=>row.slice()),objects,mobs:savedMobs}};
+    return{version:2,xp,inv,bank,gp:s.gp,equip,player:{x:s.player.x,y:s.player.y,hp:Math.min(s.player.hp,lv(xp.hp))},quests:{rats:{status:s.quests.rats.status,kills:s.quests.rats.kills},lumber:{status:s.quests.lumber.status,logs:s.quests.lumber.logs}},world:{tiles:world.tiles.map(row=>row.slice()),objects,mobs:savedMobs}};
   }
-  for(const id of STACKABLE){const count=inv.filter(item=>item===id).length;if(count)stacks[id]=count}
-  return{version:1,xp,inv,stacks,bank,gp:s.gp,equip,ammo:0,prayer:{points:lv(xp.pr),active:[],drain:0},combatStyle:'accurate',player:null,quests:{rats:{status:'available',kills:0},lumber:{status:'available',logs:0}},world:null};
+  return{version:1,xp,inv,bank,gp:s.gp,equip,player:null,quests:{rats:{status:'available',kills:0},lumber:{status:'available',logs:0}},world:null};
 }
 function rebuildMinimap(){
   const canvas=document.createElement('canvas');canvas.width=canvas.height=N;const c=canvas.getContext('2d');
   const colors=['#4d8a34','#2a62b0','#d6c07e','#8d7b5f','#3b342e','#66594a'];
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){c.fillStyle=colors[TG[y][x]];c.fillRect(x,y,1,1)}
-  for(const o of OBJ.values()){c.fillStyle={tree:'#1f4d1a',oak:'#2c5a14',willow:'#3c8a58',cu:'#c8641c',tin:'#ccc',fe:'#6a4a3a',ag:'#ddd',coal:'#333',f1:'#9fe0ff',f2:'#9fe0ff',f3:'#36cfff',range:'#f33',furnace:'#f90',shop:'#3cf',npc:'#ff0',hut:'#805a36',cave:'#201a18',altar:'#fff'}[o.t]||'#fff';c.fillRect(o.x,o.y,1,1)}
+  for(const o of OBJ.values()){c.fillStyle={tree:'#1f4d1a',oak:'#2c5a14',willow:'#3c8a58',cu:'#c8641c',tin:'#ccc',fe:'#6a4a3a',ag:'#ddd',coal:'#333',f1:'#9fe0ff',f2:'#9fe0ff',f3:'#36cfff',range:'#f33',furnace:'#f90',shop:'#3cf',npc:'#ff0',hut:'#805a36',cave:'#201a18'}[o.t]||'#fff';c.fillRect(o.x,o.y,1,1)}
   mmT=canvas;
 }
 function applySave(s){
   const data=validateSave(s);
-  XP=data.xp;INV=data.inv;STACKS=data.stacks;BANK=data.bank;GP=data.gp;EQUIP=data.equip;AMMO=data.ammo;PRAYER=data.prayer;COMBAT_STYLE=data.combatStyle;QUESTS=data.quests;
+  XP=data.xp;INV=data.inv;BANK=data.bank;GP=data.gp;EQUIP=data.equip;QUESTS=data.quests;
   if(data.world){TG=data.world.tiles;OBJ=new Map(data.world.objects.map(o=>[key(o.x,o.y),o]));mobs=data.world.mobs}
-  if(data.player){P.x=P.px=data.player.x;P.y=P.py=data.player.y;P.hp=data.player.hp;P.boosts=data.player.boosts;P.burn=data.player.burn;P.rooted=data.player.rooted}
-  ensureBosses();ensureAltar();
+  if(data.player){P.x=P.px=data.player.x;P.y=P.py=data.player.y;P.hp=data.player.hp}
   if(!walk(P.x,P.y)){P.x=P.px=29;P.y=P.py=33;P.hp=lv(XP.hp)}
-  saveLocked=false;saveBackupText=null;updatePlayerAppearance();rebuildMinimap();rInv();rSk();rGear();rQuests();rMagic();rPrayer();
+  saveLocked=false;saveBackupText=null;updatePlayerAppearance();rebuildMinimap();rInv();rSk();rGear();rQuests();
 }
-function ensureBosses(){
-  for(const[t,x0,y0]of[['fg',23,17],['cw',51,50]])if(!mobs.some(m=>m.t===t)){
-    let spot=null;for(let r=0;r<N&&!spot;r++)for(let y=Math.max(1,y0-r);y<=Math.min(N-2,y0+r)&&!spot;y++)for(let x=Math.max(1,x0-r);x<=Math.min(N-2,x0+r);x++){
-      if(Math.abs(x-x0)+Math.abs(y-y0)>r||!walk(x,y)||mobs.some(m=>m.hp>0&&m.x===x&&m.y===y))continue;spot=[x,y];break
-    }
-    if(spot){const[x,y]=spot,b=MB[t];mobs.push({t,x,y,px:x,py:y,hx:x,hy:y,hp:b.hp,max:b.hp,cd:0,dead:0,specialCd:6,f:1})}
-  }
-}
-function ensureAltar(){if(!Array.from(OBJ.values()).some(o=>o.t==='altar')&&!OBJ.has(key(28,29)))OBJ.set(key(28,29),{x:28,y:29,t:'altar',dep:0})}
-function currentSave(){return{version:3,xp:XP,inv:INV,stacks:STACKS,bank:BANK,gp:GP,equip:EQUIP,ammo:AMMO,prayer:PRAYER,combatStyle:COMBAT_STYLE,player:{x:P.x,y:P.y,hp:P.hp,boosts:P.boosts,burn:P.burn,rooted:P.rooted},quests:QUESTS,world:{tiles:TG,objects:Array.from(OBJ.values()),mobs}}}
+function currentSave(){return{version:2,xp:XP,inv:INV,bank:BANK,gp:GP,equip:EQUIP,player:{x:P.x,y:P.y,hp:P.hp},quests:QUESTS,world:{tiles:TG,objects:Array.from(OBJ.values()),mobs}}}
 function exportSave(){
   const contents=saveLocked&&saveBackupText?saveBackupText:JSON.stringify(currentSave(),null,2);
   const blob=new Blob([contents],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -1012,40 +701,20 @@ function importSaveFile(file){
   },e=>{console.error('Nepavyko perskaityti išsaugojimo failo.',e);say('Nepavyko perskaityti pasirinkto failo.','r')});
 }
 {
-  const tabIds=['t1','t2','t3','t4','t5','t6','t7'],panels=['inv','sk','gear','quests','magic','prayer','options'];
+  const rawGive=give;
+  give=function(id){const ok=rawGive(id);if(ok&&QUESTS.lumber.status==='active'&&['log','oak','willow'].includes(id)){QUESTS.lumber.logs++;rQuests()}return ok};
+  const tabIds=['t1','t2','t3','t4'],panels=['inv','sk','gear','quests'];
   tabIds.forEach((id,index)=>$(id).onclick=()=>{
     panels.forEach((panel,i)=>$(panel).style.display=i===index?(i<2?'grid':'block'):'none');
     tabIds.forEach((tab,i)=>$(tab).className=i===index?'on':'');
     $('gp').style.display='block';
-    if(index===1)rSk();if(index===2)rGear();if(index===3)rQuests();if(index===4)rMagic();if(index===5)rPrayer();
+    if(index===1)rSk();if(index===2)rGear();if(index===3)rQuests();
   });
-  $('combat-style').onchange=()=>{COMBAT_STYLE=$('combat-style').value;save()};
-  $('resolution-select').value=RESOLUTION_MODE;
-  $('resolution-select').onchange=()=>{
-    RESOLUTION_MODE=$('resolution-select').value;
-    try{localStorage.setItem('rz-resolution',RESOLUTION_MODE)}catch(e){console.warn('Nepavyko išsaugoti ekrano kokybės nustatymo.',e)}
-    rs();
-    say('Žaidimo kokybė pakeista: '+({low:'maža',auto:'automatinė',high:'aukšta'})[RESOLUTION_MODE]+'.','g');
-  };
-  $('ui-scale-select').value=UI_SCALE_MODE;
-  $('ui-scale-select').onchange=()=>{
-    UI_SCALE_MODE=$('ui-scale-select').value;
-    try{localStorage.setItem('rz-ui-scale',UI_SCALE_MODE)}catch(e){console.warn('Nepavyko išsaugoti sąsajos dydžio.',e)}
-    applyUiScale();
-    say('Sąsajos dydis pakeistas: '+({small:'mažas',compact:'kompaktiškas',normal:'įprastas',large:'didelis'})[UI_SCALE_MODE]+'.','g');
-  };
-  $('options-close').onclick=()=>{
-    $('options').style.display='none';
-    $('t7').className='';
-    $('t1').className='on';
-    $('inv').style.display='grid';
-  };
-  $('settings-button').onclick=()=>{$('t7').click()};
   $('export-save').onclick=exportSave;
   $('import-save').onclick=()=>$('save-file').click();
   $('save-file').onchange=e=>{importSaveFile(e.target.files[0]);e.target.value=''};
   updatePlayerAppearance();
-  rGear();rQuests();rMagic();rPrayer();
+  rGear();rQuests();
   if(savedGame){try{applySave(savedGame)}catch(e){saveLocked=true;saveBackupText=rawSaveText;console.error('Išsaugojimas neįkeltas; originalus failas paliktas nepakeistas.',e);say('Išsaugojimas neįkeltas: '+e.message+'. Originalūs duomenys apsaugoti.','r')}}
 }
 </script>
