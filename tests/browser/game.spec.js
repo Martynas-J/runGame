@@ -186,4 +186,8 @@ test('combat panels remain usable at a mobile viewport', async ({ page }) => {
     mode: 'low'
   });
   expect(await evaluateGame(page, 'cv.width')).toBeGreaterThanOrEqual(281);
+  await expect(page.locator('#ui-scale-select')).toBeVisible();
+  await page.locator('#ui-scale-select').selectOption('small');
+  const compactPanel = await page.locator('#side').boundingBox();
+  expect(compactPanel.width).toBeLessThan(150);
 });

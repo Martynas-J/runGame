@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Senos mokyklos MMO tipo žaidimas naršyklėje, panašus į RuneScape. Spaudi, kad eitum, kirsti medžius, kasi rūdą, žvejoji, kepi, kovoji su goblinais ir kelia įgūdžių lygius. Progresas išsaugomas naršyklėje.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--st:#3b3227;--bd:#1c150e;--hi:#6a5a40;--tan:#cfc39c}
+:root{--ui-scale:.85;--ui-side-width:190px}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%;margin:0;background:#1d3a14;font-family:Verdana,Tahoma,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;color:#fff}
 canvas#c{position:fixed;inset:0;display:block}
@@ -49,13 +50,14 @@ canvas#c{position:fixed;inset:0;display:block}
 #go{font:inherit;font-size:18px;padding:12px 32px;background:#8a6a24;color:#fff;border:3px solid #1c150e;border-radius:4px;cursor:pointer;font-weight:700}
 #go:focus-visible{outline:2px solid #ffe14a;outline-offset:2px}
 @media(max-width:600px){
-  #side{right:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:min(190px,48vw);max-height:52vh;overflow-y:auto}
-  #inv,#sk,#gear,#quests,#magic,#prayer{max-height:36vh}
-  #chat{left:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:calc(100vw - min(210px,52vw));height:96px;font-size:11px}
-  #mmw{width:96px;height:96px;right:5px;top:calc(env(safe-area-inset-top,0px) + 5px)}
-  #hv{left:5px;top:calc(env(safe-area-inset-top,0px) + 5px);font-size:12px}
+  #side{right:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:var(--ui-side-width);max-height:calc(52vh*var(--ui-scale));overflow-y:auto}
+  #tabs button{font-size:calc(20px*var(--ui-scale));padding:calc(5px*var(--ui-scale))}
+  #inv,#sk,#gear,#quests,#magic,#prayer{max-height:calc(36vh*var(--ui-scale))}
+  #chat{left:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:calc(100vw - var(--ui-side-width) - 10px);height:calc(96px*var(--ui-scale));font-size:calc(11px*var(--ui-scale))}
+  #mmw{width:calc(96px*var(--ui-scale));height:calc(96px*var(--ui-scale));right:5px;top:calc(env(safe-area-inset-top,0px) + 5px)}
+  #hv{left:5px;top:calc(env(safe-area-inset-top,0px) + 5px);font-size:calc(12px*var(--ui-scale))}
   #hb{left:5px;top:calc(env(safe-area-inset-top,0px) + 32px);width:110px}
-  .sl{height:36px;font-size:22px}
+  .sl{height:calc(36px*var(--ui-scale));font-size:calc(22px*var(--ui-scale))}
 }
 </style>
 </head>
@@ -66,7 +68,7 @@ canvas#c{position:fixed;inset:0;display:block}
 <div id="mmw"><canvas id="mm" width="128" height="128"></canvas></div>
 <div id="chat"></div>
 <div id="side"><div id="tabs"><button id="t1" class="on" title="Kuprinė" aria-label="Kuprinė">🎒</button><button id="t2" title="Įgūdžiai" aria-label="Įgūdžiai">📊</button><button id="t3" title="Įranga ir kova" aria-label="Įranga ir kova">🛡️</button><button id="t4" title="Užduotys" aria-label="Užduotys">📜</button><button id="t5" title="Magija" aria-label="Magija">✨</button><button id="t6" title="Maldos" aria-label="Maldos">🙏</button></div>
-<div id="inv"></div><div id="sk"></div><div id="gear"><select id="combat-style" aria-label="Kovos stilius"></select><div id="gear-grid"></div><div id="combat-stats"></div><label class="setting-row" for="resolution-select">Žaidimo kokybė<select id="resolution-select" aria-label="Žaidimo kokybė"><option value="low">Maža – našesni telefonai</option><option value="auto" selected>Automatinė</option><option value="high">Aukšta – aiškesnis vaizdas</option></select></label></div><div id="quests"></div><div id="magic"><div id="magic-status"></div><div id="spell-list"></div></div><div id="prayer"><div id="prayer-status"></div><div id="prayer-list"></div></div>
+<div id="inv"></div><div id="sk"></div><div id="gear"><select id="combat-style" aria-label="Kovos stilius"></select><div id="gear-grid"></div><div id="combat-stats"></div><label class="setting-row" for="resolution-select">Žaidimo kokybė<select id="resolution-select" aria-label="Žaidimo kokybė"><option value="low">Maža – našesni telefonai</option><option value="auto" selected>Automatinė</option><option value="high">Aukšta – aiškesnis vaizdas</option></select></label><label class="setting-row" for="ui-scale-select">Sąsajos dydis<select id="ui-scale-select" aria-label="Sąsajos dydis"><option value="small">Mažas – viskas tilps</option><option value="compact" selected>Kompaktiškas</option><option value="normal">Įprastas</option><option value="large">Didelis</option></select></label></div><div id="quests"></div><div id="magic"><div id="magic-status"></div><div id="spell-list"></div></div><div id="prayer"><div id="prayer-status"></div><div id="prayer-list"></div></div>
 <div id="save-tools"><button id="export-save" title="Atsisiųsti išsaugojimą">Eksportuoti</button><button id="import-save" title="Įkelti išsaugojimą">Importuoti</button><input id="save-file" type="file" accept="application/json,.json" hidden></div><div id="gp"></div></div>
 <div id="cm"></div>
 <div id="ov"><div><h1>Rūnų žemė</h1>
@@ -76,15 +78,23 @@ canvas#c{position:fixed;inset:0;display:block}
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),M=$('mm').getContext('2d');
 const N=60,TS=40,TICK=450,rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),key=(x,y)=>y*N+x;
 const D=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-let W,H,RESOLUTION_MODE='auto';
+let W,H,RESOLUTION_MODE='auto',UI_SCALE_MODE='compact';
 try{const savedMode=localStorage.getItem('rz-resolution');if(['low','auto','high'].includes(savedMode))RESOLUTION_MODE=savedMode}catch(e){}
+try{const savedUiScale=localStorage.getItem('rz-ui-scale');if(['small','compact','normal','large'].includes(savedUiScale))UI_SCALE_MODE=savedUiScale}catch(e){}
+function applyUiScale(){
+  const scales={small:.72,compact:.85,normal:1,large:1.12};
+  const scale=scales[UI_SCALE_MODE]||.85;
+  const sideWidth=Math.round(Math.min(190,innerWidth*.48)*scale);
+  document.documentElement.style.setProperty('--ui-scale',String(scale));
+  document.documentElement.style.setProperty('--ui-side-width',sideWidth+'px');
+}
 function resolutionScale(){
   const d=Math.min(devicePixelRatio||1,2);
   if(RESOLUTION_MODE==='low')return .75;
   if(RESOLUTION_MODE==='high')return Math.min(Math.max(d,1.5),2);
   return d;
 }
-function rs(){const d=resolutionScale();W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
+function rs(){applyUiScale();const d=resolutionScale();W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
 
 /* ---------- duomenys ---------- */
 const XT=[0,0];{let s=0;for(let L=1;L<99;L++){s+=Math.floor(L+300*2**(L/7));XT[L+1]=Math.floor(s/4)}}
@@ -566,7 +576,7 @@ function drawCombatEffect(){
 
 function draw(now){
   const f=Math.min(1,(now-lastT)/TICK),ix=P.px+(P.x-P.px)*f,iy=P.py+(P.y-P.py)*f;
-  const mobile=W<=600,sideWidth=mobile?Math.min(190,W*.48):0;
+  const mobile=W<=600,sideWidth=mobile?$('side').getBoundingClientRect().width:0;
   const viewX=mobile?Math.max(90,(W-sideWidth)/2):W/2,viewY=mobile?H*.38:H/2;
   cam.x=viewX-(ix*TS+TS/2);cam.y=viewY-(iy*TS+TS/2);
   const x0=Math.max(0,Math.floor(-cam.x/TS)),y0=Math.max(0,Math.floor(-cam.y/TS)),x1=Math.min(N-1,Math.ceil((W-cam.x)/TS)),y1=Math.min(N-1,Math.ceil((H-cam.y)/TS));
@@ -666,7 +676,7 @@ function chicken(cx,by,w,f){sh2(cx,by-1,9);g.save();g.translate(cx,by);g.scale(f
 const nb=(x,y)=>TG[y]?.[x];
 function draw(now){
   const f=Math.min(1,(now-lastT)/TICK),ix=P.px+(P.x-P.px)*f,iy=P.py+(P.y-P.py)*f;
-  const mobile=W<=600,sideWidth=mobile?Math.min(190,W*.48):0;
+  const mobile=W<=600,sideWidth=mobile?$('side').getBoundingClientRect().width:0;
   const viewX=mobile?Math.max(90,(W-sideWidth)/2):W/2,viewY=mobile?H*.38:H/2;
   cam.x=viewX-(ix*TS+TS/2);cam.y=viewY-(iy*TS+TS/2);
   const x0=Math.max(0,Math.floor(-cam.x/TS)),y0=Math.max(0,Math.floor(-cam.y/TS)),x1=Math.min(N-1,Math.ceil((W-cam.x)/TS)),y1=Math.min(N-1,Math.ceil((H-cam.y)/TS)),dir=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -1010,6 +1020,13 @@ function importSaveFile(file){
     try{localStorage.setItem('rz-resolution',RESOLUTION_MODE)}catch(e){console.warn('Nepavyko išsaugoti ekrano kokybės nustatymo.',e)}
     rs();
     say('Žaidimo kokybė pakeista: '+({low:'maža',auto:'automatinė',high:'aukšta'})[RESOLUTION_MODE]+'.','g');
+  };
+  $('ui-scale-select').value=UI_SCALE_MODE;
+  $('ui-scale-select').onchange=()=>{
+    UI_SCALE_MODE=$('ui-scale-select').value;
+    try{localStorage.setItem('rz-ui-scale',UI_SCALE_MODE)}catch(e){console.warn('Nepavyko išsaugoti sąsajos dydžio.',e)}
+    applyUiScale();
+    say('Sąsajos dydis pakeistas: '+({small:'mažas',compact:'kompaktiškas',normal:'įprastas',large:'didelis'})[UI_SCALE_MODE]+'.','g');
   };
   $('export-save').onclick=exportSave;
   $('import-save').onclick=()=>$('save-file').click();
