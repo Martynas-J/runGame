@@ -10,7 +10,7 @@
 :root{--ui-scale:.85;--ui-side-width:190px}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%;margin:0;background:#1d3a14;font-family:Verdana,Tahoma,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;color:#fff}
-canvas#c{position:fixed;inset:0;display:block}
+canvas#c{position:fixed;inset:0;display:block;width:100%;height:100%}
 #map-cursor{position:fixed;left:0;top:0;z-index:8;display:none;pointer-events:none;transform:translate(10px,10px)}
 #map-cursor.resource,#map-cursor.object{display:grid;place-items:center;min-width:20px;height:20px;padding:0 1px;border:1px solid rgba(255,230,150,.8);border-radius:5px;background:rgba(30,24,16,.88);box-shadow:0 2px 6px #000b;font-size:14px;line-height:1}
 #map-cursor.reticle{display:block;box-sizing:border-box;width:24px;height:24px;border:2px solid #ff5548;border-radius:50%;box-shadow:0 0 0 1px #241412,0 0 6px rgba(255,70,50,.8)}
@@ -31,7 +31,7 @@ canvas#c{position:fixed;inset:0;display:block}
 #side.minimized>:not(#side-toggle){display:none!important}
 #tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;box-sizing:border-box}#tabs button{min-width:0;background:#2a2219;border:0;border-bottom:2px solid var(--bd);color:#e8dcb8;font-size:16px;padding:5px 2px;cursor:pointer;box-sizing:border-box}
 #tabs button.on{background:var(--st);border-bottom-color:var(--st)}
-#inv,#sk,#gear,#quests,#magic,#prayer,#options{height:min(48vh,410px);min-width:0;max-width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+#inv,#sk,#gear,#quests,#magic,#prayer,#options{height:min(48dvh,410px);min-width:0;max-width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
 #inv::-webkit-scrollbar,#sk::-webkit-scrollbar,#gear::-webkit-scrollbar,#quests::-webkit-scrollbar,#magic::-webkit-scrollbar,#prayer::-webkit-scrollbar,#options::-webkit-scrollbar,#side::-webkit-scrollbar{display:none;width:0;height:0}
 #inv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px}
 .sl{height:42px;display:grid;place-items:center;font-size:20px;background:rgba(0,0,0,.22);border-radius:3px;cursor:pointer}
@@ -77,7 +77,7 @@ canvas#c{position:fixed;inset:0;display:block}
 #gp{padding:2px 8px 6px;font-size:12px;color:#ffe14a}
 #chat{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:min(430px,calc(100vw - 232px));height:118px;background:var(--tan);color:#111;border:3px solid var(--bd);box-shadow:inset 0 0 0 2px #8e8157;border-radius:4px;font-size:13px;overflow-y:auto;padding:5px 8px;box-sizing:border-box;line-height:1.35}
 #chat p{margin:0}#chat .b{color:#0a1ec8}#chat .r{color:#b00000}#chat .g{color:#0a6a0a}
-#cm{position:fixed;display:none;background:#5d5448;border:2px solid #000;font-size:13px;width:min(190px,calc(100vw - 16px));max-height:min(65vh,420px,calc(100dvh - 16px));box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;z-index:9}
+#cm{position:fixed;display:none;background:#5d5448;border:2px solid #000;font-size:13px;width:min(190px,calc(100vw - 16px));max-height:min(65dvh,420px,calc(100dvh - 16px));box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;z-index:9}
 #cm div{padding:4px 8px;cursor:pointer;color:#fff}#cm div:hover{background:#7a6c5a}#cm div:first-child{background:#000;color:#fff;cursor:default}
 #ov{position:fixed;inset:0;display:grid;place-items:center;background:rgba(12,22,8,.9);text-align:center;padding:24px}
 #ov div{max-width:470px}#ov h1{font-size:clamp(34px,8vw,56px);margin:0 0 12px;color:#ffe14a;text-shadow:3px 3px 0 #000}
@@ -91,10 +91,10 @@ canvas#c{position:fixed;inset:0;display:block}
   #mmw{transform:scale(var(--ui-desktop-scale));transform-origin:top right}
 }
 @media(max-width:600px){
-  #side{right:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:var(--ui-side-width);max-height:calc(52vh*var(--ui-scale));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+  #side{right:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:var(--ui-side-width);max-height:calc(52dvh*var(--ui-scale));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
   #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
   #tabs button{min-width:0;min-height:44px;font-size:calc(16px*var(--ui-scale));padding:calc(4px*var(--ui-scale))}
-  #inv,#sk,#gear,#quests,#magic,#prayer,#options{height:calc(36vh*var(--ui-scale));box-sizing:border-box;overflow-x:hidden}
+  #inv,#sk,#gear,#quests,#magic,#prayer,#options{height:calc(36dvh*var(--ui-scale));box-sizing:border-box;overflow-x:hidden}
   #spell-list,#prayer-list{gap:3px}
   .spell,.prayer-action{min-height:44px;padding:5px 4px;font-size:11px}
   #chat{left:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:calc(100vw - var(--ui-side-width) - 10px);height:calc(96px*var(--ui-scale));font-size:calc(11px*var(--ui-scale))}
@@ -182,7 +182,7 @@ try{const savedUiScale=localStorage.getItem('rz-ui-scale');if(['small','compact'
 function applyUiScale(){
   const scales={small:.72,compact:.85,normal:1,large:1.12};
   const scale=scales[UI_SCALE_MODE]||.85;
-  const sideWidth=innerWidth<=600?190:204;
+  const sideWidth=innerWidth<=600?Math.max(150,Math.min(190,Math.round(innerWidth*.52))):204;
   document.documentElement.style.setProperty('--ui-scale',String(scale));
   document.documentElement.style.setProperty('--ui-side-width',sideWidth+'px');
   document.documentElement.style.setProperty('--ui-desktop-scale',String(scale/scales.compact));
@@ -193,7 +193,7 @@ function resolutionScale(){
   if(RESOLUTION_MODE==='high')return Math.min(Math.max(d,1.5),2);
   return d;
 }
-function rs(){applyUiScale();const d=resolutionScale();W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
+function rs(){applyUiScale();const d=resolutionScale();W=Math.round(cv.clientWidth||innerWidth);H=Math.round(cv.clientHeight||innerHeight);cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);addEventListener('orientationchange',()=>setTimeout(rs,200));if(window.visualViewport)visualViewport.addEventListener('resize',rs);rs();
 
 /* ---------- duomenys ---------- */
 const XT=[0,0];{let s=0;for(let L=1;L<99;L++){s+=Math.floor(L+300*2**(L/7));XT[L+1]=Math.floor(s/4)}}
@@ -218,6 +218,9 @@ const IT={
   defence_potion:{n:'Gynybos mikstūra',i:'🧪',v:35,potion:'def'},prayer_potion:{n:'Maldos mikstūra',i:'🧪',v:50,potion:'prayer'}
 };
 const STACKABLE=new Set(['air_rune','water_rune','earth_rune','fire_rune','mind_rune','chaos_rune','death_rune','law_rune','bronze_arrow','iron_arrow','steel_arrow','rune_arrow']);
+Object.assign(IT,{weapon_elixir:{n:'Ginklo eliksyras',i:'🧴',v:40},armor_elixir:{n:'Šarvų eliksyras',i:'🧪',v:40},lucky_powder:{n:'Sėkmės milteliai',i:'✨',v:60},steady_powder:{n:'Stabilumo milteliai',i:'🛡️',v:120}});
+['weapon_elixir','armor_elixir','lucky_powder','steady_powder'].forEach(k=>STACKABLE.add(k));
+for(const b of Object.keys(IT)){const d=IT[b];if(!d.slot||d.slot==='ammo')continue;d.plus=0;for(let l=1;l<=9;l++){const e={...d,base:b,plus:l,n:d.n+' +'+l,v:Math.round(d.v*(1+.6*l))};for(const k of['att','str','def','rng'])if(d[k])e[k]=d[k]+Math.max(1,Math.round(d[k]*.14*l));IT[b+'_p'+l]=e}}
 const SPELLS=[
   {id:'wind_strike',n:'Vėjo smūgis',lv:1,dmg:2,runes:{air_rune:1,mind_rune:1},xp:5.5,elem:'air'},
   {id:'water_strike',n:'Vandens smūgis',lv:5,dmg:4,runes:{water_rune:1,air_rune:1,mind_rune:1},xp:7,elem:'water'},
@@ -263,10 +266,10 @@ const MB={
   c:{n:'Višta',lv:1,hp:3,mx:1,ag:0,def:0,gp:[1,3],bn:.4,xp:8,loot:[['feather',1],['air_rune',.35]],ex:'Daug plunksnų, mažai proto. Kartais randi oro runą.'},
   g:{n:'Goblinas',lv:2,hp:9,mx:3,ag:3,def:2,gp:[3,10],bn:.6,xp:22,loot:[['cu',.16],['bronze_sword',.025]],ex:'Piktas žalias padaras.'},
   r:{n:'Urvų žiurkė',lv:3,hp:7,mx:2,ag:2,def:1,gp:[2,6],bn:.2,xp:18,loot:[['bo',.12],['bronze_shield',.015],['mind_rune',.35]],ex:'Greita, bet silpna žiurkė. Kartais randi proto runą.'},
-  w:{n:'Pilkoji vilkė',lv:8,hp:22,mx:5,ag:4,def:5,gp:[8,20],bn:.3,xp:55,loot:[['iron_sword',.012],['iron_helm',.018]],ex:'Teritorinė plėšrūnė, vejasi arti esančius keliautojus.'},
-  s:{n:'Sargybos skeletas',lv:18,hp:42,mx:8,ag:3,def:12,gp:[18,42],bn:.45,xp:115,loot:[['iron_body',.025],['rune_sword',.002],['rune_shield',.004]],ex:'Tvirtas senųjų griuvėsių sargas.'}
-  ,fg:{n:'Miško globėjas',lv:38,hp:220,mx:13,ag:7,def:24,gp:[120,240],bn:.8,xp:360,boss:true,special:'roots',loot:[['rune_arrow',.2],['longbow',.08],['earth_rune',.9]],ex:'Senovinis bosas: šaknų gniaužtais sustabdo ir smogia keliautojams.'}
-  ,cw:{n:'Urvo wyrmas',lv:62,hp:420,mx:20,ag:8,def:38,gp:[260,520],bn:.9,xp:760,boss:true,special:'breath',loot:[['rune_sword',.08],['rune_shield',.08],['fire_rune',1]],ex:'Senas požemių bosas, alsuojantis deginančia ugnimi.'}
+  w:{n:'Pilkoji vilkė',lv:8,hp:22,mx:5,ag:4,def:5,gp:[8,20],bn:.3,xp:55,loot:[['iron_sword',.012],['iron_helm',.018],['weapon_elixir',.03],['armor_elixir',.03]],ex:'Teritorinė plėšrūnė, vejasi arti esančius keliautojus.'},
+  s:{n:'Sargybos skeletas',lv:18,hp:42,mx:8,ag:3,def:12,gp:[18,42],bn:.45,xp:115,loot:[['iron_body',.025],['weapon_elixir',.06],['armor_elixir',.06],['rune_sword',.002],['rune_shield',.004]],ex:'Tvirtas senųjų griuvėsių sargas.'}
+  ,fg:{n:'Miško globėjas',lv:38,hp:220,mx:13,ag:7,def:24,gp:[120,240],bn:.8,xp:360,boss:true,special:'roots',loot:[['rune_arrow',.2],['lucky_powder',.25],['steady_powder',.12],['longbow',.08],['earth_rune',.9]],ex:'Senovinis bosas: šaknų gniaužtais sustabdo ir smogia keliautojams.'}
+  ,cw:{n:'Urvo wyrmas',lv:62,hp:420,mx:20,ag:8,def:38,gp:[260,520],bn:.9,xp:760,boss:true,special:'breath',loot:[['lucky_powder',.4],['steady_powder',.25],['rune_sword',.08],['rune_shield',.08],['fire_rune',1]],ex:'Senas požemių bosas, alsuojantis deginančia ugnimi.'}
 };
 const MLOOK={
   g:{shirt:'#6a4a22',pants:'#4a3a1a',skin:'#5faa3a',hair:'#3a6a1a',ears:1,club:1},
@@ -771,7 +774,7 @@ function person(cx,by,c,w,f){sh(cx,by-1,9);g.save();g.translate(cx,by);g.scale(f
   if(c.club){g.fillStyle='#5a3a1c';g.fillRect(7,-24,3,15);g.fillRect(5,-30,7,8)}g.restore()}
 function chicken(cx,by,w,f){sh(cx,by-1,8);g.save();g.translate(cx,by);g.scale(f,1);g.fillStyle='#f4f0e6';g.beginPath();g.ellipse(0,-9,8,6.5,0,0,7);g.arc(5,-16,4.5,0,7);g.fill();
   g.fillStyle='#e8a020';g.fillRect(8,-16,4,2);g.fillStyle='#d02020';g.fillRect(4,-21,3,3);g.fillStyle='#e8a020';g.fillRect(-2+w*2,-4,1.5,4);g.fillRect(2-w*2,-4,1.5,4);g.restore()}
-const PL={shirt:'#2a52b8',pants:'#6a4a2a',skin:'#e8c09a',hair:'#3a2410'},SHOP={shirt:'#7a2ab8',pants:'#3a2a4a',skin:'#e8c09a',hair:'#ddd'},GOB={shirt:'#6a4a22',pants:'#4a3a1a',skin:'#5faa3a',hair:'#3a6a1a',ears:1,club:1},NPC_LOOK={elder:{shirt:'#6c4024',pants:'#57472f',skin:'#dbb692',hair:'#c9c4a4'},smith:{shirt:'#9c3e28',pants:'#443c34',skin:'#c99670',hair:'#473626'},bank:{shirt:'#354f88',pants:'#3b3b48',skin:'#e2ba92',hair:'#53402e'},miner:{shirt:'#7c5527',pants:'#4a4031',skin:'#d3a579',hair:'#443122'}};
+const PL={shirt:'#2a52b8',pants:'#6a4a2a',skin:'#e8c09a',hair:'#3a2410'},SHOP={shirt:'#7a2ab8',pants:'#3a2a4a',skin:'#e8c09a',hair:'#ddd'},GOB={shirt:'#6a4a22',pants:'#4a3a1a',skin:'#5faa3a',hair:'#3a6a1a',ears:1,club:1},NPC_LOOK={elder:{shirt:'#6c4024',pants:'#57472f',skin:'#dbb692',hair:'#c9c4a4'},smith:{shirt:'#9c3e28',pants:'#443c34',skin:'#c99670',hair:'#473626'},bank:{shirt:'#354f88',pants:'#3b3b48',skin:'#e2ba92',hair:'#53402e'},alch:{shirt:'#5b2a7a',pants:'#2d2a40',skin:'#d9b08a',hair:'#bbb',hat:'#3a1a5a'},miner:{shirt:'#7c5527',pants:'#4a4031',skin:'#d3a579',hair:'#443122'}};
 function splat(cx,cy,h,age){if(age>2)return;const y=cy-34-age*6;g.fillStyle=h?'#c01818':'#2a6ad0';g.beginPath();g.arc(cx,y,9,0,7);g.fill();g.strokeStyle='#000';g.lineWidth=1;g.stroke();
   g.fillStyle='#fff';g.font='bold 12px Verdana';g.textAlign='center';g.fillText(h,cx,y+4)}
 function drawCombatEffect(){
@@ -1364,7 +1367,7 @@ function validateSave(s){
     const seen=new Set(),objects=world.objects.map(o=>{
       if(!o||!Number.isInteger(o.x)||!Number.isInteger(o.y)||o.x<0||o.y<0||o.x>=N||o.y>=N||!Object.hasOwn(OT,o.t)||!Number.isFinite(o.dep)||o.dep<0)throw new Error('Netinkamas pasaulio objektas.');
       const k=key(o.x,o.y);if(seen.has(k))throw new Error('Pasaulyje kartojasi objekto vieta.');seen.add(k);
-      if(o.t==='npc'&&!['elder','smith','bank','miner'].includes(o.npc))throw new Error('Nežinomas NPC.');
+      if(o.t==='npc'&&!['elder','smith','bank','miner','alch'].includes(o.npc))throw new Error('Nežinomas NPC.');
       return{x:o.x,y:o.y,t:o.t,dep:o.dep,...(o.npc?{npc:o.npc}:{})};
     });
     if(!Array.isArray(world.mobs)||world.mobs.length>500)throw new Error('Netinkami monstrai.');
@@ -1550,7 +1553,7 @@ function petTests(){const t=[],ok=(c,m)=>t.push([!!c,m]);
   S.pets=migratePets(S.pets||S);const sv=()=>{try{S.v=1;S.pets=S.pets;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
   window.RZ_EXT={state:S,save:sv,key:KEY};
   const st=document.createElement('style');
-  st.textContent='#pet-btn{position:fixed;left:8px;top:calc(96px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;border:1px solid #8a6d2f;background:rgba(20,16,10,.88);font-size:22px;z-index:32;cursor:pointer}#pet-win{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);align-items:center;justify-content:center}#pet-win.on{display:flex}#pet-box{width:min(94vw,440px);max-height:82vh;overflow:auto;background:#1c160d;color:#f1e3b4;border:2px solid #8a6d2f;border-radius:10px;padding:12px;font:14px system-ui,sans-serif}#pet-box h2{margin:0 0 6px;font-size:17px;display:flex;justify-content:space-between}#pet-bar{height:8px;background:#000;border-radius:4px;margin:6px 0 10px}#pet-bar i{display:block;height:100%;background:#ffd45a;border-radius:4px}.pet{display:flex;gap:10px;align-items:center;padding:7px;border:1px solid #4a3a1a;border-left-width:4px;border-radius:6px;margin-bottom:6px}.pet.act{background:#2d2412}.pet em{font-size:26px;font-style:normal;width:34px;text-align:center}.pet div{flex:1}.pet small{display:block;opacity:.8}.pet button{min-height:36px;padding:0 10px}.pet.no{opacity:.55;filter:grayscale(1)}';
+  st.textContent='#pet-btn{position:fixed;left:8px;top:calc(96px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;border:1px solid #8a6d2f;background:rgba(20,16,10,.88);font-size:22px;z-index:32;cursor:pointer}#pet-win{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);align-items:center;justify-content:center}#pet-win.on{display:flex}#pet-box{width:min(94vw,440px);max-height:82dvh;overflow:auto;background:#1c160d;color:#f1e3b4;border:2px solid #8a6d2f;border-radius:10px;padding:12px;font:14px system-ui,sans-serif}#pet-box h2{margin:0 0 6px;font-size:17px;display:flex;justify-content:space-between}#pet-bar{height:8px;background:#000;border-radius:4px;margin:6px 0 10px}#pet-bar i{display:block;height:100%;background:#ffd45a;border-radius:4px}.pet{display:flex;gap:10px;align-items:center;padding:7px;border:1px solid #4a3a1a;border-left-width:4px;border-radius:6px;margin-bottom:6px}.pet.act{background:#2d2412}.pet em{font-size:26px;font-style:normal;width:34px;text-align:center}.pet div{flex:1}.pet small{display:block;opacity:.8}.pet button{min-height:36px;padding:0 10px}.pet.no{opacity:.55;filter:grayscale(1)}';
   document.head.appendChild(st);
   const b=document.createElement('button');b.id='pet-btn';b.type='button';b.textContent='🐾';b.setAttribute('aria-label','Augintinių kolekcija');document.body.appendChild(b);
   const w=document.createElement('div');w.id='pet-win';w.innerHTML='<div id="pet-box" role="dialog" aria-label="Augintiniai"></div>';document.body.appendChild(w);
@@ -1612,5 +1615,328 @@ function petTests(){const t=[],ok=(c,m)=>t.push([!!c,m]);
   render();
 })();
 </script>
+<script>
+/* ===== Veiksmų ir kovos animacijos v2 ===== */
+(()=>{
+const now=()=>performance.now(),cxm=x=>(x+.5)*TS,cym=y=>(y+1)*TS-24;
+const FX=[],IMP=[],BUR=[],DTH=[];let lastFrame=now();
+const ELEM={air:'#e4edf7',water:'#4aa8ff',earth:'#a98a55',fire:'#ff7a20'};
+const DELAY={f:170,r:300,m:340},sgn=v=>v>0?1:v<0?-1:0;
+function burst(x,y,col,n){const t=now();for(let i=0;i<n;i++)BUR.push({x,y,vx:rnd(-110,110),vy:rnd(-170,-30),t0:t,col})}
+function workKind(){const o=P.act?.o;if(!o||P.path.length||Math.abs(P.x-o.x)+Math.abs(P.y-o.y)!==1)return null;
+  if(['tree','oak','willow'].includes(o.t))return'wood';if(['cu','tin','fe','ag','coal'].includes(o.t))return'mine';
+  if(['f1','f2','f3'].includes(o.t))return'fish';if(o.t==='range')return'cook';if(o.t==='furnace')return'smelt';return null}
+const TOOL={wood:'axe',mine:'pick',fish:'rod',cook:'pan',smelt:'hammer'};
+function drawTool(cx,by,f,kind,ang){
+  g.save();g.translate(cx,by);g.scale(f,1);g.translate(8,-17);g.rotate(ang);g.lineCap='round';g.lineJoin='round';
+  const L=(a,b,c,d,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+  if(kind==='sword'){L(0,4,0,-4,'#6a4528',3);L(-4,-4,4,-4,'#b58a45',2.4);L(0,-4,0,-25,'#c7d2df',4);L(0,-4,0,-25,'#f4f7fb',1)}
+  else if(kind==='club'){L(0,4,0,-14,'#5a3a1c',3.6);g.fillStyle='#7a5230';g.beginPath();g.ellipse(0,-17,4.6,6.2,0,0,7);g.fill()}
+  else if(kind==='axe'){L(0,6,0,-16,'#69431f',3);g.fillStyle='#9ca8af';g.beginPath();g.moveTo(-1,-18);g.lineTo(-9,-23);g.lineTo(-10,-17);g.lineTo(-3,-12);g.lineTo(1,-13);g.closePath();g.fill()}
+  else if(kind==='pick'){L(0,6,0,-16,'#69431f',3);g.strokeStyle='#89939c';g.lineWidth=4;g.beginPath();g.moveTo(-11,-14);g.quadraticCurveTo(-3,-23,1,-17);g.quadraticCurveTo(6,-11,11,-14);g.stroke()}
+  else if(kind==='rod'){L(0,6,0,-10,'#69431f',3);L(0,-10,16,-30,'#a7753d',2);L(16,-30,18,-6,'rgba(235,245,255,.9)',1);g.fillStyle='#ffd36d';g.beginPath();g.arc(18,-6,2,0,7);g.fill()}
+  else if(kind==='pan'){L(0,6,0,-12,'#69431f',3);g.fillStyle='#3b3f44';g.beginPath();g.ellipse(0,-16,6,3,0,0,7);g.fill()}
+  else{L(0,6,0,-16,'#69431f',3);g.fillStyle='#89939c';g.fillRect(-6,-22,12,7)}
+  g.restore()}
+/* smūgio fazės: 0..1 -> kampas, postūmis */
+const swingAng=p=>p<.3?-2*(p/.3):p<.55?-2+3.3*((p-.3)/.25):1.3*(1-(p-.55)/.45);
+const lunge=p=>p<.3?-3*Math.sin(p/.3*1.57):p<.55?-3+12*((p-.3)/.25):9*(1-(p-.55)/.45);
+function findMob(cx,by,c,chick){const fr=Math.min(1,(now()-lastT)/TICK);let best=null,bd=14;
+  for(const m of mobs){if(m.hp<=0||(chick?m.t!=='c':(m.t==='c'||(MLOOK[m.t]||GOB)!==c)))continue;
+    const d=Math.hypot((m.px+(m.x-m.px)*fr)*TS+TS/2-cx,(m.py+(m.y-m.py)*fr)*TS+TS-4-by);if(d<bd){bd=d;best=m}}return best}
+function pose(ent,isP,t,w,f,cx,by){
+  const o={dx:0,lean:0,bob:0,w,f,tool:null,ang:0,hurt:0,extra:null};
+  let A=null;
+  if(isP)A=P.atk;else if(ent.atkT)A={t0:ent.atkT,dur:ent.atkDur||420,style:ent.big?'boss':'f'};
+  if(isP&&P.act&&['f','r','m'].includes(P.act.t)&&P.act.m.hp>0&&P.act.m.x!==P.x)P.f=o.f=sgn(P.act.m.x-P.x);
+  if(!isP&&(Math.abs(ent.x-P.x)+Math.abs(ent.y-P.y)<=1||(ent.atkT&&t-ent.atkT<1500))&&ent.x!==P.x)o.f=sgn(P.x-ent.x);
+  const fd=o.f,p=A?(t-A.t0)/A.dur:-1;
+  if(A&&p>=0&&p<=1){
+    if(!A.style||A.style==='f'||A.style==='boss'){
+      o.dx=fd*lunge(p);o.lean=fd*.03*lunge(p)/3;o.bob=-Math.sin(p*3.14)*2;o.w=0;
+      if(isP&&IT[EQUIP.weapon]&&IT[EQUIP.weapon].style!=='ranged'&&EQUIP.weapon){o.tool='sword';o.ang=swingAng(p)}
+      else if(!isP&&MLOOK[ent.t]&&MLOOK[ent.t].club){o.tool='club';o.ang=swingAng(p)}
+    }else{o.dx=-fd*3*Math.sin(p*3.14);o.lean=-fd*.06*Math.sin(p*3.14);o.w=0;
+      if(A.style==='m')o.extra={orb:ELEM[A.elem]||'#8de8ff',r:3+4*Math.min(1,p*2.5)}}
+  }else{
+    const inC=isP?(P.act&&['f','r','m'].includes(P.act.t)&&P.act.m.hp>0):(Math.abs(ent.x-P.x)+Math.abs(ent.y-P.y)<=1&&ent.hp>0);
+    if(inC&&!o.w){o.bob=Math.sin(t/160)*1.4;o.lean=fd*.04}
+  }
+  if(isP&&!o.tool){const k=workKind();if(k){const ph=(tk+(t-lastT)/TICK)/3*6.283,wv=Math.sin(ph);
+    o.tool=TOOL[k];
+    if(k==='wood'){o.bob=-Math.max(0,wv)*6;o.lean=fd*(.12+wv*.28);o.w=wv*2.4;o.ang=-1.1+wv*1.15}
+    else if(k==='mine'){o.bob=-Math.max(0,wv)*5;o.lean=fd*(.1+wv*.24);o.w=wv*2.2;o.ang=-1.1+wv*1.15}
+    else if(k==='fish'){o.bob=wv*3;o.lean=fd*(.08+wv*.14);o.w=wv*1.6;o.ang=.35+wv*.22}
+    else if(k==='cook'){o.bob=-Math.abs(wv)*3;o.lean=fd*(.12+wv*.08);o.w=wv*1.2;o.ang=.7+wv*.38}
+    else{o.bob=-Math.max(0,wv)*4;o.lean=fd*(.12+wv*.12);o.w=wv*1.8;o.ang=-.9+wv*1.0}}}
+  if(ent.hurtT&&t>=ent.hurtT&&t<ent.hurtT+300){const k=(t-ent.hurtT)/300;o.hurt=1-k;o.dx+=(ent.hurtDir||1)*7*(1-k);o.lean+=(ent.hurtDir||1)*.1*(1-k)}
+  return o}
+const _person=person;
+person=function(cx,by,c,w,f){
+  const t=now(),isP=c===PL,ent=isP?P:findMob(cx,by,c);
+  window.__sa=ent?ent.showAt||0:0;
+  if(!ent)return _person.apply(this,arguments);
+  const o=pose(ent,isP,t,w,f,cx,by),sv=[c.weapon,c.bow,c.club];
+  if(o.tool){if(isP){c.weapon=null;c.bow=false}else c.club=0}
+  g.save();g.translate(cx+o.dx,by+o.bob);g.rotate(o.lean);g.translate(-cx,-by);
+  _person(cx,by,c,o.w,o.f);
+  if(o.tool)drawTool(cx,by,o.f,o.tool,o.ang);
+  if(o.extra){g.fillStyle=o.extra.orb;g.globalAlpha=.9;g.beginPath();g.arc(cx+o.f*14,by-26,o.extra.r,0,7);g.fill();g.globalAlpha=1}
+  if(o.hurt>0){g.fillStyle=`rgba(255,50,40,${.4*o.hurt})`;g.fillRect(cx-9,by-37,18,37)}
+  g.restore();[c.weapon,c.bow,c.club]=sv};
+const _chicken=chicken;
+chicken=function(cx,by,w,f){const t=now(),m=findMob(cx,by,null,true);window.__sa=m?m.showAt||0:0;
+  if(!m)return _chicken.apply(this,arguments);
+  let dx=0;if(m.atkT&&t>m.atkT&&t-m.atkT<420)dx=sgn(P.x-m.x)*Math.sin((t-m.atkT)/420*3.14)*7;
+  if(m.hurtT&&t>=m.hurtT&&t<m.hurtT+300)dx+=(m.hurtDir||1)*6*(1-(t-m.hurtT)/300);
+  g.save();g.translate(dx,0);_chicken(cx,by,w,Math.abs(m.x-P.x)<=1&&m.x!==P.x?sgn(P.x-m.x):f);g.restore()};
+const _splat=splat;splat=function(cx,cy,h,age){if(now()<(window.__sa||0))return;_splat.apply(this,arguments)};
+/* tick: aptinka smūgius ir paleidžia vizualus laiku */
+const _tick=tick;
+tick=function(){
+  const act=P.act,prev=mobs.map(m=>[m.cd,m.specialCd||0]);_tick.apply(this,arguments);const t=now();
+  if(P.attack&&P.attack.tick===tk&&P.attack.style!=='boss'&&act&&act.m&&['f','r','m'].includes(act.t)){
+    const m=act.m,st=act.t,d=DELAY[st],dmg=m.hit&&m.hit[1]===tk?m.hit[0]:0,fd=sgn(m.x-P.x)||P.f;
+    P.atk={t0:t,dur:st==='f'?420:380,style:st,elem:act.spell&&act.spell.elem,delay:d};m.showAt=t+d;
+    if(dmg){m.hurtT=t+d;m.hurtDir=sgn(m.x-P.x)||1}
+    IMP.push({at:t+d,x:cxm(m.x),y:cym(m.y),col:dmg?'#ffd34a':'#cfd6dc',n:dmg?9:3,done:0});
+    const x0=cxm(P.x)+fd*10,y0=(P.y+1)*TS-26;
+    if(st==='r')FX.push({k:'arrow',x0,y0,x1:cxm(m.x),y1:cym(m.y),t0:t+90,d:d-100});
+    if(st==='m')FX.push({k:'orb',col:ELEM[act.spell&&act.spell.elem]||'#8de8ff',x0,y0,x1:cxm(m.x),y1:cym(m.y),t0:t+140,d:d-150})}
+  mobs.forEach((m,i)=>{if(m.hp<=0)return;const adj=Math.abs(m.x-P.x)+Math.abs(m.y-P.y)===1,b=MB[m.t];
+    if(b.boss&&(m.specialCd||0)>prev[i][1]){m.atkT=t;m.atkDur=480;m.big=1;P.showAt=t+380;P.hurtT=t+380;P.hurtDir=sgn(P.x-m.x)||1;
+      FX.push({k:'orb',big:1,col:b.special==='breath'?'#ff6a20':'#4f9a30',x0:cxm(m.x),y0:cym(m.y),x1:cxm(P.x),y1:cym(P.y),t0:t+80,d:300});
+      IMP.push({at:t+380,x:cxm(P.x),y:cym(P.y),col:b.special==='breath'?'#ff7a20':'#6fbf3a',n:14,done:0})}
+    else if(adj&&m.cd>prev[i][0]){m.atkT=t+140;m.atkDur=420;m.big=0;
+      if(P.hit&&P.hit[1]===tk){P.showAt=t+310;if(P.hit[0]){P.hurtT=t+310;P.hurtDir=sgn(P.x-m.x)||1}
+        IMP.push({at:t+310,x:cxm(P.x),y:cym(P.y),col:P.hit[0]?'#ff4a3a':'#cfd6dc',n:P.hit[0]?8:3,done:0})}}})};
+const _kill=kill;
+kill=function(m,style){DTH.push({x:cxm(m.x),y:(m.y+1)*TS-44,dmg:m.hit?m.hit[0]:0,at:now()+(DELAY[style]||170)});return _kill.apply(this,arguments)};
+/* efektų piešimas pasaulio koordinatėmis */
+drawCombatEffect=function(){
+  const t=now(),dt=Math.min(.05,(t-lastFrame)/1000);lastFrame=t;
+  const A=P.atk;
+  if(A&&A.style==='f'&&IT[EQUIP.weapon]&&!(IT[EQUIP.weapon].style==='ranged')){const p=(t-A.t0)/A.dur;
+    if(p>.3&&p<.75){const fd=P.f||1,px=cxm(P.x)+fd*8,py=(P.y+1)*TS-21;g.save();g.lineCap='round';
+      for(let i=0;i<9;i++){const q=Math.min(.55,p)-i*.025,th=swingAng(Math.max(.3,q)),a=Math.atan2(-Math.cos(th),fd*Math.sin(th)),b=th;
+        g.strokeStyle=`rgba(255,244,190,${.55*(1-i/9)})`;g.lineWidth=5-i*.45;g.beginPath();g.arc(px,py,26,a-.12,a+.12);g.stroke()}g.restore()}}
+  for(const f of FX){const k=(t-f.t0)/f.d;if(k<0||k>1)continue;
+    const x=f.x0+(f.x1-f.x0)*k,y=f.y0+(f.y1-f.y0)*k-Math.sin(k*3.14)*(f.k==='arrow'?10:4);
+    if(f.k==='arrow'){const a=Math.atan2(f.y1-f.y0,f.x1-f.x0);g.save();g.translate(x,y);g.rotate(a);g.strokeStyle='#e0cfa0';g.lineWidth=2;g.beginPath();g.moveTo(-9,0);g.lineTo(5,0);g.stroke();g.fillStyle='#b8bcc4';g.beginPath();g.moveTo(8,0);g.lineTo(3,-2.5);g.lineTo(3,2.5);g.fill();g.restore()}
+    else{const r=f.big?10:6;for(let i=3;i>=0;i--){const kk=Math.max(0,k-i*.05),xx=f.x0+(f.x1-f.x0)*kk,yy=f.y0+(f.y1-f.y0)*kk;g.globalAlpha=.55-i*.12;g.fillStyle=f.col;g.beginPath();g.arc(xx,yy,r-i,0,7);g.fill()}
+      g.globalAlpha=1;g.fillStyle='#fff';g.beginPath();g.arc(x,y,r*.4,0,7);g.fill()}}
+  while(FX.length&&t>FX[0].t0+FX[0].d+60)FX.shift();
+  for(const i of IMP){if(!i.done&&t>=i.at){i.done=1;burst(i.x,i.y,i.col,i.n)}
+    const k=(t-i.at)/260;if(k>=0&&k<1){g.strokeStyle=i.col;g.globalAlpha=1-k;g.lineWidth=3*(1-k)+1;g.beginPath();g.arc(i.x,i.y,6+k*16,0,7);g.stroke();g.globalAlpha=1}}
+  while(IMP.length&&t>IMP[0].at+300)IMP.shift();
+  for(const b of BUR){const a=(t-b.t0)/1000;if(a>.6)continue;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=520*dt;g.globalAlpha=1-a/.6;g.fillStyle=b.col;g.fillRect(b.x-1.5,b.y-1.5,3,3)}
+  g.globalAlpha=1;while(BUR.length&&t-BUR[0].t0>650)BUR.shift();
+  for(const d of DTH){const a=(t-d.at)/900;if(a<0||a>1)continue;if(!d.b){d.b=1;burst(d.x,d.y+20,'#ffd34a',10)}
+    const y=d.y-a*22;g.globalAlpha=1-a*a;g.fillStyle=d.dmg?'#c01818':'#2a6ad0';g.beginPath();g.arc(d.x,y,9,0,7);g.fill();g.strokeStyle='#000';g.lineWidth=1;g.stroke();
+    g.fillStyle='#fff';g.font='bold 12px Verdana';g.textAlign='center';g.fillText(d.dmg,d.x,y+4);g.globalAlpha=1}
+  while(DTH.length&&t>DTH[0].at+950)DTH.shift()};
+})();
+</script>
+<script>
+/* ===== Lygių atskyrimas: medžiai, žuvys, monstrai ===== */
+(()=>{
+const tint=(src,col)=>{const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const q=c.getContext('2d');q.drawImage(src,0,0);q.globalCompositeOperation='source-atop';q.fillStyle=col;q.fillRect(0,0,c.width,c.height);return c};
+const OAK=OC.map(c=>tint(c,'rgba(215,125,35,.3)'));
+const WIL=OC.map((c,i)=>{const t=tint(c,'rgba(140,235,205,.4)'),q=t.getContext('2d');q.lineCap='round';
+  for(let k=0;k<17;k++){const x=22+k*4.6,y=48+Math.sin(k*1.7)*7,l=26+((k*37+i*11)%22);q.strokeStyle=k%2?'rgba(110,200,150,.95)':'rgba(170,235,190,.9)';q.lineWidth=2;q.beginPath();q.moveTo(x,y);q.quadraticCurveTo(x+((k%3)-1)*5,y+l*.5,x+((k%2)?4:-4),y+l);q.stroke()}return t});
+const _tree=tree;
+tree=function(cx,by,oak,dep){
+  const o=OBJ.get(key(Math.round((cx-TS/2)/TS),Math.round((by+3)/TS-1)));
+  if(!o||dep||(o.t!=='willow'&&o.t!=='oak'))return _tree.apply(this,arguments);
+  const t=performance.now()/1000,w=o.t==='willow';
+  g.save();g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cx+8,by-2,26,9,0,0,7);g.fill();
+  g.translate(cx,by);g.transform(1,0,Math.sin(t*1.3+cx*.05)*.025*(w?1.8:1),1,0,0);g.translate(-cx,-by);
+  g.drawImage((w?WIL:OAK)[vi(cx,by,3)],cx-60,by-121);g.restore()};
+const _spot=spot,FC={f1:['255,200,170',1,'#ffc9a8'],f2:['120,235,235',1.25,'#7ae8e8'],f3:['255,150,60',1.55,'#ff9a3c']};
+spot=function(cx,cy,t,now){_spot.apply(this,arguments);const C=FC[t];if(!C)return;
+  const k=(now/1100)%1;g.save();g.strokeStyle=`rgba(${C[0]},${.9*(1-k)})`;g.lineWidth=2.5;g.beginPath();g.ellipse(cx,cy,(8+k*18)*C[1],(4+k*9)*C[1],0,0,7);g.stroke();
+  if(t==='f3'){g.fillStyle='rgba(255,170,60,.16)';g.beginPath();g.ellipse(cx,cy,24,12,0,0,7);g.fill()}
+  g.fillStyle=C[2];g.beginPath();g.ellipse(cx+Math.sin(now/700+cx)*9,cy+Math.cos(now/900)*4,3*C[1]+1,1.6*C[1],0,0,7);g.fill();g.restore()};
+const cbLv=()=>Math.floor((L('att')+L('str')+L('def')+L('hp'))/4);
+const dcol=d=>d<=-4?'#6cf06c':d<=-1?'#b5f06a':d<=2?'#ffe14a':d<=6?'#ffa040':'#ff5a4a';
+const msc=lv=>Math.min(1.9,1+lv*.016);
+function near(cx,by,c){const fr=Math.min(1,(performance.now()-lastT)/TICK);let best=null,bd=14;
+  for(const m of mobs){if(m.hp<=0||m.t==='c'||(MLOOK[m.t]||GOB)!==c)continue;
+    const d=Math.hypot((m.px+(m.x-m.px)*fr)*TS+TS/2-cx,(m.py+(m.y-m.py)*fr)*TS+TS-4-by);if(d<bd){bd=d;best=m}}return best}
+const _p=person;
+person=function(cx,by,c,w,f){
+  if(c===PL)return _p.apply(this,arguments);const m=near(cx,by,c);if(!m)return _p.apply(this,arguments);
+  const b=MB[m.t],s=msc(b.lv),col=dcol(b.lv-cbLv());
+  g.save();g.translate(cx,by);g.scale(1,.42);g.fillStyle=col;g.globalAlpha=.22;g.beginPath();g.arc(0,0,15*s,0,7);g.fill();g.globalAlpha=.85;g.strokeStyle=col;g.lineWidth=2;g.stroke();g.restore();
+  g.save();g.translate(cx,by);g.scale(s,s);g.translate(-cx,-by);_p.apply(this,arguments);g.restore()};
+const tag=(txt,x,y,col)=>{g.font='bold 10px Verdana';g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y)};
+const FN={f1:'Krevetės',f2:'Upėtakiai',f3:'Lašišos'};
+const _d=drawCombatEffect;
+drawCombatEffect=function(){
+  _d.apply(this,arguments);
+  const fr=Math.min(1,(performance.now()-lastT)/TICK),cb=cbLv(),hv=hoveredEntity&&hoveredEntity.o;
+  for(const o of OBJ.values()){const d=OT[o.t];if(!d||!d.req||!d.sk||o.dep>0)continue;
+    if(!(Math.abs(o.x-P.x)<=3&&Math.abs(o.y-P.y)<=3)&&o!==hv)continue;
+    const cx=(o.x+.5)*TS,by=(o.y+1)*TS-3,tr=['tree','oak','willow'].includes(o.t),fish=o.t[0]==='f',
+      y=tr?by-(o.t==='tree'?112:128):fish?by-TS/2-18:by-64;
+    tag((FN[o.t]||d.n)+' · '+d.req+' lyg.',cx,y,L(d.sk)>=d.req?'#8ff08a':'#ff7a6a')}
+  for(const m of mobs){if(m.hp<=0||m.t==='c'&&Math.abs(m.x-P.x)>9)continue;const b=MB[m.t],s=msc(b.lv);
+    const x=(m.px+(m.x-m.px)*fr)*TS+TS/2,y=(m.py+(m.y-m.py)*fr)*TS+TS-4;
+    if(Math.abs(m.x-P.x)>12||Math.abs(m.y-P.y)>10)continue;
+    tag((b.boss?'☠ ':'')+b.n+' · '+b.lv+' lyg.',x,y-(m.t==='c'?30:52*s)-(m.hp<m.max?9:2),dcol(b.lv-cb))}
+};
+})();
+</script>
+<script>
+/* ===== NPC langai: parduotuvė, bankas, kalvis, užduotys, meistras + vilkimas ===== */
+(()=>{
+const st=document.createElement('style');st.textContent=`#npcwin{display:none;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:8px;box-sizing:border-box;touch-action:auto}#npcwin.on{display:flex}
+#nw{width:min(96vw,640px);max-height:calc(100dvh - 16px);overflow:auto;background:var(--wood,#3a2c1b);color:#f1e3b4;font:13px Georgia,serif;border:3px solid #120c06;border-radius:10px;box-shadow:inset 0 0 0 2px #8a6d2f,0 12px 40px #000a;padding:12px;box-sizing:border-box;user-select:none}
+#nw h3{margin:10px 0 6px;font-size:13px;color:#e8b94a}.nwh{display:flex;justify-content:space-between;align-items:center;font-size:17px;color:#e8b94a;font-weight:700}
+.nwsay{margin:6px 0;padding:8px;background:rgba(0,0,0,.35);border-left:3px solid #e8b94a;border-radius:4px;line-height:1.45}
+#nw button{font:inherit;color:#f1e3b4;background:linear-gradient(#6b5330,#3d2e1a);border:1px solid #120c06;border-radius:5px;padding:6px 10px;min-height:34px;cursor:pointer}#nw button:disabled{opacity:.4;cursor:default}#nw button:not(:disabled):hover{filter:brightness(1.25)}
+.nwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:3px;padding:5px;background:rgba(0,0,0,.35);border-radius:6px;min-height:52px}
+.nws{position:relative;height:48px;display:grid;place-items:center;font-size:21px;background:radial-gradient(circle at 50% 35%,#4a4033,#1d1812);border:2px solid #0b0805;border-radius:4px;cursor:pointer}.nws small{position:absolute;right:2px;bottom:0;font-size:10px;color:#ffe14a;text-shadow:1px 1px 0 #000}
+.nws.sel{border-color:#ffe14a;box-shadow:0 0 8px #ffe14a;background:#5a4a20}.nws.sel::after{content:"💰";position:absolute;left:1px;top:0;font-size:11px}.nws.rare{border-color:#b55bff}.nws.empty{opacity:.35;cursor:default}.nws.esel{border-color:#7fe0ff;box-shadow:0 0 8px #7fe0ff}.nwrow small{display:block;margin:2px 0}
+.nwrow{display:flex;align-items:center;gap:8px;padding:6px;margin-bottom:4px;background:rgba(0,0,0,.3);border:1px solid #0b0805;border-radius:5px}.nwrow .ico{width:34px;text-align:center;font-size:22px}.nwrow .tx{flex:1;min-width:0}.nwrow .tx small{display:block;opacity:.8}
+.ok{color:#8ff08a}.no{color:#ff7a6a}.nwbar{height:6px;background:#0b0805;border-radius:4px;overflow:hidden;margin:4px 0}.nwbar i{display:block;height:100%;background:linear-gradient(#ffe38a,#c8901c)}
+.nwbtns{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.nwdz{margin:6px 0;padding:8px;text-align:center;border:2px dashed #8a6d2f;border-radius:6px;opacity:.85}.nwdz.over{background:rgba(232,185,74,.2)}
+#nw button.on{box-shadow:inset 0 0 0 2px #e8b94a}`;
+document.head.appendChild(st);
+const NW=document.createElement('div');NW.id='npcwin';NW.innerHTML='<div id="nw" role="dialog"></div>';document.body.appendChild(NW);const box=NW.firstChild;
+const W={mode:null,sel:new Set(),cat:'Ginklai ir šarvai',bsel:null,eslot:-1,lucky:false,steady:false};
+const ic=id=>['cu','tin','fe','ag'].includes(id)?`<span class="ore-icon ore-${id}"></span>`:['bronze_bar','iron_bar','steel_bar'].includes(id)?`<span class="bar-icon bar-${id.replace('_bar','')}"></span>`:IT[id].i;
+const info=id=>{const d=IT[id],a=[];if(d.slot&&d.slot!=='ammo')a.push(`Ataka +${d.att||0}, Jėga +${d.str||0}, Gynyba +${d.def||0}${d.rng?', Nuotolinė +'+d.rng:''}`);if(d.req)a.push('Reikia lygio '+d.req);if(d.h)a.push('Gydo '+d.h);if(d.potion)a.push('Laikinas stiprinimas');if(d.prayerXp)a.push('Maldos XP');return d.n+' · '+d.v+' gp'+(a.length?' · '+a.join(' · '):'')};
+const qty=id=>STACKABLE.has(id)?stackCount(id):1,val=i=>INV[i]?IT[INV[i]].v*qty(INV[i]):0;
+const NPCS={shop:['🛒','Pardavėjas','Superku visus išteklius ir parduodu kelioniniams reikmenis. Pažymėk, ką nori parduoti.'],smith:['⚒️','Miesto kalvis','Atnešk luitų, o aš pagaminsiu ginklų ir šarvų. Luitus išlydyk krosnyje.'],bank:['🏦','Miesto bankininkas','Tavo daiktai saugūs. Paspausk daiktą arba nuvilk jį į banko skiltį.'],quests:['🧓','Kaimo seniūnas','Miestelis neramus, o rankų trūksta. Pažiūrėk, kuo gali padėti.'],alch:['⚗️','Alchemikas','Tobulinu ginklus ir šarvus iki +9. Kuo aukštesnis lygis, tuo didesnė rizika: nuo +4 nesėkmė gali daiktą sudeginti!'],miner:['⛏️','Stovyklos meistras','Rūda keliauja į miesto kalvę. Čia matai, ką kokiu lygiu galima iškasti.']};
+function invGrid(mode){return `<div class="nwgrid" ${mode==='withdraw'?'data-dz="withdraw"':''}>`+INV.map((id,i)=>`<div class="nws${id?'':' empty'}${W.sel.has(i)?' sel':''}${id&&IT[id].rare?' rare':''}" data-act="slot" data-i="${i}" ${id?`draggable="true" title="${info(id)}">${ic(id)}${qty(id)>1?`<small>${qty(id)}</small>`:''}${IT[id].plus?`<small style="left:2px;right:auto;color:#7fe0ff">+${IT[id].plus}</small>`:''}`:'>'}</div>`).join('')+'</div>'}
+const STOCK=[['Maistas',{id:'cs',cost:6}],['Ginklai ir šarvai',{id:'bronze_sword',cost:35},{id:'bronze_shield',cost:40},{id:'shortbow',cost:55},{id:'longbow',cost:190}],
+['Šaudmenys',{id:'bronze_arrow',cost:20,n:10},{id:'iron_arrow',cost:60,n:10},{id:'steel_arrow',cost:140,n:10}],
+['Runos',{id:'air_rune',cost:2},{id:'mind_rune',cost:4},{id:'mind_rune',cost:40,n:10},{bundle:{air_rune:10,mind_rune:10},cost:60,name:'10 oro + 10 proto runų',icon:'🌪️'},{bundle:{air_rune:10,water_rune:10,earth_rune:10,fire_rune:10},cost:140,name:'10 kiekvienos stichijos runų',icon:'🔮'},{id:'chaos_rune',cost:120,n:10},{id:'death_rune',cost:175,n:5},{id:'law_rune',cost:100,n:5}],
+['Mikstūros',{id:'attack_potion',cost:35},{id:'strength_potion',cost:35},{id:'defence_potion',cost:35},{id:'prayer_potion',cost:50}]];
+const RES=id=>!IT[id].slot&&!IT[id].potion&&!IT[id].h&&!['bronze_bar','iron_bar','steel_bar'].includes(id)&&!/_rune$/.test(id);
+function sellNow(slots,label){let tot=0,n=0;for(const i of slots){const id=INV[i];if(!id)continue;tot+=val(i);n++;INV[i]=null;if(!INV.includes(id))delete STACKS[id]}
+  if(!n){say('Nepažymėjai ko parduoti.');return}GP+=tot;W.sel.clear();rInv();save();say(`${label||'Pardavėjas'} sumokėjo ${tot} gp.`,'g')}
+function dep(i){const id=INV[i];if(!id)return;const c=Math.min(qty(id),200-BANK.length);if(c<1){say('Bankas pilnas.','r');return}
+  for(let n=0;n<c;n++)BANK.push(id);if(c===qty(id)){INV[i]=null;delete STACKS[id]}else STACKS[id]-=c;rInv();save()}
+function wd(id,n){const have=BANK.filter(x=>x===id).length,c=Math.min(n,have);if(!c)return;
+  const r=STACKABLE.has(id)?(give(id,c)?c:0):(()=>{let k=0;for(;k<c;k++)if(!give(id))break;return k})();
+  if(!r){say('Kuprinė pilna.','r');return}for(let k=0;k<r;k++)BANK.splice(BANK.indexOf(id),1);rInv();save()}
+const Q=[{id:'rats',n:'Žiurkių medžioklė',d:'Urvų žiurkės knibžda kalnakasių stovyklos apylinkėse (pietvakariai). Sumedžiok 5.',o:()=>`Nugalėk urvų žiurkes: ${Math.min(5,QUESTS.rats.kills)}/5`,p:()=>Math.min(5,QUESTS.rats.kills)/5,ready:()=>QUESTS.rats.kills>=5,r:'80 gp, 100 Atakos ir 100 Jėgos XP',
+  claim(){QUESTS.rats.status='complete';GP+=80;addXp('att',100);addXp('str',100);say('Seniūnas atsidėkojo už žiurkių medžioklę: 80 gp ir kovos patirtis.','g')}},
+ {id:'lumber',n:'Mediena miesteliui',d:'Miesteliui reikia rąstų. Kirsk medžius šiaurės vakaruose ir atnešk 5 rąstus (paprastus, ąžuolo ar gluosnio).',o:()=>`Surink rąstus: ${Math.min(5,QUESTS.lumber.logs)}/5 · kuprinėje turi ${INV.filter(x=>['log','oak','willow'].includes(x)).length}`,p:()=>Math.min(5,QUESTS.lumber.logs)/5,
+  ready:()=>QUESTS.lumber.logs>=5&&INV.filter(x=>['log','oak','willow'].includes(x)).length>=5,r:'60 gp ir 180 Medkirtystės XP',
+  claim(){let left=5;for(let i=0;i<INV.length&&left;i++)if(['log','oak','willow'].includes(INV[i])){INV[i]=null;left--}QUESTS.lumber.status='complete';GP+=60;addXp('wc',180);say('Seniūnas gavo medieną: 60 gp ir 180 medkirtystės XP.','g')}}];
+const stTx={available:'Nepriimta',active:'Vykdoma',complete:'Atlikta ✔'};
+function qcard(q,act){const s=QUESTS[q.id],ready=s.status==='active'&&q.ready();
+  return `<div class="nwrow" style="display:block"><b>${q.n}</b> <span class="${s.status==='complete'?'ok':''}">— ${stTx[s.status]}</span><small>${q.d}</small>
+  ${s.status!=='available'?`<small>${q.o()}</small><div class="nwbar"><i style="width:${s.status==='complete'?100:q.p()*100}%"></i></div>`:''}<small>🎁 Atlygis: ${q.r}</small>
+  ${act?(s.status==='available'?`<button data-act="qacc" data-q="${q.id}">Priimti užduotį</button>`:ready?`<button data-act="qclaim" data-q="${q.id}">Atsiimti atlygį</button>`:s.status==='active'?'<small class="no">Dar neįvykdyta</small>':''):''}</div>`}
+const SM=[['bronze_sword','bronze_bar',2,45],['bronze_shield','bronze_bar',2,40],['iron_helm','iron_bar',2,90],['iron_sword','iron_bar',3,120],['iron_body','iron_bar',4,180]];
+const ORES=[['cu','Vario gysla'],['tin','Alavo gysla'],['fe','Geležies gysla'],['ag','Sidabro gysla'],['coal','Anglies gysla']];
+const CH={1:.9,2:.8,3:.7,4:.55,5:.45,6:.35,7:.25,8:.18,9:.12},canEnh=id=>id&&IT[id].slot&&IT[id].slot!=='ammo'&&(IT[id].plus||0)<9,have=x=>INV.includes(x)?stackCount(x):0;
+function alchHtml(){const sel=INV[W.eslot],ok=canEnh(sel);if(!ok)W.eslot=-1;
+  let h=`<h3>Pasirink daiktą (ginklai ir šarvai iš kuprinės; įrangą pirma nusiimk)</h3><div class="nwgrid">`+INV.map((id,i)=>`<div class="nws${canEnh(id)?'':' empty'}${W.eslot===i?' esel':''}" data-act="enhsel" data-i="${i}" ${canEnh(id)?`title="${info(id)}">${ic(id)}${IT[id].plus?`<small style="left:2px;right:auto;color:#7fe0ff">+${IT[id].plus}</small>`:''}`:'>'}</div>`).join('')+'</div>';
+  if(ok){const d=IT[sel],nl=(d.plus||0)+1,nid=(d.base||sel)+'_p'+nl,el=d.slot==='weapon'?'weapon_elixir':'armor_elixir',uL=W.lucky&&have('lucky_powder'),uS=W.steady&&have('steady_powder'),ch=Math.min(.95,CH[nl]+(uL?.12:0));
+    h+=`<div class="nwrow" style="display:block"><b>${d.n} → ${IT[nid].n}</b><small>Dabar: ${info(sel).split(' · ').slice(2).join(' · ')}</small><small>Po: ${info(nid).split(' · ').slice(2).join(' · ')}</small><div class="nwbar"><i style="width:${ch*100}%"></i></div><small>Sėkmės šansas: <b>${Math.round(ch*100)}%</b> · ${nl>=4?(uS?'nesėkmė: grįš į +0 (apsaugota)':'<span class="no">nesėkmė: daiktas SUDEGS!</span>'):'nesėkmė: grįš į +0'}</small>
+    <small class="${have(el)?'ok':'no'}">${IT[el].n}: turi ${have(el)}</small><div class="nwbtns"><button data-act="tgl" data-t="lucky" class="${W.lucky?'on':''}">Sėkmės milteliai (${have('lucky_powder')}) +12%</button><button data-act="tgl" data-t="steady" class="${W.steady?'on':''}">Stabilumo milteliai (${have('steady_powder')}) saugo</button><button data-act="doenh" ${have(el)?'':'disabled'}>Tobulinti</button></div></div>`}
+  h+=`<h3>Medžiagos · 🪙 ${GP} gp</h3>`+[['weapon_elixir',40,'Reikia ginklams'],['armor_elixir',40,'Reikia skydams, šalmams, šarvams'],['lucky_powder',60,'+12% sėkmės šansas'],['steady_powder',120,'Apsaugo nuo sudegimo']].map(([id,c,t])=>`<div class="nwrow"><span class="ico">${IT[id].i}</span><div class="tx"><b>${IT[id].n}</b><small>${t} · turi ${have(id)}</small></div><button data-act="abuy" data-id="${id}" data-c="${c}" ${GP<c?'disabled':''}>${c} gp</button></div>`).join('');return h}
+function enhance(){const i=W.eslot,id=INV[i];if(!canEnh(id))return;const d=IT[id],base=d.base||id,nl=(d.plus||0)+1,el=d.slot==='weapon'?'weapon_elixir':'armor_elixir';
+  if(!have(el)){say('Trūksta eliksyro.','r');return}const uL=W.lucky&&have('lucky_powder'),uS=W.steady&&have('steady_powder');
+  takeItem(el);if(uL)takeItem('lucky_powder');if(uS)takeItem('steady_powder');
+  if(Math.random()<Math.min(.95,CH[nl]+(uL?.12:0))){INV[i]=base+'_p'+nl;say('Sėkmė! Gavai: '+IT[INV[i]].n+'.','g')}
+  else if(nl>=4&&!uS){INV[i]=null;W.eslot=-1;say('Nesėkmė… '+d.n+' sudegė!','r')}
+  else{INV[i]=base;say('Nesėkmė. '+d.n+' grįžo į pradinį lygį.','r')}
+  rInv();rGear();save()}
+function render(){const m=W.mode,[e,n,say0]=NPCS[m];let h=`<div class="nwh"><span>${e} ${n}</span><button data-act="close" aria-label="Uždaryti">×</button></div><div class="nwsay">${say0}</div>`;
+  if(m==='shop'){const sel=[...W.sel].filter(i=>INV[i]),tot=sel.reduce((a,i)=>a+val(i),0);
+    h+=`<h3>Tavo daiktai · 🪙 ${GP} gp — paspausk arba nuvilk čia, kad pažymėtum parduoti</h3>${invGrid('sell')}<div class="nwbtns"><button data-act="dosell" ${sel.length?'':'disabled'}>Parduoti pažymėtus (${sel.length}) · ${tot} gp</button><button data-act="selres">Visi ištekliai</button><button data-act="selall">Visi daiktai</button><button data-act="selnone">Išvalyti</button></div><div class="nwdz" data-dz="sell">⬇ Nuvilk daiktą čia, kad pažymėtum</div>
+    <h3>Prekės</h3><div class="nwbtns">${STOCK.map(c=>`<button data-act="cat" data-c="${c[0]}" class="${W.cat===c[0]?'on':''}">${c[0]}</button>`).join('')}</div>`;
+    h+=STOCK.find(c=>c[0]===W.cat).slice(1).map((s,k)=>{const nm=s.bundle?s.name:(s.n>1?s.n+'× ':'')+IT[s.id].n,i=s.bundle?s.icon:ic(s.id);return `<div class="nwrow"><span class="ico">${i}</span><div class="tx"><b>${nm}</b>${s.id?`<small>${info(s.id).split(' · ').slice(2).join(' · ')}</small>`:''}</div><button data-act="buy" data-k="${k}" ${GP<s.cost?'disabled':''}>${s.cost} gp</button></div>`}).join('')}
+  else if(m==='bank'){const cnt={};BANK.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+    h+=`<h3>Kuprinė — paspausk, kad įneštum (arba nuvilk į banką)</h3>${invGrid('deposit')}<div class="nwbtns"><button data-act="depall">Įnešti viską</button></div><h3 data-dz="deposit">Bankas ${BANK.length}/200 — pasirink daiktą ir paimk, arba nuvilk į kuprinę</h3><div class="nwgrid" data-dz="withdraw">`+
+    Object.keys(cnt).map(id=>`<div class="nws${W.bsel===id?' sel':''}" data-act="bslot" data-id="${id}" draggable="true" title="${info(id)}">${ic(id)}<small>${cnt[id]}</small></div>`).join('')+(BANK.length?'':'<small style="padding:8px">Bankas tuščias.</small>')+'</div>';
+    if(W.bsel&&cnt[W.bsel])h+=`<div class="nwbtns"><b style="align-self:center">${IT[W.bsel].n}:</b><button data-act="wd" data-n="1">Paimti 1</button><button data-act="wd" data-n="10">Paimti 10</button><button data-act="wd" data-n="9999">Paimti viską</button></div>`;
+    h+=`<div class="nwdz" data-dz="deposit">⬇ Nuvilk daiktą čia, kad įneštum</div>`}
+  else if(m==='smith'){const have=b=>INV.filter(x=>x===b).length;h+=`<h3>Gaminiai · Kalvystės lygis ${L('sm')}</h3>`+SM.map(([id,b,c,xp],k)=>{const d=IT[id],ok=have(b)>=c;return `<div class="nwrow"><span class="ico">${ic(id)}</span><div class="tx"><b>${d.n}</b><small>${info(id).split(' · ').slice(2).join(' · ')}</small><small class="${ok?'ok':'no'}">${c}× ${IT[b].n} (turi ${have(b)}) · +${xp} Kalvystės XP</small></div><button data-act="craft" data-k="${k}" ${ok?'':'disabled'}>Gaminti</button></div>`}).join('')+`<small>Luitus gali išlydyti krosnyje: vario + alavo = bronza, geležis = geležies luitas.</small>`}
+  else if(m==='quests'){h+=`<h3>Užduotys</h3>`+Q.map(q=>qcard(q,1)).join('')}
+  else if(m==='alch')h+=alchHtml();
+  else{const ores=INV.map((x,i)=>x&&['cu','tin','fe','ag','coal'].includes(x)?i:-1).filter(i=>i>=0),tot=ores.reduce((a,i)=>a+val(i),0);
+    h+=`<h3>Ką galima kasti · Kasybos lygis ${L('mn')}</h3>`+ORES.map(([k,nm])=>{const o=OT[k],ok=L('mn')>=o.req;return `<div class="nwrow"><span class="ico">${ic(k==='coal'?'coal':k)}</span><div class="tx"><b>${nm}</b><small>+${o.xp} XP · ${IT[o.it].v} gp</small></div><span class="${ok?'ok':'no'}">${ok?'✔':'🔒'} ${o.req} lyg.</span></div>`}).join('')+`<div class="nwbtns"><button data-act="sellores" ${ores.length?'':'disabled'}>Parduoti visas rūdas (${tot} gp)</button></div>`}
+  box.innerHTML=h}
+function open(m){W.mode=m;W.eslot=-1;W.sel.clear();W.bsel=null;P.act=null;render();NW.classList.add('on')}
+const close=()=>{NW.classList.remove('on');W.mode=null};
+NW.addEventListener('click',e=>{if(e.target===NW)return close();const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+  if(a==='close')return close();
+  if(a==='slot'){if(!INV[i])return;if(W.mode==='shop')W.sel.has(i)?W.sel.delete(i):W.sel.add(i);else if(W.mode==='bank')dep(i);else return}
+  else if(a==='dosell')sellNow(W.sel);else if(a==='selres'){W.sel=new Set(INV.map((x,k)=>x&&RES(x)&&!IT[x].rare?k:-1).filter(k=>k>=0))}
+  else if(a==='selall'){W.sel=new Set(INV.map((x,k)=>x&&!IT[x].rare?k:-1).filter(k=>k>=0))}else if(a==='selnone')W.sel.clear();
+  else if(a==='cat')W.cat=b.dataset.c;else if(a==='buy'){const s=STOCK.find(c=>c[0]===W.cat)[+b.dataset.k+1];s.bundle?buyBundle(s.bundle):buyItem(s.id,s.cost,s.n||1)}
+  else if(a==='depall'){for(let k=0;k<INV.length;k++)if(INV[k])dep(k)}else if(a==='bslot')W.bsel=b.dataset.id;else if(a==='wd')wd(W.bsel,+b.dataset.n);
+  else if(a==='craft'){const[id,bar,c,xp]=SM[+b.dataset.k];craftAtSmith(id,bar,c,xp)}
+  else if(a==='qacc'){QUESTS[b.dataset.q].status='active';say('Užduotis priimta: '+Q.find(q=>q.id===b.dataset.q).n+'.','b');rQuests();save()}
+  else if(a==='qclaim'){Q.find(q=>q.id===b.dataset.q).claim();rInv();rQuests();save()}
+  else if(a==='enhsel'){if(canEnh(INV[i]))W.eslot=i}else if(a==='tgl')W[b.dataset.t]=!W[b.dataset.t];else if(a==='doenh')enhance();else if(a==='abuy')buyItem(b.dataset.id,+b.dataset.c);
+  else if(a==='sellores')sellNow(INV.map((x,k)=>x&&['cu','tin','fe','ag','coal'].includes(x)?k:-1).filter(k=>k>=0),'Meistras');
+  render()});
+box.addEventListener('dragstart',e=>{const s=e.target.closest('[data-act="slot"],[data-act="bslot"]');if(!s)return;e.dataTransfer.setData('text/plain',s.dataset.act==='slot'?'inv:'+s.dataset.i:'bank:'+s.dataset.id);e.dataTransfer.effectAllowed='move'});
+box.addEventListener('dragover',e=>{const z=e.target.closest('[data-dz]');if(z){e.preventDefault();z.classList.add('over')}});
+box.addEventListener('dragleave',e=>{const z=e.target.closest('[data-dz]');z&&z.classList.remove('over')});
+box.addEventListener('drop',e=>{const z=e.target.closest('[data-dz]');if(!z)return;e.preventDefault();const s=e.dataTransfer.getData('text/plain'),k=z.dataset.dz;
+  if(k==='sell'&&s.startsWith('inv:'))W.sel.add(+s.slice(4));else if(k==='deposit'&&s.startsWith('inv:'))dep(+s.slice(4));else if(k==='withdraw'&&s.startsWith('bank:'))wd(s.slice(5),1);render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&W.mode)close()});
+setInterval(()=>{if(W.mode&&P.hit&&P.hit[0]>0&&tk-P.hit[1]<=1){close();say('Tave užpuolė! Langas uždarytas.','r')}},400);
+talkElder=()=>open('quests');talkSmith=()=>open('smith');talkBank=()=>open(P.act&&P.act.o&&P.act.o.npc==='alch'?'alch':'bank');talkMiner=()=>open('miner');
+const _eO=eOpts;eOpts=e=>e.o&&e.o.npc==='alch'?[{t:'Kalbėtis su alchemiku',f:()=>useObj(e.o)},{t:'Apžiūrėti',f:()=>say('Alchemikas tobulina ginklus ir šarvus iki +9.')}]:e.o&&e.o.t==='shop'?[{t:'Prekiauti su pardavėju',f:()=>open('shop')},{t:'Apžiūrėti',f:()=>say(OT.shop.ex)}]:_eO(e);
+const _menu=menu;menu=function(x,y,o,title){if(title===OT.shop.n&&W.mode===null)return open('shop');return _menu.apply(this,arguments)};
+rQuests=function(){$('quests').innerHTML=Q.map(q=>qcard(q,0)).join('')+'<div class="quest">Užduotis priimk ir atsiimk atlygį pas kaimo seniūną miestelio aikštėje.</div>'};
+/* kuprinės vilkimas: sukeisti vietomis */
+const _rInv=rInv;rInv=function(){_rInv.apply(this,arguments);[...$('inv').children].forEach((d,i)=>{d.draggable=!!INV[i];d.ondragstart=e=>e.dataTransfer.setData('text/plain','inv:'+i);d.ondragover=e=>e.preventDefault();
+  d.ondrop=e=>{e.preventDefault();const s=e.dataTransfer.getData('text/plain');if(s.startsWith('inv:')){const a=+s.slice(4);if(a!==i){[INV[a],INV[i]]=[INV[i],INV[a]];rInv();save()}}}})};
+/* NPC užrašai virš galvų */
+const ROLE={alch:'Alchemikas',elder:'Kaimo seniūnas',smith:'Kalvis',bank:'Bankininkas',miner:'Stovyklos meistras'},_d=drawCombatEffect;
+drawCombatEffect=function(){_d.apply(this,arguments);const t=performance.now()/1000;g.font='bold 10px Verdana';g.textAlign='center';
+  for(const o of OBJ.values()){if(!(o.t==='shop'||o.t==='npc'||o.t==='altar'))continue;if(Math.abs(o.x-P.x)>9||Math.abs(o.y-P.y)>7)continue;
+    const cx=(o.x+.5)*TS,by=(o.y+1)*TS-3,txt=o.t==='shop'?'Pardavėjas':o.t==='altar'?'Altorius':ROLE[o.npc]||'';let mark='';
+    if(o.npc==='elder'){const a=QUESTS.rats.status==='available'||QUESTS.lumber.status==='available',r=Q.some(q=>QUESTS[q.id].status==='active'&&q.ready());mark=r?'❓':a?'❗':''}
+    g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(txt,cx,by-52);g.fillStyle='#9fe8ff';g.fillText(txt,cx,by-52);
+    if(mark){g.font='16px serif';g.fillText(mark,cx,by-62+Math.sin(t*4)*3);g.font='bold 10px Verdana'}}};
+const _r2=rInv;rInv=function(){_r2.apply(this,arguments);[...$('inv').children].forEach((d,i)=>{const id=INV[i];if(id&&IT[id].plus){const b=document.createElement('span');b.textContent='+'+IT[id].plus;b.style.cssText='position:absolute;right:3px;bottom:1px;font-size:10px;font-weight:bold;color:#7fe0ff;text-shadow:1px 1px 0 #000';d.style.position='relative';d.appendChild(b)}})};
+if(!Array.from(OBJ.values()).some(o=>o.npc==='alch')&&!OBJ.has(key(32,30))&&TG[30][32]===3){OBJ.set(key(32,30),{x:32,y:30,t:'npc',npc:'alch',dep:0});rebuildMinimap()}
+rInv();rQuests();
+})();
+</script>
+<script>
+(()=>{const b=document.createElement('button');b.type='button';b.id='gold-btn';b.textContent='💰 Gauti 1 000 000 gp';
+b.style.cssText='width:100%;min-height:44px;margin:8px 0;padding:8px;font:inherit;font-weight:bold;color:#ffe14a;background:linear-gradient(#6b5330,#3d2e1a);border:1px solid #120c06;border-radius:5px;cursor:pointer';
+b.onclick=()=>{GP+=1000000;rInv();save();say('Gavai 1 000 000 gp! Dabar turi '+GP.toLocaleString('lt-LT')+' gp.','g')};
+$('options').appendChild(b)})();
+</script>
+<style id="fit-fix">
+html,body{height:100dvh}
+canvas#c{width:100%;height:100%}
+#ov{overflow:auto}
+#ov div{box-sizing:border-box;width:100%;max-width:470px}
+#hv,#hb,#settings-button,#pet-btn,#chat{margin-left:env(safe-area-inset-left,0px)}
+#side,#mmw{margin-right:env(safe-area-inset-right,0px)}
+#pet-btn{top:calc(env(safe-area-inset-top,0px) + 118px)}
+#jr{left:150px;right:150px;transform:none;max-width:360px;margin:0 auto;box-sizing:border-box}
+#chat{min-width:140px}
+@media(min-width:601px){
+  #side{max-height:calc((100dvh - 16px)/var(--ui-desktop-scale));overflow-y:auto;scrollbar-width:none}
+  #chat{width:max(140px,min(430px,calc((100vw - 24px)/var(--ui-desktop-scale) - 204px)))}
+}
+@media(max-width:600px){
+  #pet-btn{top:calc(env(safe-area-inset-top,0px) + 116px)}
+  #jr{left:122px;right:104px;font-size:11px;padding:4px 8px}
+  #toasts{top:calc(env(safe-area-inset-top,0px) + 100px)}
+}
+@media(max-height:500px){
+  #inv,#sk,#gear,#quests,#magic,#prayer,#options{height:calc(100dvh - 190px)!important;min-height:90px}
+  #side{max-height:calc(100dvh - 10px)!important;overflow-y:auto}
+  #chat{height:64px!important}
+  #mmw{width:80px!important;height:80px!important}
+}
+</style>
 </body>
 </html>
