@@ -165,7 +165,27 @@ test('new equipment, ammunition, prayer, and skill data survive reload', async (
 });
 
 test('combat panels remain usable at a mobile viewport', async ({ page }) => {
+  for (const width of [360, 375, 390, 412, 430]) {
+    await page.setViewportSize({ width, height: 812 });
+    await page.reload();
+    await page.getByRole('button', { name: 'Žaisti' }).click();
+    const layout = await evaluateGame(page, `({
+      viewport:innerWidth,
+      side:document.getElementById('side').getBoundingClientRect().toJSON(),
+      tabs:[...document.querySelectorAll('#tabs button')].map(b=>b.getBoundingClientRect().toJSON())
+    })`);
+    expect(layout.side.left).toBeGreaterThanOrEqual(0);
+    expect(layout.side.right).toBeLessThanOrEqual(layout.viewport);
+    expect(layout.tabs.every(r=>r.left>=layout.side.left&&r.right<=layout.side.right)).toBe(true);
+  }
   await page.setViewportSize({ width: 375, height: 812 });
+  const tabs = await page.locator('#tabs button').evaluateAll(buttons => buttons.map(button => ({
+    label: button.getAttribute('aria-label'),
+    width: button.getBoundingClientRect().width,
+    height: button.getBoundingClientRect().height
+  })));
+  expect(tabs.map(tab => tab.label)).toEqual(expect.arrayContaining(['Magija', 'Maldos', 'Nustatymai']));
+  expect(tabs.every(tab => tab.width >= 44 && tab.height >= 44)).toBe(true);
   await expect(page.locator('#settings-button')).toBeVisible();
   await page.locator('#settings-button').click();
   await expect(page.locator('#options')).toBeVisible();
@@ -193,7 +213,8 @@ test('combat panels remain usable at a mobile viewport', async ({ page }) => {
   await expect(page.locator('#ui-scale-select')).toBeVisible();
   await page.locator('#ui-scale-select').selectOption('small');
   const compactPanel = await page.locator('#side').boundingBox();
-  expect(compactPanel.width).toBeLessThan(150);
+  expect(compactPanel.width).toBeGreaterThanOrEqual(190);
+  expect(compactPanel.width).toBeLessThanOrEqual(200);
   await page.locator('#options-close').click();
   await expect(page.locator('#inv')).toBeVisible();
 });
