@@ -447,10 +447,11 @@ test('combat panels remain usable at a mobile viewport', async ({ page }) => {
   await page.locator('#options-close').click();
   const playerPosition = await evaluateGame(page, `({
     x:cam.x+(P.x+.5)*TS,y:cam.y+(P.y+.5)*TS,
+    viewportWidth:W,
     sideLeft:document.getElementById('side').getBoundingClientRect().left,
     sideTop:document.getElementById('side').getBoundingClientRect().top
   })`);
-  expect(playerPosition.x).toBeLessThan(playerPosition.sideLeft);
+  expect(playerPosition.x).toBeCloseTo(playerPosition.viewportWidth/2, 0);
   expect(playerPosition.y).toBeLessThan(playerPosition.sideTop);
   await page.locator('#t5').click();
   await expect(page.locator('#spell-list')).toBeVisible();
