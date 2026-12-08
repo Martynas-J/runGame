@@ -20,18 +20,21 @@ canvas#c{position:fixed;inset:0;display:block}
 #side{position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:204px;background:var(--st);border:3px solid var(--bd);box-shadow:inset 0 0 0 2px var(--hi);border-radius:4px}
 #tabs{display:flex}#tabs button{flex:1;background:#2a2219;border:0;border-bottom:2px solid var(--bd);color:#e8dcb8;font-size:20px;padding:5px;cursor:pointer}
 #tabs button.on{background:var(--st);border-bottom-color:var(--st)}
-#inv,#sk,#gear,#quests,#magic,#prayer{max-height:min(48vh,410px);overflow-y:auto}
+#inv,#sk,#gear,#quests,#magic,#prayer,#options{max-height:min(48vh,410px);overflow-y:auto}
 #inv{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px}
 .sl{height:42px;display:grid;place-items:center;font-size:26px;background:rgba(0,0,0,.22);border-radius:3px;cursor:pointer}
 #sk{display:none;grid-template-columns:1fr 1fr;gap:3px;padding:6px;font-size:12px}
 .skc{background:rgba(0,0,0,.28);padding:6px 4px;border-radius:3px;display:flex;justify-content:space-between;align-items:center;cursor:default}
-#gear,#quests,#magic,#prayer{display:none;padding:6px;font-size:12px}
+#gear,#quests,#magic,#prayer,#options{display:none;padding:6px;font-size:12px}
 #gear-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .eq{min-height:44px;background:rgba(0,0,0,.24);padding:5px;border-radius:4px;display:flex;align-items:center;gap:6px}
 #combat-stats{margin-top:6px;line-height:1.6;color:#eadbb5}
 #combat-style{width:100%;margin:0 0 6px;padding:5px;background:#2a2219;color:#e8dcb8;border:1px solid var(--bd);border-radius:4px}
 .setting-row{display:grid;gap:4px;margin:6px 0;color:#eadbb5}
 .setting-row select{width:100%;min-height:44px;padding:5px;background:#2a2219;color:#e8dcb8;border:1px solid var(--bd);border-radius:4px;font:inherit}
+#options-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13px;font-weight:bold}
+#options-close{width:44px;height:44px;background:#2a2219;color:#e8dcb8;border:1px solid var(--bd);border-radius:4px;font-size:18px;cursor:pointer}
+#settings-button{position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:10;min-height:44px;padding:8px 12px;background:#2a2219;color:#ffe14a;border:2px solid var(--bd);border-radius:5px;font:inherit;font-weight:bold;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 #spell-list,#prayer-list{display:grid;gap:4px;margin-top:6px}
 .spell,.prayer-action{width:100%;padding:6px;background:rgba(0,0,0,.24);border:1px solid var(--bd);border-radius:4px;color:#e8dcb8;text-align:left;font:inherit;cursor:pointer}
 .spell.selected,.prayer-action.active{background:#655128;border-color:#ffe14a}
@@ -52,11 +55,12 @@ canvas#c{position:fixed;inset:0;display:block}
 @media(max-width:600px){
   #side{right:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:var(--ui-side-width);max-height:calc(52vh*var(--ui-scale));overflow-y:auto}
   #tabs button{font-size:calc(20px*var(--ui-scale));padding:calc(5px*var(--ui-scale))}
-  #inv,#sk,#gear,#quests,#magic,#prayer{max-height:calc(36vh*var(--ui-scale))}
+  #inv,#sk,#gear,#quests,#magic,#prayer,#options{max-height:calc(36vh*var(--ui-scale))}
   #chat{left:5px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);width:calc(100vw - var(--ui-side-width) - 10px);height:calc(96px*var(--ui-scale));font-size:calc(11px*var(--ui-scale))}
   #mmw{width:calc(96px*var(--ui-scale));height:calc(96px*var(--ui-scale));right:5px;top:calc(env(safe-area-inset-top,0px) + 5px)}
   #hv{left:5px;top:calc(env(safe-area-inset-top,0px) + 5px);font-size:calc(12px*var(--ui-scale))}
   #hb{left:5px;top:calc(env(safe-area-inset-top,0px) + 32px);width:110px}
+  #settings-button{left:5px;top:calc(env(safe-area-inset-top,0px) + 66px);min-height:44px;padding:8px 10px;font-size:12px}
   .sl{height:calc(36px*var(--ui-scale));font-size:calc(22px*var(--ui-scale))}
 }
 </style>
@@ -65,10 +69,12 @@ canvas#c{position:fixed;inset:0;display:block}
 <canvas id="c"></canvas>
 <div id="hv">Eiti čia</div>
 <div id="hb"><i></i><span></span></div>
+<button id="settings-button" type="button" aria-label="Atidaryti nustatymus">⚙ Nustatymai</button>
 <div id="mmw"><canvas id="mm" width="128" height="128"></canvas></div>
 <div id="chat"></div>
-<div id="side"><div id="tabs"><button id="t1" class="on" title="Kuprinė" aria-label="Kuprinė">🎒</button><button id="t2" title="Įgūdžiai" aria-label="Įgūdžiai">📊</button><button id="t3" title="Įranga ir kova" aria-label="Įranga ir kova">🛡️</button><button id="t4" title="Užduotys" aria-label="Užduotys">📜</button><button id="t5" title="Magija" aria-label="Magija">✨</button><button id="t6" title="Maldos" aria-label="Maldos">🙏</button></div>
-<div id="inv"></div><div id="sk"></div><div id="gear"><select id="combat-style" aria-label="Kovos stilius"></select><div id="gear-grid"></div><div id="combat-stats"></div><label class="setting-row" for="resolution-select">Žaidimo kokybė<select id="resolution-select" aria-label="Žaidimo kokybė"><option value="low">Maža – našesni telefonai</option><option value="auto" selected>Automatinė</option><option value="high">Aukšta – aiškesnis vaizdas</option></select></label><label class="setting-row" for="ui-scale-select">Sąsajos dydis<select id="ui-scale-select" aria-label="Sąsajos dydis"><option value="small">Mažas – viskas tilps</option><option value="compact" selected>Kompaktiškas</option><option value="normal">Įprastas</option><option value="large">Didelis</option></select></label></div><div id="quests"></div><div id="magic"><div id="magic-status"></div><div id="spell-list"></div></div><div id="prayer"><div id="prayer-status"></div><div id="prayer-list"></div></div>
+<div id="side"><div id="tabs"><button id="t1" class="on" title="Kuprinė" aria-label="Kuprinė">🎒</button><button id="t2" title="Įgūdžiai" aria-label="Įgūdžiai">📊</button><button id="t3" title="Įranga ir kova" aria-label="Įranga ir kova">🛡️</button><button id="t4" title="Užduotys" aria-label="Užduotys">📜</button><button id="t5" title="Magija" aria-label="Magija">✨</button><button id="t6" title="Maldos" aria-label="Maldos">🙏</button><button id="t7" title="Nustatymai" aria-label="Nustatymai">⚙️</button></div>
+<div id="inv"></div><div id="sk"></div><div id="gear"><select id="combat-style" aria-label="Kovos stilius"></select><div id="gear-grid"></div><div id="combat-stats"></div></div><div id="quests"></div><div id="magic"><div id="magic-status"></div><div id="spell-list"></div></div><div id="prayer"><div id="prayer-status"></div><div id="prayer-list"></div></div>
+<div id="options"><div id="options-header"><span>Nustatymai</span><button id="options-close" type="button" aria-label="Uždaryti nustatymus">×</button></div><label class="setting-row" for="resolution-select">Žaidimo kokybė<select id="resolution-select" aria-label="Žaidimo kokybė"><option value="low">Maža – našesni telefonai</option><option value="auto" selected>Automatinė</option><option value="high">Aukšta – aiškesnis vaizdas</option></select></label><label class="setting-row" for="ui-scale-select">Sąsajos dydis<select id="ui-scale-select" aria-label="Sąsajos dydis"><option value="small">Mažas – viskas tilps</option><option value="compact" selected>Kompaktiškas</option><option value="normal">Įprastas</option><option value="large">Didelis</option></select></label></div>
 <div id="save-tools"><button id="export-save" title="Atsisiųsti išsaugojimą">Eksportuoti</button><button id="import-save" title="Įkelti išsaugojimą">Importuoti</button><input id="save-file" type="file" accept="application/json,.json" hidden></div><div id="gp"></div></div>
 <div id="cm"></div>
 <div id="ov"><div><h1>Rūnų žemė</h1>
@@ -1006,7 +1012,7 @@ function importSaveFile(file){
   },e=>{console.error('Nepavyko perskaityti išsaugojimo failo.',e);say('Nepavyko perskaityti pasirinkto failo.','r')});
 }
 {
-  const tabIds=['t1','t2','t3','t4','t5','t6'],panels=['inv','sk','gear','quests','magic','prayer'];
+  const tabIds=['t1','t2','t3','t4','t5','t6','t7'],panels=['inv','sk','gear','quests','magic','prayer','options'];
   tabIds.forEach((id,index)=>$(id).onclick=()=>{
     panels.forEach((panel,i)=>$(panel).style.display=i===index?(i<2?'grid':'block'):'none');
     tabIds.forEach((tab,i)=>$(tab).className=i===index?'on':'');
@@ -1028,6 +1034,13 @@ function importSaveFile(file){
     applyUiScale();
     say('Sąsajos dydis pakeistas: '+({small:'mažas',compact:'kompaktiškas',normal:'įprastas',large:'didelis'})[UI_SCALE_MODE]+'.','g');
   };
+  $('options-close').onclick=()=>{
+    $('options').style.display='none';
+    $('t7').className='';
+    $('t1').className='on';
+    $('inv').style.display='grid';
+  };
+  $('settings-button').onclick=()=>{$('t7').click()};
   $('export-save').onclick=exportSave;
   $('import-save').onclick=()=>$('save-file').click();
   $('save-file').onchange=e=>{importSaveFile(e.target.files[0]);e.target.value=''};

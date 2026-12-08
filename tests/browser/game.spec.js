@@ -166,6 +166,10 @@ test('new equipment, ammunition, prayer, and skill data survive reload', async (
 
 test('combat panels remain usable at a mobile viewport', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
+  await expect(page.locator('#settings-button')).toBeVisible();
+  await page.locator('#settings-button').click();
+  await expect(page.locator('#options')).toBeVisible();
+  await page.locator('#options-close').click();
   const playerPosition = await evaluateGame(page, `({
     x:cam.x+(P.x+.5)*TS,y:cam.y+(P.y+.5)*TS,
     sideLeft:document.getElementById('side').getBoundingClientRect().left,
@@ -179,7 +183,7 @@ test('combat panels remain usable at a mobile viewport', async ({ page }) => {
   await expect(page.locator('#prayer-list')).toBeVisible();
   const panel = await page.locator('#side').boundingBox();
   expect(panel.x + panel.width).toBeLessThanOrEqual(375);
-  await page.locator('#t3').click();
+  await page.locator('#t7').click();
   await expect(page.locator('#resolution-select')).toBeVisible();
   await page.locator('#resolution-select').selectOption('low');
   await expect.poll(() => evaluateGame(page, '({mode:RESOLUTION_MODE,width:cv.width,height:cv.height})')).toMatchObject({
@@ -190,4 +194,6 @@ test('combat panels remain usable at a mobile viewport', async ({ page }) => {
   await page.locator('#ui-scale-select').selectOption('small');
   const compactPanel = await page.locator('#side').boundingBox();
   expect(compactPanel.width).toBeLessThan(150);
+  await page.locator('#options-close').click();
+  await expect(page.locator('#inv')).toBeVisible();
 });
