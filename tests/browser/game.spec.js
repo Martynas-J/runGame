@@ -95,16 +95,43 @@ test('map work actions animate and smelting uses an action cooldown', async ({ p
 });
 
 test('player visibly changes body pose while chopping', async ({ page }) => {
-  const changedPixels = await evaluateGame(page, `(()=>{
-    P.act={t:'o',o:{t:'tree',x:P.x+1,y:P.y}};P.path=[];P.cd=1;
+  const result = await evaluateGame(page, `(()=>{
+    const target={t:'tree',x:P.x+1,y:P.y,dep:0},original=Math.random;
+    Math.random=()=>.99;
+    try{useObj(target);tick()}finally{Math.random=original}
+    const actionStarted=P.act?.o===target&&P.cd>0&&!P.path.length;
     const scale=cv.width/W,x=Math.round((cam.x+(P.x+.5)*TS)*scale),y=Math.round((cam.y+(P.y+1)*TS-18)*scale);
     const capture=()=>g.getImageData(Math.max(0,x-45),Math.max(0,y-48),90,90).data;
     const now=performance.now()+100;draw(now);const before=capture();
     tk++;draw(now+450);const after=capture();
     let changed=0;for(let i=0;i<before.length;i+=4)if(Math.abs(before[i]-after[i])+Math.abs(before[i+1]-after[i+1])+Math.abs(before[i+2]-after[i+2])>30)changed++;
-    return changed;
+    return{actionStarted,changed};
   })()`);
-  expect(changedPixels).toBeGreaterThan(20);
+  expect(result.actionStarted).toBe(true);
+  expect(result.changed).toBeGreaterThan(20);
+});
+
+test('mobile tap coordinates match the visible tile and center the player in the map area', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.reload();
+  await page.getByRole('button', { name: 'Žaisti' }).click();
+  const result = await evaluateGame(page, `(()=>{
+    const target=[[P.x+1,P.y],[P.x-1,P.y],[P.x,P.y+1],[P.x,P.y-1]]
+      .find(([x,y])=>walk(x,y)&&!mobs.some(m=>m.hp>0&&m.x===x&&m.y===y));
+    const rect=cv.getBoundingClientRect(),event={
+      clientX:rect.left+((target[0]+.5)*TS+cam.x)*rect.width/W,
+      clientY:rect.top+((target[1]+.5)*TS+cam.y)*rect.height/H
+    };
+    const mapped=tpos(event);
+    click(event,false);
+    return{
+      target,mapped,pathEnd:P.path.at(-1),
+      playerX:cam.x+(P.x+.5)*TS,availableMapCenter:$('side').getBoundingClientRect().left/2
+    };
+  })()`);
+  expect(result.mapped).toEqual(result.target);
+  expect(result.pathEnd).toEqual(result.target);
+  expect(result.playerX).toBeCloseTo(result.availableMapCenter, 0);
 });
 
 test('shop menu sells selected goods and lists food and weapons', async ({ page }) => {
