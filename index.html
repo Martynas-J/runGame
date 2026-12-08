@@ -556,7 +556,9 @@ function drawCombatEffect(){
 
 function draw(now){
   const f=Math.min(1,(now-lastT)/TICK),ix=P.px+(P.x-P.px)*f,iy=P.py+(P.y-P.py)*f;
-  cam.x=W/2-(ix*TS+TS/2);cam.y=H/2-(iy*TS+TS/2);
+  const mobile=W<=600,sideWidth=mobile?Math.min(190,W*.48):0;
+  const viewX=mobile?Math.max(90,(W-sideWidth)/2):W/2,viewY=mobile?H*.38:H/2;
+  cam.x=viewX-(ix*TS+TS/2);cam.y=viewY-(iy*TS+TS/2);
   const x0=Math.max(0,Math.floor(-cam.x/TS)),y0=Math.max(0,Math.floor(-cam.y/TS)),x1=Math.min(N-1,Math.ceil((W-cam.x)/TS)),y1=Math.min(N-1,Math.ceil((H-cam.y)/TS));
   g.fillStyle='#10230a';g.fillRect(0,0,W,H);g.save();g.translate(Math.round(cam.x),Math.round(cam.y));
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const t=TG[y][x],px=x*TS,py=y*TS;
@@ -654,7 +656,9 @@ function chicken(cx,by,w,f){sh2(cx,by-1,9);g.save();g.translate(cx,by);g.scale(f
 const nb=(x,y)=>TG[y]?.[x];
 function draw(now){
   const f=Math.min(1,(now-lastT)/TICK),ix=P.px+(P.x-P.px)*f,iy=P.py+(P.y-P.py)*f;
-  cam.x=W/2-(ix*TS+TS/2);cam.y=H/2-(iy*TS+TS/2);
+  const mobile=W<=600,sideWidth=mobile?Math.min(190,W*.48):0;
+  const viewX=mobile?Math.max(90,(W-sideWidth)/2):W/2,viewY=mobile?H*.38:H/2;
+  cam.x=viewX-(ix*TS+TS/2);cam.y=viewY-(iy*TS+TS/2);
   const x0=Math.max(0,Math.floor(-cam.x/TS)),y0=Math.max(0,Math.floor(-cam.y/TS)),x1=Math.min(N-1,Math.ceil((W-cam.x)/TS)),y1=Math.min(N-1,Math.ceil((H-cam.y)/TS)),dir=[[0,-1],[1,0],[0,1],[-1,0]];
   g.fillStyle='#0b1a08';g.fillRect(0,0,W,H);g.save();g.translate(Math.round(cam.x),Math.round(cam.y));
   if(window.drawGround)window.drawGround(now);for(let y=y0;y<=y1&&0;y++)for(let x=x0;x<=x1;x++){const t=TG[y][x],px=x*TS,py=y*TS;

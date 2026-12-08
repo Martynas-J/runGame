@@ -166,6 +166,13 @@ test('new equipment, ammunition, prayer, and skill data survive reload', async (
 
 test('combat panels remain usable at a mobile viewport', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
+  const playerPosition = await evaluateGame(page, `({
+    x:cam.x+(P.x+.5)*TS,y:cam.y+(P.y+.5)*TS,
+    sideLeft:document.getElementById('side').getBoundingClientRect().left,
+    sideTop:document.getElementById('side').getBoundingClientRect().top
+  })`);
+  expect(playerPosition.x).toBeLessThan(playerPosition.sideLeft);
+  expect(playerPosition.y).toBeLessThan(playerPosition.sideTop);
   await page.locator('#t5').click();
   await expect(page.locator('#spell-list')).toBeVisible();
   await page.locator('#t6').click();
