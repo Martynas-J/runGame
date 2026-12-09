@@ -155,6 +155,17 @@ button,select{font-family:Georgia,serif}
 @media(max-width:600px){.sl{box-shadow:inset 0 2px 4px rgba(0,0,0,.75)}.sl:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+.sl.rar,.eq[class*="rar-"]{border-width:2px}
+.rar-0{border-color:#b8b8b8!important;box-shadow:inset 0 0 6px #b8b8b855}.rar-1{border-color:#5fd16a!important;box-shadow:inset 0 0 8px #5fd16a88,0 0 4px #5fd16a55}
+.rar-2{border-color:#4aa3ff!important;box-shadow:inset 0 0 9px #4aa3ffaa,0 0 6px #4aa3ff66}.rar-3{border-color:#b36bff!important;box-shadow:inset 0 0 10px #b36bffbb,0 0 8px #b36bff77}
+.rar-4{border-color:#ff9f2e!important;box-shadow:inset 0 0 11px #ff9f2ecc,0 0 9px #ff9f2e88}.rar-5{border-color:#ff4d6a!important;box-shadow:inset 0 0 12px #ff4d6add,0 0 12px #ff4d6a99;animation:rarpulse 1.6s infinite alternate}
+@keyframes rarpulse{to{filter:brightness(1.35)}}
+#cls-pick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+#cls-pick button{display:flex;flex-direction:column;gap:3px;width:130px;padding:8px;background:#2a2219;color:#e8dcb8;border:2px solid #5a4a30;border-radius:6px;font:inherit;cursor:pointer}
+#cls-pick button span{font-size:11px;opacity:.8}#cls-pick button.on{border-color:#e8b94a;background:#4a3a1e}
+#cls-sw{display:flex;gap:3px;margin-bottom:5px}#cls-sw button{flex:1;padding:4px 2px;font:inherit;font-size:11px;background:#2a2219;color:#e8dcb8;border:1px solid #5a4a30;border-radius:3px;cursor:pointer}#cls-sw button.on{border-color:#e8b94a;background:#4a3a1e}
+</style>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -171,7 +182,7 @@ button,select{font-family:Georgia,serif}
 <div id="cm"></div>
 <div id="ov"><div><h1>Rūnų žemė</h1>
 <p>Spustelėk žemę, kad eitum. Kirsk, kask, žvejok, kepk ir kovok dėl grobio. Dešinysis pelės klavišas arba ilgas palietimas atidaro veiksmų meniu. Tobulink įgūdžius, vykdyk užduotis ir saugok progresą.</p>
-<button id="go">Žaisti</button></div></div>
+<div id="cls-pick"></div><button id="go">Žaisti</button></div></div>
 <script>
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),M=$('mm').getContext('2d');
 const N=60,TS=40,TICK=450,rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),key=(x,y)=>y*N+x;
@@ -221,6 +232,41 @@ const STACKABLE=new Set(['air_rune','water_rune','earth_rune','fire_rune','mind_
 Object.assign(IT,{weapon_elixir:{n:'Ginklo eliksyras',i:'🧴',v:40},armor_elixir:{n:'Šarvų eliksyras',i:'🧪',v:40},lucky_powder:{n:'Sėkmės milteliai',i:'✨',v:60},steady_powder:{n:'Stabilumo milteliai',i:'🛡️',v:120}});
 ['weapon_elixir','armor_elixir','lucky_powder','steady_powder'].forEach(k=>STACKABLE.add(k));
 for(const b of Object.keys(IT)){const d=IT[b];if(!d.slot||d.slot==='ammo')continue;d.plus=0;for(let l=1;l<=9;l++){const e={...d,base:b,plus:l,n:d.n+' +'+l,v:Math.round(d.v*(1+.6*l))};for(const k of['att','str','def','rng'])if(d[k])e[k]=d[k]+Math.max(1,Math.round(d[k]*.14*l));IT[b+'_p'+l]=e}}
+
+/* ===== KLASĖS IR ĮRANGOS PROGRESIJA (10 lygių) ===== */
+const CLASSES={wizard:{n:'Wizard',sk:'mg',i:'🔮',d:'Magiškoji lazda ir burtai.'},warrior:{n:'Warrior',sk:'att',i:'⚔️',d:'Kardas ir skydas.'},bow:{n:'Bow',sk:'rng',i:'🏹',d:'Lankas ir strėlės.'}};
+const RARITY=[{n:'Paprastas',c:'#b8b8b8'},{n:'Neeilinis',c:'#5fd16a'},{n:'Retas',c:'#4aa3ff'},{n:'Epinis',c:'#b36bff'},{n:'Legendinis',c:'#ff9f2e'},{n:'Mitinis',c:'#ff4d6a'}];
+const TIER_RAR=[0,0,1,1,2,2,3,3,4,5],TIER_REQ=[1,5,10,17,25,33,42,52,63,75];
+const FLAVOR=['Paprastas, bet patikimas pradžiai.','Jau matė pirmuosius mūšius.','Silpnai švyti tamsoje.','Užgrūdintas šalčio ir ugnies.','Tylus kaip pūga.','Sukurtas senųjų meistrų.','Šnabžda apie užmirštus karus.','Jame miega senovinė galia.','Apipintas legendomis.','Sukurtas likimui keisti.'];
+const SHIELD_SPECIAL=['','','Blokas 2 %: kartais visiškai sustabdo smūgį.','Blokas 4 %: sustabdo dalį smūgių.','Blokas 6 %: tvirtai atmuša smūgius.','Blokas 8 %: bangomis atmuša puolimą.','Blokas 10 %: runų apsauga.','Blokas 12 %: griaustinio aidas.','Blokas 14 %: žvynai atmuša ugnį.','Blokas 16 %: nepralaužiama gynyba.'];
+const GN={
+wizard:{w:['Šermukšnio lazdelė','Pelkių žiburio lazda','Rūko žynio lazda','Ąžuolo sielos lazda','Žaibo šaknies lazda','Aušros kristalo lazda','Pašvaistės lazda','Žvaigždžių audėjos lazda','Amžinosios ugnies lazda','Pasaulio medžio lazda'],
+ s:['Šermukšnio mokinio','Pelkių žiniuonio','Rūko žynio','Ąžuolo burtininko','Žaibo šauklio','Aušros kristalo','Pašvaistės magistro','Žvaigždžių audėjo','Amžinosios ugnies','Pasaulio medžio arkimago'],p:['gobtuvas','mantija','kelnės','pirštinės','sandalai'],ic:['🎩','👘','👖','🧤','🥿'],col:'#6a3fb0'},
+warrior:{w:['Žalvario kardas','Šiaurės sargo kardas','Plieno vilko kardas','Legiono kardas','Juodojo kalvio kardas','Bangpūčio kardas','Runų karžygio kardas','Perkūno kardas','Drakono širdies kardas','Amžinojo karaliaus kardas'],
+ sh:['Pušies lentų skydas','Sargo skydas','Vilko galvos skydas','Legiono bokštinis skydas','Juodojo kalvio skydas','Bangų atmušėjas','Runų bastionas','Perkūno aidas','Drakono žvynų skydas','Amžinasis bastionas'],
+ s:['Žalvario naujoko','Geležies sargo','Plieno vilko','Šiaurės legionieriaus','Juodojo kalvio','Bangpūčio','Runų karžygio','Perkūno gvardiečio','Drakono širdies','Amžinojo karaliaus'],p:['šalmas','kirasa','antblauzdžiai','šarvapirštinės','batai'],ic:['⛑️','🥋','🦿','🧤','👢'],col:'#8a929c'},
+bow:{w:['Beržo lankas','Gluosnio lankas','Miško šnabždesio lankas','Vanago lankas','Elnio rago lankas','Šešėlių lankas','Vėtros lankas','Aukso erelio lankas','Saulės šaulio lankas','Žvaigždžių medžiotojo lankas'],
+ s:['Beržyno žvalgo','Gluosnio sekėjo','Miško šnabždėtojo','Vanago','Elnio rago','Šešėlių medžiotojo','Vėtros šaulio','Aukso erelio','Saulės šaulio','Žvaigždžių medžiotojo'],p:['kapišonas','striukė','kelnės','pirštinės','batai'],ic:['🧢','🧥','👖','🧤','🥾'],col:'#4f7a34'}};
+/* senos (esamos) prekės: priskiriamos klasėms, ID nekeičiami */
+for(const id of Object.keys(IT)){const d=IT[id];if(!d.slot||d.cls)continue;d.cls=(d.style==='ranged'||d.slot==='ammo')?'bow':'warrior';if(d.rar==null)d.rar=d.rare?3:(d.req>=20?2:d.req>=5?1:0)}
+const GEAR_BY_CLASS={wizard:[],warrior:[],bow:[]},GEAR_SETS=[],GEAR_SLOTS=['head','body','legs','hands','feet'],SHARE=[.18,.34,.24,.10,.14],_last={};
+const inc=(k,v)=>{const r=Math.max(v,(_last[k]||0)+1);_last[k]=r;return r};
+function addGear(id,cls,o){const t=o.tier;IT[id]={...o,id,cls,reqSk:CLASSES[cls].sk,req:TIER_REQ[t-1],rar:TIER_RAR[t-1],rare:TIER_RAR[t-1]>=2?1:0,buy:Math.round(o.v*1.4)};GEAR_BY_CLASS[cls].push(id)}
+for(let t=1;t<=10;t++){
+  const p=Math.round(3*t+.55*t*t+1),base=Math.round(25*Math.pow(1.75,t-1)),fl=FLAVOR[t-1];
+  addGear(`wiz_staff_${t}`,'wizard',{n:GN.wizard.w[t-1],i:'🪄',slot:'weapon',style:'magic',tier:t,mg:inc('wz_w',Math.round(p*.8)),v:base,d:'Magiškoji lazda, stiprinanti burtus. '+fl});
+  addGear(`war_sword_${t}`,'warrior',{n:GN.warrior.w[t-1],i:'⚔️',slot:'weapon',tier:t,att:inc('wr_a',p),str:inc('wr_s',Math.round(p*1.05)),v:base,d:'Kovos kardas. '+fl});
+  addGear(`war_shield_${t}`,'warrior',{n:GN.warrior.sh[t-1],i:'🛡️',slot:'shield',tier:t,def:inc('wr_sd',Math.round(p*.75)+3),mdef:inc('wr_sm',Math.round(p*.3)),...(t>=3?{blk:(t-2)*2}:{}),v:Math.round(base*.8),d:'Skydas (tik Warrior). '+(SHIELD_SPECIAL[t-1]?SHIELD_SPECIAL[t-1]+' ':'')+fl});
+  addGear(`bow_weapon_${t}`,'bow',{n:GN.bow.w[t-1],i:'🏹',slot:'weapon',style:'ranged',tier:t,rng:inc('bw_w',Math.round(p*.95)),v:base,d:'Medžioklinis lankas. '+fl});
+  const tot={wizard:{def:Math.round(p*.5)+1,mdef:Math.round(p*1.3)+1,mg:Math.round(p*.4)},warrior:{def:Math.round(p*1.5)+2,mdef:Math.round(p*.4)+1},bow:{def:Math.round(p*.9)+1,mdef:Math.round(p*.5)+1,rng:Math.round(p*.35)}};
+  const pre={wizard:'wiz',warrior:'war',bow:'bow'},phr={wizard:'Mago apranga',warrior:'Sunkūs šarvai',bow:'Lengvi šauliui skirti šarvai'};
+  for(const cls of['wizard','warrior','bow']){
+    const ids=[];
+    GEAR_SLOTS.forEach((sl,j)=>{const st={};for(const k of Object.keys(tot[cls]))st[k]=inc(`${cls}_${sl}_${k}`,Math.max(1,Math.round(tot[cls][k]*SHARE[j])));
+      const id=`${pre[cls]}_${sl}_${t}`;ids.push(id);
+      addGear(id,cls,{n:`${GN[cls].s[t-1]} ${GN[cls].p[j]}`,i:GN[cls].ic[j],slot:sl,tier:t,col:GN[cls].col,...st,v:Math.max(2,Math.round(base*2.5*SHARE[j])),d:`${phr[cls]}. ${fl}`})});
+    GEAR_SETS.push({id:`${pre[cls]}_set_${t}`,cls,tier:t,n:`${GN[cls].s[t-1]} komplektas`,pieces:ids})}
+}
 const SPELLS=[
   {id:'wind_strike',n:'Vėjo smūgis',lv:1,dmg:2,runes:{air_rune:1,mind_rune:1},xp:5.5,elem:'air'},
   {id:'water_strike',n:'Vandens smūgis',lv:5,dmg:4,runes:{water_rune:1,air_rune:1,mind_rune:1},xp:7,elem:'water'},
@@ -281,7 +327,7 @@ const MLOOK={
 };
 
 /* ---------- pasaulis ---------- */
-let TG,OBJ,mobs,P,XP={att:0,str:0,def:0,hp:1154,rng:0,mg:0,pr:0,wc:0,mn:0,fs:0,ck:0,sm:0},INV=Array(28).fill(null),STACKS={},BANK=[],GP=0,AMMO=0,tk=0,lastT=0,started=false,mmT,saveLocked=false,saveErrorShown=false,savedGame=null,saveBackupText=null,EQUIP={weapon:null,shield:null,head:null,body:null,ammo:null},PRAYER={points:1,active:[],drain:0},COMBAT_STYLE='accurate',SELECTED_SPELL=null,QUESTS={rats:{status:'available',kills:0},lumber:{status:'available',logs:0}};
+let TG,OBJ,mobs,P,XP={att:0,str:0,def:0,hp:1154,rng:0,mg:0,pr:0,wc:0,mn:0,fs:0,ck:0,sm:0},INV=Array(28).fill(null),STACKS={},BANK=[],GP=0,AMMO=0,tk=0,lastT=0,started=false,mmT,saveLocked=false,saveErrorShown=false,savedGame=null,saveBackupText=null,EQUIP={weapon:null,shield:null,head:null,body:null,legs:null,hands:null,feet:null,ammo:null},CLS='warrior',CLS_SET=false,PRAYER={points:1,active:[],drain:0},COMBAT_STYLE='accurate',SELECTED_SPELL=null,QUESTS={rats:{status:'available',kills:0},lumber:{status:'available',logs:0}};
 let rawSaveText=null;
 try{
   rawSaveText=localStorage.getItem('rz1');
@@ -351,7 +397,7 @@ function save(){
   catch(e){console.error('Nepavyko išsaugoti žaidimo.',e);if(!saveErrorShown){say('Nepavyko išsaugoti žaidimo. Patikrink naršyklės saugyklos vietą.','r');saveErrorShown=true}return false}
 }
 function rInv(){
-  $('inv').innerHTML='';INV.forEach((id,i)=>{const d=document.createElement('div');d.className='sl';d.dataset.item=id||'';if(id){d.title=IT[id].n+(STACKABLE.has(id)?` (${stackCount(id)})`:'');
+  $('inv').innerHTML='';INV.forEach((id,i)=>{const d=document.createElement('div');d.className='sl';d.dataset.item=id||'';if(id){if(IT[id].rar!=null&&IT[id].slot)d.classList.add('rar','rar-'+IT[id].rar);d.title=tipOf(id)+(STACKABLE.has(id)?` (${stackCount(id)})`:'');
     if(['cu','tin','fe','ag'].includes(id)){const icon=document.createElement('span');icon.className=`ore-icon ore-${id}`;icon.setAttribute('aria-hidden','true');d.appendChild(icon)}
     else if(id==='bronze_bar'||id==='iron_bar'||id==='steel_bar'){const icon=document.createElement('span');icon.className=`bar-icon bar-${id.replace('_bar','')}`;icon.setAttribute('aria-hidden','true');d.appendChild(icon)}
     else d.textContent=IT[id].i+(STACKABLE.has(id)&&stackCount(id)>1?' '+stackCount(id):'');
@@ -435,10 +481,11 @@ function invUse(i){
   }
   say(d.n+' ('+d.v+' gp).');
 }
-const invOpts=i=>{const id=INV[i],d=IT[id],o=[{t:'Mesti',f(){if(INV[i]!==id)return;if(STACKABLE.has(id))takeItem(id,stackCount(id));else INV[i]=null;rInv();save()}},{t:'Apžiūrėti',f(){say(d.n+' – vertė '+d.v+' gp.'+(d.slot?` Bonusai: Ataka +${d.att||0}, Jėga +${d.str||0}, Gynyba +${d.def||0}, Nuotolinė kova +${d.rng||0}.`:'') )}}];if(d.h)o.unshift({t:'Valgyti',f(){invUse(i)}});if(d.prayerXp)o.unshift({t:'Palaidoti',f(){invUse(i)}});if(d.slot)o.unshift({t:'Dėvėti',f(){equipItem(i)}});return o};
+const invOpts=i=>{const id=INV[i],d=IT[id],o=[{t:'Mesti',f(){if(INV[i]!==id)return;if(STACKABLE.has(id))takeItem(id,stackCount(id));else INV[i]=null;rInv();save()}},{t:'Apžiūrėti',f(){say(d.n+' – vertė '+d.v+' gp.'+(d.slot?' '+tipOf(id):'') )}}];if(d.h)o.unshift({t:'Valgyti',f(){invUse(i)}});if(d.prayerXp)o.unshift({t:'Palaidoti',f(){invUse(i)}});if(d.slot)o.unshift({t:'Dėvėti',f(){equipItem(i)}});return o};
 function equipItem(i){
   const id=INV[i],item=IT[id];if(!item?.slot)return;
-  const skill=item.style==='ranged'?'rng':item.style==='magic'?'mg':'att';
+  if(!canUse(item)){say(item.slot==='shield'?'Skydą gali dėvėti tik Warrior.':`Šią įrangą gali naudoti tik ${CLASSES[item.cls].n}.`,'r');return}
+  const skill=item.reqSk||(item.style==='ranged'?'rng':item.style==='magic'?'mg':'att');
   if(L(skill)<(item.req||1)){say(`Reikia ${item.req||1} ${SK.find(s=>s[0]===skill)[1].toLowerCase()} lygio, kad galėtum dėvėti ${item.n.toLowerCase()}.`,'r');return}
   if(item.slot==='ammo'){
     if(EQUIP.ammo===id){AMMO+=stackCount(id);INV[i]=null;delete STACKS[id];rInv();rGear();save();return}
@@ -514,6 +561,7 @@ function castSpell(spell,m=null){
     if(!spendRunes(spell.runes))return;
     P.x=P.px=destination[0];P.y=P.py=destination[1];P.path=[];P.act=null;P.rooted=0;P.burn=0;SELECTED_SPELL=null;addXp('mg',spell.xp);rMagic();say(`Teleportavaisi: ${spell.n.toLowerCase()}.`,'g');save();return
   }
+  if(!spell.teleport&&!(CLS==='wizard'&&IT[EQUIP.weapon]?.style==='magic')){say('Kovos burtams reikia Wizard klasės ir magiškosios lazdos.','r');return}
   if(!m){SELECTED_SPELL=spell.id;rMagic();return}
   if(!hasRunes(spell.runes)){say('Trūksta runų šiam burtui.','r');return}
   P.act={t:'m',m,spell};P.path=[];
@@ -531,7 +579,7 @@ function eOpts(e){
   if(e.o.t=='shop'){
     const sellable=INV.map((id,slot)=>({id,slot})).filter(item=>canSellToShop(item.id));
     r[0]={t:`Parduoti viską (${shopSaleValue()} gp)`,f:()=>sellFromShop()};
-    r.splice(1,0,...sellable.map(({id,slot})=>{
+    r.splice(1,0,{t:'⚔️ Ginklų ir šarvų krautuvė…',f(){gearShopMenu()}},...sellable.map(({id,slot})=>{
       const quantity=STACKABLE.has(id)?stackCount(id):1;
       const sameItemsBefore=INV.slice(0,slot).filter(item=>item===id).length;
       const label=IT[id].n.toLowerCase()+(sameItemsBefore?` #${sameItemsBefore+1}`:'');
@@ -628,6 +676,7 @@ function kill(m,style='f'){
   const b=MB[m.t];m.hp=0;m.dead=22;GP+=ri(...b.gp);
   if(Math.random()<b.bn&&!give('bo'))say('Kuprinė pilna: kaulų nepavyko paimti.','r');
   for(const[id,chance]of b.loot||[])if(Math.random()<chance){if(give(id,STACKABLE.has(id)?(id==='fire_rune'||id==='earth_rune'?ri(4,12):ri(1,4)):1))say('Grobis: '+IT[id].n.toLowerCase()+'.',IT[id].rare?'b':'g');else say('Kuprinė pilna: grobio nepavyko paimti.','r')}
+  rollGear(b);
   if(style==='m'){addXp('mg',b.xp||0)}
   else if(style==='r'){addXp('rng',b.xp||0);if(COMBAT_STYLE==='ranged_defensive')addXp('def',Math.floor((b.xp||0)*.35))}
   else if(COMBAT_STYLE==='controlled'){addXp('att',Math.ceil((b.xp||0)/3));addXp('str',Math.ceil((b.xp||0)/3));addXp('def',Math.ceil((b.xp||0)/3))}
@@ -639,6 +688,7 @@ function die(){say('Žuvai! Atsibudai miesto aikštėje.','r');P.hp=lv(XP.hp);P.
 function doAct(){
   const a=P.act;
   if(['f','r','m'].includes(a.t)){
+    if(inTown(P.x,P.y)){P.act=null;say('Miesto zonoje kovoti negalima.','r');return}
     const m=a.m,b=MB[m.t];if(m.hp<=0){P.act=null;return}
     const distance=Math.abs(P.x-m.x)+Math.abs(P.y-m.y),reach=a.t==='f'?1:a.t==='r'?7:6;
     if(distance>reach){P.path=bfs((x,y)=>Math.abs(x-m.x)+Math.abs(y-m.y)<=reach);if(!P.path.length){P.act=null;say('Taikinio pasiekti nepavyko.','r')}return}
@@ -657,7 +707,7 @@ function doAct(){
     }else{
       if(L('mg')<a.spell.lv){P.act=null;say(`Reikia ${a.spell.lv} magijos lygio.`,'r');return}
       if(!spendRunes(a.spell.runes)){P.act=null;say('Trūksta runų. Burtas nutrauktas.','r');return}
-      accuracy=.52+(effectiveLevel('mg')-1)*.005-(b.def||0)*.002;
+      accuracy=.52+(effectiveLevel('mg')-1)*.005+gearBonus('mg')*.004-(b.def||0)*.002;
       maxHit=a.spell.dmg+Math.floor(gearBonus('mg')/4);
     }
     P.cd=cooldown;const damage=Math.random()<Math.max(.15,Math.min(.95,accuracy))?ri(0,maxHit):0;
@@ -702,6 +752,19 @@ function doAct(){
   P.cd=3;if(Math.random()<Math.min(.9,d.p+(L(d.sk)-d.req)*.012)){if(!give(d.it)){say('Kuprinė pilna.');P.act=null;return}addXp(d.sk,d.xp);say('Gavai: '+IT[d.it].n.toLowerCase()+'.');
     if(Math.random()<d.dp){o.dep=ri(...d.rt);P.act=null}save()}
 }
+const inTown=(x,y)=>x>=24&&x<=34&&y>=27&&y<=37;
+function mobStep(m,gx,gy,exact){
+  const occ=new Set();for(const o of mobs)if(o!==m&&o.hp>0)occ.add(key(o.x,o.y));
+  const isGoal=(x,y)=>exact?(x===gx&&y===gy):(Math.abs(x-gx)+Math.abs(y-gy)===1);
+  const sk=key(m.x,m.y),prev=new Map([[sk,null]]),q=[[m.x,m.y,0]];
+  for(let h=0;h<q.length&&q.length<600;h++){const[x,y,dd]=q[h];
+    if(isGoal(x,y)){let k=key(x,y),p=prev.get(k);if(p===null)return null;while(prev.get(p)!==null){k=p;p=prev.get(k)}return[k%N,Math.floor(k/N)]}
+    if(dd>=20)continue;
+    for(const[dx,dy]of D){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=N||ny>=N)continue;const nk=key(nx,ny);if(prev.has(nk))continue;
+      if(!walk(nx,ny)||inTown(nx,ny)||(nx===P.x&&ny===P.y)||(occ.has(nk)&&!isGoal(nx,ny)))continue;
+      if(dx&&dy&&!(walk(x+dx,y)&&walk(x,y+dy)))continue;
+      prev.set(nk,key(x,y));q.push([nx,ny,dd+1])}}
+  return null}
 function tick(){
   tk++;P.px=P.x;P.py=P.y;for(const m of mobs){m.px=m.x;m.py=m.y}
   if(P.act&&['f','r','m'].includes(P.act.t)){
@@ -723,19 +786,31 @@ function tick(){
     m.cd--;const d=Math.abs(m.x-P.x)+Math.abs(m.y-P.y),eng=P.act?.m===m;
     if(b.boss){
       m.specialCd=Math.max(0,(m.specialCd||0)-1);
-      if(m.specialCd===0&&d<=(b.special==='breath'?8:2)){
+      if(m.specialCd===0&&!inTown(P.x,P.y)&&d<=(b.special==='breath'?8:2)){
         m.specialCd=b.special==='breath'?12:10;
-        const damage=Math.max(1,ri(b.special==='breath'?8:4,b.special==='breath'?15:9)*(1-Math.min(.35,activePrayerBonus('def')))|0);
+        const damage=Math.max(1,ri(b.special==='breath'?8:4,b.special==='breath'?15:9)*(1-Math.min(.35,activePrayerBonus('def')))*(1-Math.min(.5,gearBonus(b.special==='breath'?'mdef':'def')/200))|0);
         P.hp-=damage;P.hit=[damage,tk];P.attack={x:m.x,y:m.y,style:'boss',tick:tk};
         if(b.special==='roots'){P.rooted=2;say('Miško globėjas apraizgė tave šaknimis!','r')}
         else{P.burn=6;say('Urvo wyrmo ugninis alsavimas tave degina!','r')}
         if(P.hp<=0)die();
       }
     }
-    if(d==1){if(m.cd<=0&&(b.ag||eng||m.prov)){m.cd=b.boss?3:4;const defence=gearBonus('def')+effectiveLevel('def'),mx=Math.max(0,b.mx-Math.floor(defence/8)),h=Math.random()<Math.max(.15,.55-defence*.004)?ri(0,mx):0;P.hp-=h;P.hit=[h,tk];if(h)addXp('def',h*2);if(!P.act)P.act={t:'f',m};if(P.hp<=0)die()}}
-    else if((b.ag&&d<=b.ag+1&&Math.abs(m.x-m.hx)<10)||(eng&&d<9)){let best=null,bd=d;for(const[dx,dy]of D.slice(0,4)){const nx=m.x+dx,ny=m.y+dy,nd=Math.abs(nx-P.x)+Math.abs(ny-P.y);
-      if(nd<bd&&walk(nx,ny)&&!(nx==P.x&&ny==P.y)&&!mobs.some(o=>o!==m&&o.hp>0&&o.x==nx&&o.y==ny)){bd=nd;best=[nx,ny]}}if(best){m.x=best[0];m.y=best[1];m.f=best[0]-m.px-(best[1]-m.py)>=0?1:-1}}
-    else if(Math.random()<.15){const[dx,dy]=D[ri(0,3)],nx=m.x+dx,ny=m.y+dy;if(walk(nx,ny)&&Math.abs(nx-m.hx)<5&&Math.abs(ny-m.hy)<5&&!(nx==P.x&&ny==P.y)){m.x=nx;m.y=ny}}
+    const homeD=Math.abs(m.x-m.hx)+Math.abs(m.y-m.hy),safe=inTown(P.x,P.y),wasChasing=m.chasing;m.chasing=false;
+    if(inTown(m.x,m.y)||(safe&&wasChasing))m.ret=true;
+    const mvTo=s=>{m.x=s[0];m.y=s[1];m.f=s[0]>m.px?1:s[0]<m.px?-1:(m.f||1)};
+    if(d==1&&!safe){if(m.cd<=0&&(b.ag||eng||m.prov)){m.cd=b.boss?3:4;const defence=gearBonus('def')+effectiveLevel('def'),mx=Math.max(0,b.mx-Math.floor(defence/8)),h=Math.random()<gearBonus('blk')/100?0:(Math.random()<Math.max(.15,.55-defence*.004)?ri(0,mx):0);P.hp-=h;P.hit=[h,tk];if(h)addXp('def',h*2);if(!P.act)P.act={t:'f',m};if(P.hp<=0)die()}}
+    else{
+      const aggro=!safe&&!m.ret&&((b.ag&&d<=b.ag+1&&homeD<12)||(eng&&d<9));
+      if(aggro){if(homeD>16)m.ret=true;else{const s=mobStep(m,P.x,P.y,false);if(s){mvTo(s);m.chasing=true}else m.chasing=true}}
+      else if(m.ret||wasChasing||homeD>5){
+        m.ret=true;const hocc=mobs.some(o=>o!==m&&o.hp>0&&o.x===m.hx&&o.y===m.hy);
+        if(homeD===0||(homeD<=1&&hocc)){m.ret=false;m.prov=false}
+        else{const s=mobStep(m,m.hx,m.hy,true);if(s)mvTo(s);else m.ret=false}
+      }
+      else if(Math.random()<.15){const[dx,dy]=D[ri(0,7)],nx=m.x+dx,ny=m.y+dy;if(walk(nx,ny)&&!inTown(nx,ny)&&(!dx||!dy||(walk(m.x+dx,m.y)&&walk(m.x,m.y+dy)))&&Math.abs(nx-m.hx)<5&&Math.abs(ny-m.hy)<5&&!(nx==P.x&&ny==P.y)&&!mobs.some(o=>o!==m&&o.hp>0&&o.x==nx&&o.y==ny)){m.x=nx;m.y=ny}}
+      if(!aggro&&!eng&&m.prov&&d>3&&!m.ret)m.prov=false;
+    }
+    if(!m.chasing&&!eng&&m.hp<m.max)m.hp=Math.min(m.max,m.hp+Math.max(1,Math.ceil(m.max*.06)));
   }
   if(tk%8==0)save();
 }
@@ -836,7 +911,46 @@ function draw(now){
 }
 function loop(now){if(started){if(now-lastT>TICK*3)lastT=now-TICK;while(now-lastT>=TICK){lastT+=TICK;tick()}}if(P)draw(now);requestAnimationFrame(loop)}
 gen();rInv();rSk();$('gp').style.display='block';
-$('go').onclick=()=>{$('ov').style.display='none';started=true;lastT=performance.now();say('Sveiki atvykę į Rūnų žemę!');say('Vištos kartais meta oro runas, urvų žiurkės – proto runas; abiejų gali nusipirkti ir parduotuvėje.');say('Medžiai šiaurės vakaruose, rūda pietvakariuose, ežeras šiaurės rytuose, goblinai pietryčiuose.')};
+/* ===== klasių sistema: logika ===== */
+const canUse=item=>!item.cls||item.cls===CLS;
+function statLine(d){return[['att','Ataka'],['str','Jėga'],['rng','Nuotolinė'],['mg','Magija'],['def','Fiz. gynyba'],['mdef','Magin. gynyba'],['blk','Blokas %']].filter(([k])=>d[k]).map(([k,n])=>`${n} +${d[k]}`).join(', ')}
+function tipOf(id){const d=IT[id];if(!d.slot)return d.n;return`${d.n} [${RARITY[d.rar]?.n||''}${d.cls?' · '+CLASSES[d.cls].n:''}${d.req>1?' · reikia lyg. '+d.req:''}] ${statLine(d)}`}
+function inferClass(){const w=IT[EQUIP.weapon];if(w?.style==='ranged')return'bow';if(w?.style==='magic')return'wizard';if(EQUIP.weapon||EQUIP.shield)return'warrior';const m=L('mg'),a=L('att'),r=L('rng');return m>a&&m>=r?'wizard':r>a?'bow':'warrior'}
+function totalDamage(){const w=IT[EQUIP.weapon];
+  if(CLS==='wizard'&&w?.style==='magic'){const sp=SPELLS.filter(s=>!s.teleport&&s.lv<=L('mg')).pop()||SPELLS[0];return sp.dmg+Math.floor(gearBonus('mg')/4)}
+  if(CLS==='bow'&&w?.style==='ranged'){const a={bronze_arrow:0,iron_arrow:2,steel_arrow:4,rune_arrow:7}[EQUIP.ammo]||0;return 1+Math.floor(effectiveLevel('rng')/4)+Math.floor(gearBonus('rng')/3)+a}
+  return 2+Math.floor(effectiveLevel('str')/3)+Math.floor(gearBonus('str')/3)}
+const physDef=()=>effectiveLevel('def')+gearBonus('def'),magDef=()=>Math.floor(L('mg')/2)+gearBonus('mdef');
+function stripIncompatible(cls,useBank){
+  for(const s of Object.keys(EQUIP)){const id=EQUIP[s];if(!id||s==='ammo')continue;if(IT[id].cls===cls)continue;
+    const i=INV.indexOf(null);if(i>=0)INV[i]=id;else if(useBank)BANK.push(id);EQUIP[s]=null}
+  if(EQUIP.ammo&&cls!=='bow'){const id=EQUIP.ammo;if(!give(id,AMMO)&&useBank)for(let n=0;n<Math.min(AMMO,200-BANK.length);n++)BANK.push(id);EQUIP.ammo=null;AMMO=0}}
+function fixEquipForClass(){stripIncompatible(CLS,true)}
+function switchClass(k){
+  if(k===CLS||!CLASSES[k])return;
+  const need=Object.keys(EQUIP).filter(s=>s!=='ammo'&&EQUIP[s]&&IT[EQUIP[s]].cls!==k).length+(EQUIP.ammo&&k!=='bow'?1:0);
+  if(INV.filter(x=>x===null).length<need){say('Kuprinėje trūksta vietos nesuderinamai įrangai nusiimti.','r');return}
+  CLS=k;stripIncompatible(k,false);SELECTED_SPELL=null;P.act=null;
+  updatePlayerAppearance();rInv();rGear();rMagic();save();say(`Klasė pakeista: ${CLASSES[k].n}.`,'g');
+}
+function gearShopMenu(){const x=Math.max(8,innerWidth/2-100),y=Math.max(8,innerHeight/2-140);
+  menu(x,y,[1,2,3,4,5].map(n=>({t:`${CLASSES[CLS].n}: ${n} lygio įranga (reikia ${TIER_REQ[n-1]})`,f(){gearTierMenu(n,x,y)}})),'Ginklų ir šarvų krautuvė')}
+function gearTierMenu(n,x,y){menu(x,y,GEAR_BY_CLASS[CLS].filter(id=>IT[id].tier===n).map(id=>({t:`${IT[id].n} (${IT[id].buy} gp)`,f(){buyItem(id,IT[id].buy)}})),`${n} lygio įranga`)}
+function rollGear(b){if(!b.gear)return;const[a,z,c]=b.gear;if(Math.random()>=c)return;
+  const tier=Math.min(ri(a,z),ri(a,z)),cls=Math.random()<.65?CLS:['wizard','warrior','bow'][ri(0,2)],ids=GEAR_BY_CLASS[cls].filter(id=>IT[id].tier===tier),id=ids[ri(0,ids.length-1)];
+  if(!id)return;if(give(id,1))say(`Grobis: ${IT[id].n.toLowerCase()} (${RARITY[IT[id].rar].n.toLowerCase()}).`,'b');else say('Kuprinė pilna: grobio nepavyko paimti.','r')}
+Object.entries({g:[1,1,.04],r:[1,2,.03],w:[2,3,.06],s:[3,5,.08],fg:[6,8,.6],cw:[8,10,.7]}).forEach(([k,v])=>{MB[k].gear=v});
+let PICK=null;
+(function(){const box=$('cls-pick');const mark=k=>box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.cls===k));
+  box.innerHTML=Object.entries(CLASSES).map(([k,c])=>`<button type="button" data-cls="${k}" class="${k==='warrior'?'on':''}"><b>${c.i} ${c.n}</b><span>${c.d}</span></button>`).join('');
+  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;PICK=b.dataset.cls;mark(PICK)};setTimeout(()=>{if(CLS_SET&&!PICK)mark(CLS)},0)})();
+function startClassKit(){if(CLS_SET){if(PICK&&PICK!==CLS)switchClass(PICK);return}CLS=PICK||'warrior';CLS_SET=true;
+  EQUIP.weapon={wizard:'wiz_staff_1',warrior:'war_sword_1',bow:'bow_weapon_1'}[CLS];
+  if(CLS==='warrior')EQUIP.shield='war_shield_1';
+  if(CLS==='bow'){EQUIP.ammo='bronze_arrow';AMMO=30}
+  if(CLS==='wizard'){give('air_rune',30);give('mind_rune',30)}
+  updatePlayerAppearance();rInv();rGear();rMagic();save()}
+$('go').onclick=()=>{startClassKit();$('ov').style.display='none';started=true;lastT=performance.now();say('Sveiki atvykę į Rūnų žemę!');say('Vištos kartais meta oro runas, urvų žiurkės – proto runas; abiejų gali nusipirkti ir parduotuvėje.');say('Medžiai šiaurės vakaruose, rūda pietvakariuose, ežeras šiaurės rytuose, goblinai pietryčiuose.')};
 </script>
 <script>
 /* ===== realistiškesnė grafika ===== */
@@ -1258,10 +1372,10 @@ function buyBundle(items){
   GP-=cost;rInv();save();say('Nusipirkai runų rinkinį.','g');
 }
 function rGear(){
-  const slots=[['weapon','Ginklas'],['ammo','Strėlės'],['shield','Skydas'],['head','Galva'],['body','Šarvai']];
+  const slots=[['weapon','Ginklas'],...(CLS==='warrior'?[['shield','Skydas']]:[]),['head','Galva'],['body','Krūtinė'],['legs','Kojos'],['hands','Pirštinės'],['feet','Batai'],...(CLS==='bow'?[['ammo','Strėlės']]:[])];
   $('gear-grid').innerHTML=slots.map(([slot,label])=>{
     const id=EQUIP[slot],item=id&&IT[id];
-    return`<div class="eq" data-slot="${slot}" title="${item?item.n+' (spustelėk, kad nusiimtum)':'Tuščia vieta'}">${item?item.i+' '+item.n+(slot==='ammo'?` ×${AMMO}`:''):label+': tuščia'}</div>`;
+    return`<div class="eq${item&&item.rar!=null?' rar-'+item.rar:''}" data-slot="${slot}" title="${item?tipOf(id)+' (spustelėk, kad nusiimtum)':'Tuščia vieta'}">${item?item.i+' '+item.n+(slot==='ammo'?` ×${AMMO}`:''):label+': tuščia'}</div>`;
   }).join('');
   $('gear-grid').querySelectorAll('.eq').forEach(el=>{
     const slot=el.dataset.slot;
@@ -1269,7 +1383,8 @@ function rGear(){
     el.oncontextmenu=e=>{e.preventDefault();unEquip(slot)};
   });
   rCombatStyle();
-  $('combat-stats').innerHTML=`Ataka: ${L('att')} (+${gearBonus('att')}) · Nuotolinė kova: ${L('rng')} (+${gearBonus('rng')})<br>Jėga: ${L('str')} (+${gearBonus('str')}) · Gynyba: ${L('def')} (+${gearBonus('def')})<br>Magija: ${L('mg')} · Maldos: ${L('pr')}<br>Maks. smūgis: ${2+Math.floor(effectiveLevel('str')/3)+Math.floor(gearBonus('str')/3)}`;
+  $('combat-stats').innerHTML=`<div id="cls-sw">${Object.entries(CLASSES).map(([k,c])=>`<button type="button" data-cls="${k}" class="${k===CLS?'on':''}">${c.i} ${c.n}</button>`).join('')}</div><b>Žala: ${totalDamage()}</b> · Fiz. gynyba: ${physDef()} · Magin. gynyba: ${magDef()}<br>Ataka: ${L('att')} (+${gearBonus('att')}) · Nuotolinė kova: ${L('rng')} (+${gearBonus('rng')})<br>Jėga: ${L('str')} (+${gearBonus('str')}) · Gynyba: ${L('def')} (+${gearBonus('def')})<br>Magija: ${L('mg')} (+${gearBonus('mg')}) · Maldos: ${L('pr')}${gearBonus('blk')?`<br>Skydo blokas: ${gearBonus('blk')} %`:''}`;
+  $('cls-sw').querySelectorAll('button').forEach(bt=>bt.onclick=()=>switchClass(bt.dataset.cls));
 }
 function unEquip(slot){
   const id=EQUIP[slot];if(!id)return;
@@ -1281,8 +1396,8 @@ function unEquip(slot){
   INV[i]=id;EQUIP[slot]=null;updatePlayerAppearance();rInv();rGear();save();say('Nusiėmei: '+IT[id].n.toLowerCase()+'.');
 }
 function updatePlayerAppearance(){
-  PL.helm=EQUIP.head?'#aab0ba':null;PL.shield=EQUIP.shield;
-  PL.shirt=EQUIP.body?'#777d84':'#2a52b8';
+  PL.helm=EQUIP.head?(IT[EQUIP.head].col||'#aab0ba'):null;PL.shield=EQUIP.shield;
+  PL.shirt=EQUIP.body?(IT[EQUIP.body].col||'#777d84'):'#2a52b8';
   PL.weapon=EQUIP.weapon?IT[EQUIP.weapon].i:null;
   PL.bow=IT[EQUIP.weapon]?.style==='ranged';
 }
@@ -1342,7 +1457,7 @@ function validateSave(s){
   const xp={att:0,str:0,def:0,hp:1154,rng:0,mg:0,pr:0,wc:0,mn:0,fs:0,ck:0,sm:0};
   for(const k of Object.keys(xp)){const n=s.xp[k];if(n!==undefined&&(!Number.isFinite(n)||n<0))throw new Error('Netinkama patirties reikšmė.');if(n!==undefined)xp[k]=n}
   if(s.inv.some(id=>id!==null&&!(typeof id==='string'&&Object.hasOwn(IT,id))))throw new Error('Išsaugojime yra nežinomas daiktas.');
-  const inv=Array.from({length:28},(_,i)=>s.inv[i]??null),bank=s.bank===undefined?[]:s.bank,equip={weapon:null,shield:null,head:null,body:null,ammo:null},stacks={};
+  const inv=Array.from({length:28},(_,i)=>s.inv[i]??null),bank=s.bank===undefined?[]:s.bank,equip={weapon:null,shield:null,head:null,body:null,legs:null,hands:null,feet:null,ammo:null},stacks={};
   if(!Array.isArray(bank)||bank.length>200||bank.some(id=>typeof id!=='string'||!Object.hasOwn(IT,id)))throw new Error('Netinkamas banko turinys.');
   if(s.version>=2){
     if(!s.equip||typeof s.equip!=='object'||!s.player||!s.world||!s.quests)throw new Error('Trūksta išsaugojimo duomenų.');
@@ -1385,7 +1500,7 @@ function validateSave(s){
       Object.assign(boosts,s.player.boosts);
       if(!Number.isInteger(s.player.burn)||s.player.burn<0||s.player.burn>6||!Number.isInteger(s.player.rooted)||s.player.rooted<0||s.player.rooted>2)throw new Error('Netinkama veikėjo būsenos trukmė.');
     }
-    return{version:s.version===3?3:2,xp,inv,stacks,bank,gp:s.gp,equip,ammo:s.version===3?s.ammo:0,prayer:s.version===3?{points:s.prayer.points,active:s.prayer.active.slice(),drain:s.prayer.drain}:{points:lv(xp.pr),active:[],drain:0},combatStyle:s.version===3?s.combatStyle:'accurate',player:{x:s.player.x,y:s.player.y,hp:Math.min(s.player.hp,lv(xp.hp)),boosts,burn:s.version===3?s.player.burn:0,rooted:s.version===3?s.player.rooted:0},quests:{rats:{status:s.quests.rats.status,kills:s.quests.rats.kills},lumber:{status:s.quests.lumber.status,logs:s.quests.lumber.logs}},world:{tiles:world.tiles.map(row=>row.slice()),objects,mobs:savedMobs}};
+    return{version:s.version===3?3:2,xp,inv,stacks,bank,gp:s.gp,equip,ammo:s.version===3?s.ammo:0,prayer:s.version===3?{points:s.prayer.points,active:s.prayer.active.slice(),drain:s.prayer.drain}:{points:lv(xp.pr),active:[],drain:0},combatStyle:s.version===3?s.combatStyle:'accurate',cls:['wizard','warrior','bow'].includes(s.cls)?s.cls:null,player:{x:s.player.x,y:s.player.y,hp:Math.min(s.player.hp,lv(xp.hp)),boosts,burn:s.version===3?s.player.burn:0,rooted:s.version===3?s.player.rooted:0},quests:{rats:{status:s.quests.rats.status,kills:s.quests.rats.kills},lumber:{status:s.quests.lumber.status,logs:s.quests.lumber.logs}},world:{tiles:world.tiles.map(row=>row.slice()),objects,mobs:savedMobs}};
   }
   for(const id of STACKABLE){const count=inv.filter(item=>item===id).length;if(count)stacks[id]=count}
   return{version:1,xp,inv,stacks,bank,gp:s.gp,equip,ammo:0,prayer:{points:lv(xp.pr),active:[],drain:0},combatStyle:'accurate',player:null,quests:{rats:{status:'available',kills:0},lumber:{status:'available',logs:0}},world:null};
@@ -1399,7 +1514,7 @@ function rebuildMinimap(){
 }
 function applySave(s){
   const data=validateSave(s);
-  XP=data.xp;INV=data.inv;STACKS=data.stacks;BANK=data.bank;GP=data.gp;EQUIP=data.equip;AMMO=data.ammo;PRAYER=data.prayer;COMBAT_STYLE=data.combatStyle;QUESTS=data.quests;
+  XP=data.xp;INV=data.inv;STACKS=data.stacks;BANK=data.bank;GP=data.gp;EQUIP=data.equip;AMMO=data.ammo;PRAYER=data.prayer;COMBAT_STYLE=data.combatStyle;QUESTS=data.quests;CLS=data.cls||inferClass();CLS_SET=true;fixEquipForClass();
   if(data.world){TG=data.world.tiles;OBJ=new Map(data.world.objects.map(o=>[key(o.x,o.y),o]));mobs=data.world.mobs}
   if(data.player){P.x=P.px=data.player.x;P.y=P.py=data.player.y;P.hp=data.player.hp;P.boosts=data.player.boosts;P.burn=data.player.burn;P.rooted=data.player.rooted}
   ensureBosses();ensureAltar();
@@ -1415,7 +1530,7 @@ function ensureBosses(){
   }
 }
 function ensureAltar(){if(!Array.from(OBJ.values()).some(o=>o.t==='altar')&&!OBJ.has(key(28,29)))OBJ.set(key(28,29),{x:28,y:29,t:'altar',dep:0})}
-function currentSave(){return{version:3,xp:XP,inv:INV,stacks:STACKS,bank:BANK,gp:GP,equip:EQUIP,ammo:AMMO,prayer:PRAYER,combatStyle:COMBAT_STYLE,player:{x:P.x,y:P.y,hp:P.hp,boosts:P.boosts,burn:P.burn,rooted:P.rooted},quests:QUESTS,world:{tiles:TG,objects:Array.from(OBJ.values()),mobs}}}
+function currentSave(){return{version:3,xp:XP,inv:INV,stacks:STACKS,bank:BANK,gp:GP,equip:EQUIP,ammo:AMMO,prayer:PRAYER,combatStyle:COMBAT_STYLE,cls:CLS,player:{x:P.x,y:P.y,hp:P.hp,boosts:P.boosts,burn:P.burn,rooted:P.rooted},quests:QUESTS,world:{tiles:TG,objects:Array.from(OBJ.values()),mobs}}}
 function exportSave(){
   const contents=saveLocked&&saveBackupText?saveBackupText:JSON.stringify(currentSave(),null,2);
   const blob=new Blob([contents],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -1806,7 +1921,7 @@ document.head.appendChild(st);
 const NW=document.createElement('div');NW.id='npcwin';NW.innerHTML='<div id="nw" role="dialog"></div>';document.body.appendChild(NW);const box=NW.firstChild;
 const W={mode:null,sel:new Set(),cat:'Ginklai ir šarvai',bsel:null,eslot:-1,lucky:false,steady:false};
 const ic=id=>['cu','tin','fe','ag'].includes(id)?`<span class="ore-icon ore-${id}"></span>`:['bronze_bar','iron_bar','steel_bar'].includes(id)?`<span class="bar-icon bar-${id.replace('_bar','')}"></span>`:IT[id].i;
-const info=id=>{const d=IT[id],a=[];if(d.slot&&d.slot!=='ammo')a.push(`Ataka +${d.att||0}, Jėga +${d.str||0}, Gynyba +${d.def||0}${d.rng?', Nuotolinė +'+d.rng:''}`);if(d.req)a.push('Reikia lygio '+d.req);if(d.h)a.push('Gydo '+d.h);if(d.potion)a.push('Laikinas stiprinimas');if(d.prayerXp)a.push('Maldos XP');return d.n+' · '+d.v+' gp'+(a.length?' · '+a.join(' · '):'')};
+const info=id=>{const d=IT[id],a=[];if(d.slot&&d.slot!=='ammo')a.push((statLine(d)||'Be bonusų')+(d.rar!=null?' ('+RARITY[d.rar].n.toLowerCase()+(d.cls?', '+CLASSES[d.cls].n:'')+')':''));if(d.req)a.push('Reikia lygio '+d.req);if(d.h)a.push('Gydo '+d.h);if(d.potion)a.push('Laikinas stiprinimas');if(d.prayerXp)a.push('Maldos XP');return d.n+' · '+d.v+' gp'+(a.length?' · '+a.join(' · '):'')};
 const qty=id=>STACKABLE.has(id)?stackCount(id):1,val=i=>INV[i]?IT[INV[i]].v*qty(INV[i]):0;
 const NPCS={shop:['🛒','Pardavėjas','Superku visus išteklius ir parduodu kelioniniams reikmenis. Pažymėk, ką nori parduoti.'],smith:['⚒️','Miesto kalvis','Atnešk luitų, o aš pagaminsiu ginklų ir šarvų. Luitus išlydyk krosnyje.'],bank:['🏦','Miesto bankininkas','Tavo daiktai saugūs. Paspausk daiktą arba nuvilk jį į banko skiltį.'],quests:['🧓','Kaimo seniūnas','Miestelis neramus, o rankų trūksta. Pažiūrėk, kuo gali padėti.'],alch:['⚗️','Alchemikas','Tobulinu ginklus ir šarvus iki +9. Kuo aukštesnis lygis, tuo didesnė rizika: nuo +4 nesėkmė gali daiktą sudeginti!'],miner:['⛏️','Stovyklos meistras','Rūda keliauja į miesto kalvę. Čia matai, ką kokiu lygiu galima iškasti.']};
 function invGrid(mode){return `<div class="nwgrid" ${mode==='withdraw'?'data-dz="withdraw"':''}>`+INV.map((id,i)=>`<div class="nws${id?'':' empty'}${W.sel.has(i)?' sel':''}${id&&IT[id].rare?' rare':''}" data-act="slot" data-i="${i}" ${id?`draggable="true" title="${info(id)}">${ic(id)}${qty(id)>1?`<small>${qty(id)}</small>`:''}${IT[id].plus?`<small style="left:2px;right:auto;color:#7fe0ff">+${IT[id].plus}</small>`:''}`:'>'}</div>`).join('')+'</div>'}
@@ -1814,6 +1929,7 @@ const STOCK=[['Maistas',{id:'cs',cost:6}],['Ginklai ir šarvai',{id:'bronze_swor
 ['Šaudmenys',{id:'bronze_arrow',cost:20,n:10},{id:'iron_arrow',cost:60,n:10},{id:'steel_arrow',cost:140,n:10}],
 ['Runos',{id:'air_rune',cost:2},{id:'mind_rune',cost:4},{id:'mind_rune',cost:40,n:10},{bundle:{air_rune:10,mind_rune:10},cost:60,name:'10 oro + 10 proto runų',icon:'🌪️'},{bundle:{air_rune:10,water_rune:10,earth_rune:10,fire_rune:10},cost:140,name:'10 kiekvienos stichijos runų',icon:'🔮'},{id:'chaos_rune',cost:120,n:10},{id:'death_rune',cost:175,n:5},{id:'law_rune',cost:100,n:5}],
 ['Mikstūros',{id:'attack_potion',cost:35},{id:'strength_potion',cost:35},{id:'defence_potion',cost:35},{id:'prayer_potion',cost:50}]];
+for(const c of['wizard','warrior','bow'])STOCK.push([CLASSES[c].n+' įranga',...GEAR_BY_CLASS[c].filter(id=>IT[id].tier<=5).map(id=>({id,cost:IT[id].buy}))]);
 const RES=id=>!IT[id].slot&&!IT[id].potion&&!IT[id].h&&!['bronze_bar','iron_bar','steel_bar'].includes(id)&&!/_rune$/.test(id);
 function sellNow(slots,label){let tot=0,n=0;for(const i of slots){const id=INV[i];if(!id)continue;tot+=val(i);n++;INV[i]=null;if(!INV.includes(id))delete STACKS[id]}
   if(!n){say('Nepažymėjai ko parduoti.');return}GP+=tot;W.sel.clear();rInv();save();say(`${label||'Pardavėjas'} sumokėjo ${tot} gp.`,'g')}
